@@ -25,3 +25,6 @@ annotations:
     - kind: fixed
       description: |-
         Removed duplicate _enabled_roles.tpl from lib/pvc (canonical definition lives in lib/role)
+    - kind: fixed
+      description: |-
+        Fixed slow rendering of many Routes, Ingresses, Services, ServiceAccounts and ListenerSets. Each object is now built once instead of once for each object of the same kind.

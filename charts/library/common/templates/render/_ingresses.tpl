@@ -7,8 +7,8 @@ Renders the Ingress objects required by the chart.
   {{- /* Generate Ingresses as required */ -}}
   {{- $enabledIngresses := (include "bjw-s.common.lib.ingress.enabledIngresses" (dict "rootContext" $rootContext) | fromYaml ) -}}
   {{- range $identifier := keys $enabledIngresses -}}
-    {{- /* Generate object from the raw persistence values */ -}}
-    {{- $ingressObject := (include "bjw-s.common.lib.ingress.getByIdentifier" (dict "rootContext" $rootContext "id" $identifier) | fromYaml) -}}
+    {{- /* Use the object that enabledIngresses already built. A call to getByIdentifier here would build all objects again. */ -}}
+    {{- $ingressObject := get $enabledIngresses $identifier -}}
 
     {{- /* Perform validations on the Ingress before rendering */ -}}
     {{- include "bjw-s.common.lib.ingress.validate" (dict "rootContext" $rootContext "object" $ingressObject) -}}
