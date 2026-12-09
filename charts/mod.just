@@ -23,7 +23,8 @@ lint CHART: build-tools
   if [[ -f "$CHART_DIR/values.schema.json" ]]; then
     "$REPO_ROOT/tools/helm-schema-tools/helm-schema-tools" dereference \
       --schema "$CHART_DIR/values.schema.json" \
-      --output "$CHART_DIR/values.schema.json"
+      --output "$CHART_DIR/values.schema.json" \
+      --schema-root "$REPO_ROOT/charts"
   fi
   ( cd "$REPO_ROOT" && ct lint --config .ci/ct/ct.yaml --charts "charts/{{CHART}}" )
 
@@ -49,7 +50,8 @@ unit-test CHART GLOB="**/*_test.yaml": build-tools
   if [[ -f "$CHART_DIR/values.schema.json" ]]; then
     "$REPO_ROOT/tools/helm-schema-tools/helm-schema-tools" dereference \
       --schema "$CHART_DIR/values.schema.json" \
-      --output "$CHART_DIR/values.schema.json"
+      --output "$CHART_DIR/values.schema.json" \
+      --schema-root "$REPO_ROOT/charts"
   fi
   if ! helm plugin list | awk -v version="$PLUGIN_VERSION" '$1 == "unittest" && $2 == version { found=1 } END { exit !found }'; then
     helm plugin uninstall unittest || true
@@ -79,7 +81,8 @@ integration-test CHART: build-tools
   if [[ -f "$CHART_DIR/values.schema.json" ]]; then
     "$REPO_ROOT/tools/helm-schema-tools/helm-schema-tools" dereference \
       --schema "$CHART_DIR/values.schema.json" \
-      --output "$CHART_DIR/values.schema.json"
+      --output "$CHART_DIR/values.schema.json" \
+      --schema-root "$REPO_ROOT/charts"
   fi
   ( cd "$REPO_ROOT" && ct install --config .ci/ct/ct.yaml --charts "$TEST_CHART_RELATIVE" )
 
@@ -104,7 +107,8 @@ template CHART *ARGS: build-tools
   if [[ -f "$CHART_DIR/values.schema.json" ]]; then
     "$REPO_ROOT/tools/helm-schema-tools/helm-schema-tools" dereference \
       --schema "$CHART_DIR/values.schema.json" \
-      --output "$CHART_DIR/values.schema.json"
+      --output "$CHART_DIR/values.schema.json" \
+      --schema-root "$REPO_ROOT/charts"
   fi
   ( cd "$TEST_CHART" && helm dep update )
   ( cd "$TEST_CHART" && helm template {{ARGS}} . )
