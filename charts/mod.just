@@ -5,6 +5,43 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 default:
   just -l chart
 
+[doc('Refresh the app-template HelmRelease v2 schema from the latest Flux release or a specific tag')]
+update-app-template-helmrelease-schema $FLUX_VERSION="latest":
+  #!/usr/bin/env bash
+  set -euo pipefail
+  CHART_DIR="{{ justfile_dir() }}/charts/other/app-template"
+  SCHEMA_FILE="$CHART_DIR/schemas/helmrelease-helm-v2.schema.json"
+  RELEASE_BASE="https://github.com/fluxcd/flux2/releases"
+  if [[ "$FLUX_VERSION" == "latest" ]]; then
+    RELEASE_URL="$RELEASE_BASE/latest/download/install.yaml"
+  elif [[ "$FLUX_VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    RELEASE_URL="$RELEASE_BASE/download/$FLUX_VERSION/install.yaml"
+  else
+    echo "Expected latest or a Flux release tag such as v2.10.1." >&2
+    exit 1
+  fi
+
+  VALUES_REF="$(yq -er '.["$ref"] | select(tag == "!!str" and . != "")' "$CHART_DIR/values.schema.json")"
+  TEMP_SCHEMA="$(mktemp "$SCHEMA_FILE.XXXXXX")"
+  trap 'rm -f -- "$TEMP_SCHEMA"' EXIT
+  curl -fsSL --max-time 60 "$RELEASE_URL" | VALUES_REF="$VALUES_REF" yq -e -o=json '
+    select(.kind == "CustomResourceDefinition" and .metadata.name == "helmreleases.helm.toolkit.fluxcd.io")
+    | .spec.versions[]
+    | select(.name == "v2" and .served == true)
+    | .schema.openAPIV3Schema
+    | select(.properties.spec.properties.values | tag == "!!map")
+    | .properties.spec.properties.values["$ref"] = strenv(VALUES_REF)
+  ' - > "$TEMP_SCHEMA"
+  python3 -m json.tool "$TEMP_SCHEMA" > /dev/null
+
+  if cmp -s "$TEMP_SCHEMA" "$SCHEMA_FILE"; then
+    echo "HelmRelease v2 schema is up to date."
+  else
+    chmod 644 "$TEMP_SCHEMA"
+    mv -- "$TEMP_SCHEMA" "$SCHEMA_FILE"
+    echo "Updated $SCHEMA_FILE."
+  fi
+
 [doc('Run ct lint --config .ci/ct/ct.yaml --charts charts/CHART')]
 lint CHART: build-tools
   #!/usr/bin/env bash
