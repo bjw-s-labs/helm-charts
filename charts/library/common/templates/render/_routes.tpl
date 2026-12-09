@@ -7,8 +7,8 @@ Renders the Route objects required by the chart
   {{- /* Generate named routes as required */ -}}
   {{- $enabledRoutes := (include "bjw-s.common.lib.route.enabledRoutes" (dict "rootContext" $rootContext) | fromYaml ) -}}
   {{- range $identifier := keys $enabledRoutes -}}
-    {{- /* Generate object from the raw route values */ -}}
-    {{- $routeObject := (include "bjw-s.common.lib.route.getByIdentifier" (dict "rootContext" $rootContext "id" $identifier) | fromYaml) -}}
+    {{- /* Use the object that enabledRoutes already built. A call to getByIdentifier here would build all objects again. */ -}}
+    {{- $routeObject := get $enabledRoutes $identifier -}}
 
     {{- /* Perform validations on the Route before rendering */ -}}
     {{- include "bjw-s.common.lib.route.validate" (dict "rootContext" $rootContext "object" $routeObject) -}}
