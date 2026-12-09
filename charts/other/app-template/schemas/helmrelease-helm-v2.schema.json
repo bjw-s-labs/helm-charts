@@ -16,8 +16,16 @@
       "description": "HelmReleaseSpec defines the desired state of a Helm release.",
       "properties": {
         "chart": {
-          "description": "Chart defines the template of the v1.HelmChart that should be created\nfor this HelmRelease.",
+          "description": "Chart defines the template of the source object that should be created\nfor this HelmRelease. The Kind field determines whether a\nsourcev1.HelmChart or sourcev1.OCIRepository is created.",
           "properties": {
+            "kind": {
+              "description": "Kind is the kind of the source object generated from this template. Valid values:\nHelmChart (default): generates a source.toolkit.fluxcd.io/v1 HelmChart from\nthe HelmChartSpec-compatible fields under .spec.chart.spec. In particular,\n.spec.chart.spec.chart and .spec.chart.spec.sourceRef are required.\nOCIRepository: generates a source.toolkit.fluxcd.io/v1 OCIRepository from\nthe OCIRepositorySpec fields under .spec.chart.spec. In particular,\n.spec.chart.spec.url is required, and .spec.chart.spec.interval defaults\nto .spec.interval (interval is required in a plain OCIRepository).\nUse OCIRepository for charts hosted in OCI registries; use HelmChart for\nHelmRepository, GitRepository or Bucket sources.",
+              "enum": [
+                "HelmChart",
+                "OCIRepository"
+              ],
+              "type": "string"
+            },
             "metadata": {
               "description": "ObjectMeta holds the template for metadata like labels and annotations.",
               "properties": {
@@ -40,8 +48,22 @@
               "additionalProperties": false
             },
             "spec": {
-              "description": "Spec holds the template for the v1.HelmChartSpec for this HelmRelease.",
+              "description": "Spec holds the template for the v1.HelmChartSpec or v1.OCIRepositorySpec for this HelmRelease.",
               "properties": {
+                "certSecretRef": {
+                  "description": "CertSecretRef can be given the name of a Secret containing\neither or both of\n- a PEM-encoded client certificate (`tls.crt`) and private\nkey (`tls.key`);\n- a PEM-encoded CA certificate (`ca.crt`)\nand whichever are supplied, will be used for connecting to the\nregistry. The client cert and key are useful if you are\nauthenticating with a certificate; the CA cert is useful if\nyou are using a self-signed server certificate. The Secret must\nbe of type `Opaque` or `kubernetes.io/tls`.",
+                  "properties": {
+                    "name": {
+                      "description": "Name of the referent.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                },
                 "chart": {
                   "description": "The name or path the Helm chart is available at in the SourceRef.",
                   "maxLength": 2048,
@@ -102,6 +124,114 @@
                   "type": "object",
                   "additionalProperties": false
                 },
+                "ignore": {
+                  "description": "Ignore overrides the set of excluded patterns in the .sourceignore format\n(which is the same as .gitignore). If not provided, a default will be used,\nconsult the documentation for your version to find out what those are.",
+                  "type": "string"
+                },
+                "insecure": {
+                  "description": "Insecure allows connecting to a non-TLS HTTP container registry.",
+                  "type": "boolean"
+                },
+                "layerSelector": {
+                  "description": "LayerSelector specifies which layer should be extracted from the OCI artifact.\nWhen not specified, the first layer found in the artifact is selected.",
+                  "properties": {
+                    "mediaType": {
+                      "description": "MediaType specifies the OCI media type of the layer\nwhich should be extracted from the OCI Artifact. The\nfirst layer matching this type is selected.",
+                      "type": "string"
+                    },
+                    "operation": {
+                      "description": "Operation specifies how the selected layer should be processed.\nBy default, the layer compressed content is extracted to storage.\nWhen the operation is set to 'copy', the layer compressed content\nis persisted to storage as it is.",
+                      "enum": [
+                        "extract",
+                        "copy"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "provider": {
+                  "description": "The provider used for authentication, can be 'aws', 'azure', 'gcp' or 'generic'.\nWhen not specified, defaults to 'generic'.",
+                  "enum": [
+                    "generic",
+                    "aws",
+                    "azure",
+                    "gcp"
+                  ],
+                  "type": "string"
+                },
+                "proxySecretRef": {
+                  "description": "ProxySecretRef specifies the Secret containing the proxy configuration\nto use while communicating with the container registry.",
+                  "properties": {
+                    "name": {
+                      "description": "Name of the referent.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "ref": {
+                  "description": "The OCI reference to pull and monitor for changes,\ndefaults to the latest tag.",
+                  "properties": {
+                    "digest": {
+                      "description": "Digest is the image digest to pull, takes precedence over SemVer.\nThe value should be in the format 'sha256:<HASH>'.",
+                      "type": "string"
+                    },
+                    "semver": {
+                      "description": "SemVer is the range of tags to pull selecting the latest within\nthe range, takes precedence over Tag.",
+                      "type": "string"
+                    },
+                    "semverFilter": {
+                      "description": "SemverFilter is a regex pattern to filter the tags within the SemVer range.",
+                      "type": "string"
+                    },
+                    "tag": {
+                      "description": "Tag is the image tag to pull, defaults to latest.",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "secretRef": {
+                  "description": "SecretRef contains the secret name containing the registry login\ncredentials to resolve image metadata.\nThe secret must be of type kubernetes.io/dockerconfigjson.",
+                  "properties": {
+                    "name": {
+                      "description": "Name of the referent.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "serviceAccountName": {
+                  "description": "ServiceAccountName is the name of the Kubernetes ServiceAccount used to authenticate\nthe image pull, either with the pull secrets attached to the service account or with\nan object identity.\nFor more information about object identity:\nhttps://fluxcd.io/flux/integrations/object-identity/\nFor more information about image pull secrets:\nhttps://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#add-imagepullsecrets-to-a-service-account",
+                  "maxLength": 253,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "suspend": {
+                  "description": "This flag tells the controller to suspend the reconciliation of this source.",
+                  "type": "boolean"
+                },
+                "timeout": {
+                  "description": "The timeout for remote OCI Repository operations like pulling, defaults to 60s.",
+                  "pattern": "^([0-9]+(\\.[0-9]+)?(ms|s|m))+$",
+                  "type": "string"
+                },
+                "url": {
+                  "description": "URL is a reference to an OCI artifact repository hosted\non a remote container registry.",
+                  "pattern": "^oci://.*$",
+                  "type": "string"
+                },
                 "valuesFiles": {
                   "description": "Alternative list of values files to use as the chart values (values.yaml\nis not included by default), expected to be a relative path in the SourceRef.\nValues files are merged in the order of this list with the last file overriding\nthe first. Ignored when omitted.",
                   "items": {
@@ -148,12 +278,22 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "chart",
-                "sourceRef"
-              ],
+              "required": [],
               "type": "object",
-              "additionalProperties": false
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "required": [
+                    "chart",
+                    "sourceRef"
+                  ]
+                },
+                {
+                  "required": [
+                    "url"
+                  ]
+                }
+              ]
             }
           },
           "required": [
@@ -848,7 +988,7 @@
         "values": {
           "description": "Values holds the values for this Helm release.",
           "x-kubernetes-preserve-unknown-fields": true,
-          "$ref": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.3.0/charts/library/common/values.schema.json"
+          "$ref": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.4.0/charts/library/common/values.schema.json"
         },
         "valuesFrom": {
           "description": "ValuesFrom holds references to resources containing Helm values for this HelmRelease,\nand information about how they should be merged.",
@@ -906,7 +1046,19 @@
           "rule": "(has(self.chart) && !has(self.chartRef)) || (!has(self.chart) && has(self.chartRef))"
         }
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "chart"
+          ]
+        },
+        {
+          "required": [
+            "chartRef"
+          ]
+        }
+      ]
     },
     "status": {
       "default": {
