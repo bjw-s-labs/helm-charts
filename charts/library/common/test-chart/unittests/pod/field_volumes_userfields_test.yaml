@@ -1,0 +1,223 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: pod - fields - volumes (atomic write volume user fields, KEP-5936)
+templates:
+  - common.yaml
+values:
+  - ../_values/controllers_main_default_container.yaml
+capabilities:
+  majorVersion: 1
+  minorVersion: 38
+tests:
+  - it: configMap defaultUser and item user are rendered on kubernetes >= 1.38
+    set:
+      persistence:
+        configmap:
+          type: configMap
+          name: my-config
+          defaultUser: 1000
+          items:
+            - key: foo
+              path: foo
+            - key: bar
+              path: bar
+              user: 1001
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.volumes[0]
+          value:
+            name: configmap
+            configMap:
+              name: my-config
+              defaultUser: 1000
+              items:
+                - key: foo
+                  path: foo
+                - key: bar
+                  path: bar
+                  user: 1001
+
+  - it: configMap defaultUser and item user are omitted on kubernetes < 1.38
+    capabilities:
+      majorVersion: 1
+      minorVersion: 37
+    set:
+      persistence:
+        configmap:
+          type: configMap
+          name: my-config
+          defaultUser: 1000
+          items:
+            - key: foo
+              path: foo
+            - key: bar
+              path: bar
+              user: 1001
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.volumes[0]
+          value:
+            name: configmap
+            configMap:
+              name: my-config
+              items:
+                - key: foo
+                  path: foo
+                - key: bar
+                  path: bar
+
+  - it: secret defaultUser and item user are rendered on kubernetes >= 1.38
+    set:
+      persistence:
+        creds:
+          type: secret
+          name: my-secret
+          defaultUser: 1000
+          items:
+            - key: password
+              path: password
+              user: 1001
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.volumes[0]
+          value:
+            name: creds
+            secret:
+              secretName: my-secret
+              defaultUser: 1000
+              items:
+                - key: password
+                  path: password
+                  user: 1001
+
+  - it: secret defaultUser and item user are omitted on kubernetes < 1.38
+    capabilities:
+      majorVersion: 1
+      minorVersion: 37
+    set:
+      persistence:
+        creds:
+          type: secret
+          name: my-secret
+          defaultUser: 1000
+          items:
+            - key: password
+              path: password
+              user: 1001
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.volumes[0]
+          value:
+            name: creds
+            secret:
+              secretName: my-secret
+              items:
+                - key: password
+                  path: password
+
+  - it: projected defaultUser and per-source user fields are rendered on kubernetes >= 1.38
+    set:
+      persistence:
+        bundle:
+          type: projected
+          defaultUser: 1000
+          sources:
+            - secret:
+                name: secret2
+                items:
+                  - key: moo
+                    path: moo
+                  - key: baa
+                    path: baa
+                    user: 1001
+            - configMap:
+                name: cm1
+                defaultUser: 1002
+                items:
+                  - key: foo
+                    path: foo
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.volumes[0]
+          value:
+            name: bundle
+            projected:
+              defaultUser: 1000
+              sources:
+                - secret:
+                    name: secret2
+                    items:
+                      - key: moo
+                        path: moo
+                      - key: baa
+                        path: baa
+                        user: 1001
+                - configMap:
+                    name: cm1
+                    defaultUser: 1002
+                    items:
+                      - key: foo
+                        path: foo
+
+  - it: projected defaultUser and per-source user fields are omitted on kubernetes < 1.38
+    capabilities:
+      majorVersion: 1
+      minorVersion: 37
+    set:
+      persistence:
+        bundle:
+          type: projected
+          defaultUser: 1000
+          sources:
+            - secret:
+                name: secret2
+                defaultUser: 1003
+                items:
+                  - key: moo
+                    path: moo
+                  - key: baa
+                    path: baa
+                    user: 1001
+            - configMap:
+                name: cm1
+                items:
+                  - key: foo
+                    path: foo
+                    user: 1002
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.volumes[0]
+          value:
+            name: bundle
+            projected:
+              sources:
+                - secret:
+                    name: secret2
+                    items:
+                      - key: moo
+                        path: moo
+                      - key: baa
+                        path: baa
+                - configMap:
+                    name: cm1
+                    items:
+                      - key: foo
+                        path: foo

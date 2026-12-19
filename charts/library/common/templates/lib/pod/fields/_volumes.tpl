@@ -68,8 +68,13 @@ Returns the value for volumes
       {{- with $persistenceValues.defaultMode -}}
         {{- $_ := set $volume.configMap "defaultMode" . -}}
       {{- end -}}
+      {{- if ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38 -}}
+        {{- with $persistenceValues.defaultUser -}}
+          {{- $_ := set $volume.configMap "defaultUser" . -}}
+        {{- end -}}
+      {{- end -}}
       {{- with $persistenceValues.items -}}
-        {{- $_ := set $volume.configMap "items" . -}}
+        {{- $_ := set $volume.configMap "items" (include "bjw-s.common.lib.pod.field.atomicWriteUserFields.items" (dict "rootContext" $rootContext "items" .) | fromYamlArray) -}}
       {{- end -}}
 
     {{- /* Secret persistence type */ -}}
@@ -95,8 +100,13 @@ Returns the value for volumes
       {{- with $persistenceValues.defaultMode -}}
         {{- $_ := set $volume.secret "defaultMode" . -}}
       {{- end -}}
+      {{- if ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38 -}}
+        {{- with $persistenceValues.defaultUser -}}
+          {{- $_ := set $volume.secret "defaultUser" . -}}
+        {{- end -}}
+      {{- end -}}
       {{- with $persistenceValues.items -}}
-        {{- $_ := set $volume.secret "items" . -}}
+        {{- $_ := set $volume.secret "items" (include "bjw-s.common.lib.pod.field.atomicWriteUserFields.items" (dict "rootContext" $rootContext "items" .) | fromYamlArray) -}}
       {{- end -}}
 
     {{- /* emptyDir persistence type */ -}}
@@ -166,6 +176,14 @@ Returns the value for volumes
       {{- $_ := set $volume.projected "sources" (include "bjw-s.common.lib.common.renderString" (dict "value" (toYaml $sources) "rootContext" $rootContext) | fromYamlArray) -}}
       {{- with $persistenceValues.defaultMode -}}
         {{- $_ := set $volume.projected "defaultMode" . -}}
+      {{- end -}}
+      {{- if ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38 -}}
+        {{- with $persistenceValues.defaultUser -}}
+          {{- $_ := set $volume.projected "defaultUser" . -}}
+        {{- end -}}
+        {{- $_ := set $volume.projected "sources" (include "bjw-s.common.lib.pod.field.atomicWriteUserFields.sources" (dict "rootContext" $rootContext "sources" (get $volume.projected "sources")) | fromYamlArray) -}}
+      {{- else -}}
+        {{- $_ := set $volume.projected "sources" (include "bjw-s.common.lib.pod.field.atomicWriteUserFields.sources" (dict "rootContext" $rootContext "sources" (get $volume.projected "sources")) | fromYamlArray) -}}
       {{- end -}}
 
     {{- /* custom persistence type */ -}}
