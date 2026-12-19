@@ -18,7 +18,19 @@ annotations:
   artifacthub.io/changes: |-
     - kind: added
       description: |-
-        Added support for Kubernetes 1.38 fields: container `stopSignal`, probe `protocol: HTTP2` (h2c) on HTTP/HTTPS probes, probe `mode: TLS` on gRPC probes, `mode` (Unix permission bits) on `emptyDir` persistence items, and file owner UID fields (`defaultUser` and per-item `user`, KEP-5936) on `configMap`, `secret` and `projected` persistence items. All are rendered only on Kubernetes 1.38 or newer.
+        Added `stopSignal` for containers. Rendered only on Kubernetes 1.38 or newer.
+    - kind: added
+      description: |-
+        Added `protocol: HTTP2` (h2c) support for HTTP/HTTPS probes. Rendered only on Kubernetes 1.38 or newer.
+    - kind: added
+      description: |-
+        Added `mode: TLS` support for gRPC probes. Rendered only on Kubernetes 1.38 or newer.
+    - kind: added
+      description: |-
+        Added `mode` (Unix permission bits) support for `emptyDir` persistence items. Rendered only on Kubernetes 1.38 or newer.
+    - kind: added
+      description: |-
+        Added file owner UID fields (`defaultUser` and per-item `user`, KEP-5936) for `configMap`, `secret` and `projected` persistence items. Rendered only on Kubernetes 1.38 or newer.
     - kind: fixed
       description: |-
         Fixed values schema rejecting `seLinuxChangePolicy` in pod-level `securityContext` (and `defaultPodOptions.securityContext`)
