@@ -67,6 +67,9 @@ Probes used by the container.
               "scheme" $probeType
             )
           -}}
+          {{- if and (ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38) $probeValues.protocol -}}
+            {{- $_ := set (index $probeDefinition $probeHeader) "protocol" $probeValues.protocol -}}
+          {{- end -}}
 
         {{- /* GRPC probe configuration */ -}}
         {{- else if (eq $probeType "GRPC") -}}
@@ -74,6 +77,9 @@ Probes used by the container.
           {{- $_ := set $probeDefinition $probeHeader dict -}}
             {{- if $probeValues.service -}}
               {{- $_ := set (index $probeDefinition $probeHeader) "service" $probeValues.service -}}
+            {{- end -}}
+            {{- if and (ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38) $probeValues.mode -}}
+              {{- $_ := set (index $probeDefinition $probeHeader) "mode" $probeValues.mode -}}
             {{- end -}}
 
         {{- /* default to tcpSocket probe */ -}}

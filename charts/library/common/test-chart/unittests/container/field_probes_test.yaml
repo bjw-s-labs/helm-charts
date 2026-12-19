@@ -586,3 +586,87 @@ tests:
             tcpSocket:
               port: http
             timeoutSeconds: 1
+
+  - it: HTTP probe protocol HTTP2 (h2c) is ignored for kubernetes < 1.38
+    capabilities:
+      majorVersion: 1
+      minorVersion: 37
+    set:
+      controllers.main.containers.main.probes:
+        liveness:
+          enabled: true
+          type: HTTP
+          path: /healthz
+          protocol: HTTP2
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet
+          value:
+            path: /healthz
+            scheme: HTTP
+            port: 8081
+
+  - it: HTTP probe protocol HTTP2 (h2c) can be configured for kubernetes >= 1.38
+    capabilities:
+      majorVersion: 1
+      minorVersion: 38
+    set:
+      controllers.main.containers.main.probes:
+        liveness:
+          enabled: true
+          type: HTTP
+          path: /healthz
+          protocol: HTTP2
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet
+          value:
+            path: /healthz
+            scheme: HTTP
+            port: 8081
+            protocol: HTTP2
+
+  - it: GRPC probe mode TLS is ignored for kubernetes < 1.38
+    capabilities:
+      majorVersion: 1
+      minorVersion: 37
+    set:
+      controllers.main.containers.main.probes:
+        liveness:
+          enabled: true
+          type: GRPC
+          mode: TLS
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.grpc
+          value:
+            port: 8081
+
+  - it: GRPC probe mode TLS can be configured for kubernetes >= 1.38
+    capabilities:
+      majorVersion: 1
+      minorVersion: 38
+    set:
+      controllers.main.containers.main.probes:
+        liveness:
+          enabled: true
+          type: GRPC
+          mode: TLS
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.grpc
+          value:
+            port: 8081
+            mode: TLS

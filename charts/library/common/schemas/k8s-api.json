@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.4.0/charts/library/common/schemas/k8s-api.json",
+  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.0/charts/library/common/schemas/k8s-api.json",
   "$defs": {
     "core.v1.HostAlias": {
       "type": "object",
@@ -387,6 +387,14 @@
           "description": "The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.",
           "format": "int64",
           "type": "integer"
+        },
+        "seLinuxChangePolicy": {
+          "description": "seLinuxChangePolicy defines how the SELinux context of a volume is changed before being exposed inside the pod. Valid values are \"Mount\" and \"Recursive\". If not specified, \"Mount\" is used. Recursive is needed when two pods share a ReadWriteMany volume from a CSI driver with seLinuxMount enabled (on by default since Kubernetes 1.37). Note that this field cannot be set when spec.os.name is windows.",
+          "type": "string",
+          "enum": [
+            "Mount",
+            "Recursive"
+          ]
         },
         "seLinuxOptions": {
           "$ref": "#/$defs/core.v1.SELinuxOptions",

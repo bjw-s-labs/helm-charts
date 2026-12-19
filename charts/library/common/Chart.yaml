@@ -3,7 +3,7 @@ apiVersion: v2
 name: common
 description: Function library for Helm charts
 type: library
-version: 5.4.0
+version: 5.5.0
 kubeVersion: ">=1.31.0-0"
 keywords:
   - common
@@ -18,13 +18,7 @@ annotations:
   artifacthub.io/changes: |-
     - kind: added
       description: |-
-        Added volumeMode (Filesystem | Block) for persistentVolumeClaim (including existingClaim), ephemeral and statefulset volumeClaimTemplates. Block items are attached to containers as volumeDevices (raw block devices) instead of volumeMounts.
+        Added support for Kubernetes 1.38 fields: container `stopSignal`, probe `protocol: HTTP2` (h2c) on HTTP/HTTPS probes, probe `mode: TLS` on gRPC probes, and `mode` (Unix permission bits) on `emptyDir` persistence items. All are rendered only on Kubernetes 1.38 or newer.
     - kind: fixed
       description: |-
-        Fixed loader.generate failing when .Values is Helm's own Values type (no .Values.common)
-    - kind: fixed
-      description: |-
-        Removed duplicate _enabled_roles.tpl from lib/pvc (canonical definition lives in lib/role)
-    - kind: fixed
-      description: |-
-        Fixed slow rendering of many Routes, Ingresses, Services, ServiceAccounts and ListenerSets. Each object is now built once instead of once for each object of the same kind.
+        Fixed values schema rejecting `seLinuxChangePolicy` in pod-level `securityContext` (and `defaultPodOptions.securityContext`)

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.4.0/charts/library/common/schemas/persistence.json",
+  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.0/charts/library/common/schemas/persistence.json",
   "$defs": {
     "item": {
       "properties": {
@@ -371,6 +371,10 @@
         "sizeLimit": {
           "type": "string",
           "description": "Maximum size of the volume (e.g. '1Gi'). Only enforced for tmpfs."
+        },
+        "mode": {
+          "type": "string",
+          "description": "Unix permission bits (octal, between 0000 and 01777) set on the emptyDir directory. If unset, the directory is created with 0777. (Requires Kubernetes 1.38 or newer)"
         }
       }
     },

@@ -48,6 +48,7 @@ Available properties:
 | `restartPolicy` | `string` | No | - | Restart policy for the container. |
 | [`securityContext`](./securitycontext/) | `object` | No | - | Security context for the container. |
 | `stdin` | `boolean` | No | `false` | Keep the standard input open on the container. |
+| `stopSignal` | `string` | No | - | Signal to send to the container process when it is stoppe... |
 | `terminationMessagePath` | `string` | No | - | Path at which the file to which the container&#39;s termi... |
 | `terminationMessagePolicy` | `string` | No | - | How the container&#39;s termination message should be pop... |
 | `tty` | `boolean` | No | `false` | Allocate a TTY for the container. |
@@ -66,6 +67,10 @@ Secrets and/or ConfigMaps to load as environment variables in bulk. Each entry r
 #### resizePolicy
 
 Configure whether the container should be restarted when resizing. This allows fine-grained control based on resource type (CPU or memory).
+
+#### stopSignal
+
+Signal to send to the container process when it is stopped, overriding the STOPSIGNAL from the container image. For example &#39;SIGTERM&#39; or &#39;SIGUSR1&#39;. (Requires Kubernetes 1.38 or newer)
 
 #### terminationMessagePath
 

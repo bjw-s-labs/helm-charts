@@ -108,6 +108,11 @@ Returns the value for volumes
       {{- with $persistenceValues.sizeLimit -}}
         {{- $_ := set $volume.emptyDir "sizeLimit" . -}}
       {{- end -}}
+      {{- if ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38 -}}
+        {{- with $persistenceValues.mode -}}
+          {{- $_ := set $volume.emptyDir "mode" . -}}
+        {{- end -}}
+      {{- end -}}
 
     {{- /* ephemeral persistence type */ -}}
     {{- else if eq $persistenceValues.type "ephemeral" -}}

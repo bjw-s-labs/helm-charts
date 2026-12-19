@@ -92,3 +92,33 @@ tests:
             fsGroup: 1000
             fsGroupChangePolicy: OnRootMismatch
             runAsNonRoot: false
+
+  - it: seLinuxChangePolicy can be configured on the pod
+    set:
+      controllers:
+        main:
+          pod:
+            securityContext:
+              seLinuxChangePolicy: Recursive
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.securityContext
+          value:
+            seLinuxChangePolicy: Recursive
+
+  - it: seLinuxChangePolicy can be configured via defaultPodOptions
+    set:
+      defaultPodOptions:
+        securityContext:
+          seLinuxChangePolicy: Recursive
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.securityContext
+          value:
+            seLinuxChangePolicy: Recursive
