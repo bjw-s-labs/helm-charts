@@ -19,6 +19,15 @@ within the common library.
   {{- with $secretObject.stringData -}}
     {{- $stringData = (toYaml $secretObject.stringData) | trim -}}
   {{- end -}}
+{{- $dataMap := dict -}}
+{{- range $key, $value := $secretObject.data | default dict -}}
+  {{- $_ := set $dataMap $key $value -}}
+{{- end -}}
+{{- range $key, $settings := $secretObject.generatedData | default dict -}}
+  {{- if and (not (hasKey ($secretObject.stringData | default dict) $key)) (not (hasKey $dataMap $key)) -}}
+    {{- $_ := set $dataMap $key (include "bjw-s.common.lib.secret.generatedValue" (dict "rootContext" $rootContext "secretObject" $secretObject "key" $key "settings" $settings)) -}}
+  {{- end -}}
+{{- end -}}
 ---
 apiVersion: v1
 kind: Secret
@@ -42,5 +51,8 @@ metadata:
   namespace: {{ $rootContext.Release.Namespace }}
 {{- with $stringData }}
 stringData: {{- include "bjw-s.common.lib.common.renderString" (dict "value" $stringData "rootContext" $rootContext "render" ($secretObject.renderFileContent | default false)) | nindent 2 }}
+{{- end }}
+{{- with $dataMap }}
+data: {{ toYaml . | nindent 2 }}
 {{- end }}
 {{- end -}}

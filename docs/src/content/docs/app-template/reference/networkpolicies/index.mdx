@@ -66,7 +66,7 @@ CiliumNetworkPolicy implementation to render.
 | `endpointSelector` | `object` | No | - | Custom endpointSelector for the CiliumNetworkPolicy. Mutu... |
 | `extraSelectorLabels` | `object` | No | - | Additional match labels to add to the endpoint selector. ... |
 | `forceRename` | `string` | No | - | Override the default resource name. Mutually exclusive wi... |
-| `ingress` | `array` | **Yes** | - | Ingress allow rules. At most one peer selector may be set... |
+| `ingress` | `array` | No | - | Ingress allow rules. At most one peer selector may be set... |
 | `ingressDeny` | `array` | No | - | Ingress deny rules. At most one peer selector may be set.... |
 | `labels` | `object / null` | No | - | Labels to set on the item. Keys and values support Helm t... |
 | `log` | `string` | No | - | Free-form value included in Hubble flows matching this po... |
@@ -156,7 +156,7 @@ networkpolicies:
 | `endpointSelector` | `object` | No | - | Custom endpointSelector for the CiliumNetworkPolicy. Mutu... |
 | `extraSelectorLabels` | `object` | No | - | Additional match labels to add to the endpoint selector. ... |
 | `forceRename` | `string` | No | - | Override the default resource name. Mutually exclusive wi... |
-| `ingress` | `array` | **Yes** | - | Ingress allow rules. At most one peer selector may be set... |
+| `ingress` | `array` | No | - | Ingress allow rules. At most one peer selector may be set... |
 | `ingressDeny` | `array` | No | - | Ingress deny rules. At most one peer selector may be set.... |
 | `labels` | `object / null` | No | - | Labels to set on the item. Keys and values support Helm t... |
 | `log` | `string` | No | - | Free-form value included in Hubble flows matching this po... |

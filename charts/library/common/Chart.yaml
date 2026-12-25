@@ -18,6 +18,12 @@ annotations:
   artifacthub.io/changes: |-
     - kind: added
       description: |-
+        Added explicit `data` support for Secrets.
+    - kind: added
+      description: |-
+        Added per-key `generatedData` support for Secret values that persist across upgrades.
+    - kind: added
+      description: |-
         Added `stopSignal` for containers. Rendered only on Kubernetes 1.38 or newer.
     - kind: added
       description: |-

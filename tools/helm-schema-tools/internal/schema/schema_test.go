@@ -73,6 +73,54 @@ func TestCollectAllRequired(t *testing.T) {
 	}
 }
 
+func TestCollectAllRequired_IgnoresAlternativeBranches(t *testing.T) {
+	schema := &jsonschema.Schema{
+		Required: []string{"always"},
+		AnyOf: []*jsonschema.Schema{
+			{Required: []string{"first"}},
+			{Required: []string{"second"}},
+		},
+	}
+
+	required := MakeSet(CollectAllRequired(schema))
+	if !required["always"] {
+		t.Error("Expected a directly required field to remain required")
+	}
+	for _, key := range []string{"first", "second"} {
+		if required[key] {
+			t.Errorf("Alternative field %q must not be required in every valid value", key)
+		}
+	}
+}
+
+func TestCollectAllRequired_IncludesSharedAnyOfRequirements(t *testing.T) {
+	schema := &jsonschema.Schema{
+		AnyOf: []*jsonschema.Schema{
+			{Required: []string{"first", "shared"}},
+			{Required: []string{"second", "shared"}},
+		},
+	}
+
+	required := MakeSet(CollectAllRequired(schema))
+	for _, key := range []string{"first", "second"} {
+		if required[key] {
+			t.Errorf("Alternative field %q must not be required in every valid value", key)
+		}
+	}
+	if !required["shared"] {
+		t.Error("Expected a field required by every alternative to remain required")
+	}
+}
+
+func TestCollectAllRequired_IncludesAllOf(t *testing.T) {
+	schema := &jsonschema.Schema{
+		AllOf: []*jsonschema.Schema{{Required: []string{"always"}}},
+	}
+	if !MakeSet(CollectAllRequired(schema))["always"] {
+		t.Error("Expected an allOf required field to remain required")
+	}
+}
+
 func TestCollectAllProperties_DeepCompositionAndCycle(t *testing.T) {
 	root := &jsonschema.Schema{}
 	current := root

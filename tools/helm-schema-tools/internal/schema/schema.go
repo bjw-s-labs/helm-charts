@@ -68,9 +68,8 @@ func collectProps(schema *jsonschema.Schema, visited map[*jsonschema.Schema]stru
 }
 
 // CollectAllRequired recursively collects required field names from a schema,
-// following the same branch-selection rules as CollectAllProperties (every
-// allOf branch plus the first oneOf/anyOf branch). This keeps the required
-// set consistent with the properties visible at the same schema node.
+// following the same branch-selection rules as CollectAllProperties, except
+// that anyOf alternatives do not make their fields required for every value.
 func CollectAllRequired(schema *jsonschema.Schema) []string {
 	return collectRequired(schema, make(map[*jsonschema.Schema]struct{}))
 }
@@ -92,7 +91,23 @@ func collectRequired(schema *jsonschema.Schema, visited map[*jsonschema.Schema]s
 		required = append(required, collectRequired(schema.OneOf[0], visited)...)
 	}
 	if len(schema.AnyOf) > 0 {
-		required = append(required, collectRequired(schema.AnyOf[0], visited)...)
+		var shared map[string]bool
+		for _, sub := range schema.AnyOf {
+			branchVisited := make(map[*jsonschema.Schema]struct{})
+			branchRequired := MakeSet(collectRequired(sub, branchVisited))
+			if shared == nil {
+				shared = branchRequired
+				continue
+			}
+			for key := range shared {
+				if !branchRequired[key] {
+					delete(shared, key)
+				}
+			}
+		}
+		for key := range shared {
+			required = append(required, key)
+		}
 	}
 	return required
 }

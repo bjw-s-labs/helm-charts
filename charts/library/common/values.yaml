@@ -2030,8 +2030,18 @@ secrets: {}
     # labels: {}
     # -- (string) Secret type.
     # type:
+    # -- Secret data content. Values must use base64 encoding.
+    # data: {}
     # -- Secret stringData content.
     # stringData: {}
+    # -- Secret values rendered from templates and reused from an existing Secret
+    # when available.
+    # @default -- See below
+    #   generatedData:
+    #     main:
+    #       template: "{{ randAlphaNum 32 }}"
+    #       persist: true
+    # generatedData: {}
     # -- (string) Override the default resource name. Mutually exclusive with prefix
     # and suffix.
     # forceRename:

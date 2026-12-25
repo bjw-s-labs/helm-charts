@@ -74,7 +74,20 @@ Returns the value for annotations
     {{- end -}}
     {{- $secretChecksumAddToController := or (empty $includeChecksumInControllers) (has $controllerObject.identifier $includeChecksumInControllers) -}}
     {{- if and $secretEnabled $secretIncludeInChecksum $secretChecksumAddToController -}}
-      {{- $_ := set $secretsFound $name (include "bjw-s.common.lib.common.renderString" (dict "value" (toYaml $secret.stringData) "rootContext" $rootContext "render" ($secret.renderFileContent | default false)) | sha256sum) -}}
+      {{- if or $secret.generatedData $secret.data -}}
+        {{- $stringData := include "bjw-s.common.lib.common.renderString" (dict "value" (toYaml ($secret.stringData | default dict)) "rootContext" $rootContext "render" ($secret.renderFileContent | default false)) | fromYaml -}}
+        {{- $dataMap := deepCopy ($secret.data | default dict) -}}
+        {{- range $key, $settings := $secret.generatedData -}}
+          {{- if and (not (hasKey $stringData $key)) (not (hasKey $dataMap $key)) -}}
+            {{- $secretObject := include "bjw-s.common.lib.secret.getByIdentifier" (dict "rootContext" $rootContext "id" $name) | fromYaml -}}
+            {{- $value := include "bjw-s.common.lib.secret.generatedValue" (dict "rootContext" $rootContext "secretObject" $secretObject "key" $key "settings" $settings) -}}
+            {{- $_ := set $dataMap $key $value -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $_ := set $secretsFound $name (toYaml (dict "data" $dataMap "stringData" $stringData) | sha256sum) -}}
+      {{- else -}}
+        {{- $_ := set $secretsFound $name (include "bjw-s.common.lib.common.renderString" (dict "value" (toYaml $secret.stringData) "rootContext" $rootContext "render" ($secret.renderFileContent | default false)) | sha256sum) -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
   {{- if $secretsFound -}}
