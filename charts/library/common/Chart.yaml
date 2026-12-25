@@ -37,3 +37,6 @@ annotations:
     - kind: fixed
       description: |-
         Fixed values schema rejecting `seLinuxChangePolicy` in pod-level `securityContext` (and `defaultPodOptions.securityContext`)
+    - kind: fixed
+      description: |-
+        Fixed the documentation link in the README. The previous URL returned 404.
