@@ -236,10 +236,11 @@
           "const": "statefulset"
         },
         "strategy": {
-          "description": "Controller upgrade strategy. Valid values: `OnDelete` or `RollingUpdate`.",
+          "description": "Controller upgrade strategy. `Recreate` requires Kubernetes 1.38 or newer, or Kubernetes 1.37 with the `StatefulSetRecreateStrategy` feature gate enabled.",
           "type": "string",
           "enum": [
             "OnDelete",
+            "Recreate",
             "RollingUpdate"
           ],
           "default": "RollingUpdate"

@@ -31,6 +31,9 @@ annotations:
     - kind: added
       description: |-
         Added file owner UID fields (`defaultUser` and per-item `user`, KEP-5936) for `configMap`, `secret` and `projected` persistence items. Rendered only on Kubernetes 1.38 or newer.
+    - kind: added
+      description: |-
+        Added the `Recreate` update strategy for StatefulSets. Kubernetes 1.38 enables it by default. On Kubernetes 1.37, enable `StatefulSetRecreateStrategy` to use it.
     - kind: fixed
       description: |-
         Fixed values schema rejecting `seLinuxChangePolicy` in pod-level `securityContext` (and `defaultPodOptions.securityContext`)
