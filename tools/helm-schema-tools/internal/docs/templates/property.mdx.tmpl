@@ -30,7 +30,7 @@ import { Tabs, TabItem, Badge } from '@astrojs/starlight/components';
 {{ .Schema.Default }}
 ```
 {{- end }}
-{{- if and .IsMap .ParentName }}
+{{- if and .IsMap .ParentName (not .HasDirectExamples) }}
 
 ## Usage
 
