@@ -393,9 +393,17 @@ persistence:
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `defaultMode` | `integer` | No | - |  |
+| `defaultUser` | `integer` | No | - | Owner UID applied to all files of this volume at creation... |
 | `identifier` | `string` | No | - |  |
 | `items` | `array` | No | - |  |
 | `name` | `string` | **Yes** | - |  |
+
+<details>
+<summary>Property details</summary>
+#### `defaultUser`
+
+Owner UID applied to all files of this volume at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items may override this with &#39;user&#39;.
+</details>
 
   </TabItem>
   <TabItem label="secret">
@@ -415,10 +423,18 @@ persistence:
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `defaultMode` | `integer` | No | - |  |
+| `defaultUser` | `integer` | No | - | Owner UID applied to all files of this volume at creation... |
 | `externalSecretRef` | `string` | No | - |  |
 | `identifier` | `string` | No | - |  |
 | `items` | `array` | No | - |  |
 | `name` | `string` | **Yes** | - |  |
+
+<details>
+<summary>Property details</summary>
+#### `defaultUser`
+
+Owner UID applied to all files of this volume at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items may override this with &#39;user&#39;.
+</details>
 
   </TabItem>
   <TabItem label="nfs">
@@ -458,6 +474,7 @@ persistence:
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `medium` | `string` | No | - | Storage medium. Set to &#39;Memory&#39; for tmpfs (RAM-ba... |
+| `mode` | `string` | No | - | Unix permission bits (octal, between 0000 and 01777) set ... |
 | `sizeLimit` | `string` | No | - | Maximum size of the volume (e.g. &#39;1Gi&#39;). Only enf... |
 
 <details>
@@ -465,6 +482,9 @@ persistence:
 #### `medium`
 
 Storage medium. Set to &#39;Memory&#39; for tmpfs (RAM-backed). Leave empty for node disk.
+#### `mode`
+
+Unix permission bits (octal, between 0000 and 01777) set on the emptyDir directory. If unset, the directory is created with 0777. (Requires Kubernetes 1.38 or newer)
 #### `sizeLimit`
 
 Maximum size of the volume (e.g. &#39;1Gi&#39;). Only enforced for tmpfs.
@@ -581,6 +601,7 @@ persistence:
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `defaultMode` | `integer` | No | - | Permissions applied to the projected files, in octal (for... |
+| `defaultUser` | `integer` | No | - | Owner UID applied to all projected files at creation time... |
 | `sources` | `array` | **Yes** | - | The list of volume projections to mount into this volume. |
 
 <details>
@@ -588,6 +609,9 @@ persistence:
 #### `defaultMode`
 
 Permissions applied to the projected files, in octal (for example 0400). Individual items may override this.
+#### `defaultUser`
+
+Owner UID applied to all projected files at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual source items may override this with &#39;user&#39;.
 </details>
 
   </TabItem>

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.4.0/charts/library/common/schemas/persistence.json",
+  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.0/charts/library/common/schemas/persistence.json",
   "$defs": {
     "item": {
       "properties": {
@@ -189,6 +189,11 @@
           "type": "integer",
           "format": "int32"
         },
+        "defaultUser": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Owner UID applied to all files of this volume at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items may override this with 'user'."
+        },
         "items": {
           "type": "array",
           "items": {
@@ -203,6 +208,11 @@
               },
               "path": {
                 "type": "string"
+              },
+              "user": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Owner UID for this individual file. Takes precedence over 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
               }
             }
           }
@@ -304,6 +314,11 @@
           "type": "integer",
           "format": "int32"
         },
+        "defaultUser": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Owner UID applied to all files of this volume at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items may override this with 'user'."
+        },
         "items": {
           "type": "array",
           "items": {
@@ -318,6 +333,11 @@
               },
               "path": {
                 "type": "string"
+              },
+              "user": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Owner UID for this individual file. Takes precedence over 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
               }
             }
           }
@@ -371,6 +391,10 @@
         "sizeLimit": {
           "type": "string",
           "description": "Maximum size of the volume (e.g. '1Gi'). Only enforced for tmpfs."
+        },
+        "mode": {
+          "type": "string",
+          "description": "Unix permission bits (octal, between 0000 and 01777) set on the emptyDir directory. If unset, the directory is created with 0777. (Requires Kubernetes 1.38 or newer)"
         }
       }
     },
@@ -485,6 +509,11 @@
           "type": "integer",
           "description": "Permissions applied to the projected files, in octal (for example 0400). Individual items may override this."
         },
+        "defaultUser": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Owner UID applied to all projected files at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual source items may override this with 'user'."
+        },
         "sources": {
           "type": "array",
           "description": "The list of volume projections to mount into this volume.",
@@ -553,6 +582,11 @@
               "type": "boolean",
               "description": "Whether the ConfigMap must be defined for the pod to start."
             },
+            "defaultUser": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Owner UID applied to all files from this source at creation time. Requires Kubernetes 1.38 or newer (KEP-5936). Individual items may override this with 'user'."
+            },
             "items": {
               "type": "array",
               "description": "Map specific keys to specific paths within the volume.",
@@ -576,6 +610,11 @@
             "optional": {
               "type": "boolean",
               "description": "Whether the Secret must be defined for the pod to start."
+            },
+            "defaultUser": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Owner UID applied to all files from this source at creation time. Requires Kubernetes 1.38 or newer (KEP-5936). Individual items may override this with 'user'."
             },
             "items": {
               "type": "array",
@@ -607,6 +646,11 @@
         "mode": {
           "type": "integer",
           "description": "Permissions applied to this file, in octal (for example 0400)."
+        },
+        "user": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Owner UID for this individual file. Takes precedence over the source-level 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
         }
       }
     },

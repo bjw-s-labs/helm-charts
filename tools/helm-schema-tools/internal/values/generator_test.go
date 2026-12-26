@@ -143,6 +143,42 @@ func TestGenerator_Generate_AdditionalProperties(t *testing.T) {
 	}
 }
 
+func TestGenerator_Generate_MapUsesDirectExampleWithoutSyntheticEntry(t *testing.T) {
+	schema := []byte(`{
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"items": {
+				"type": "object",
+				"description": "Configurable items.",
+				"additionalProperties": {
+					"type": "object",
+					"properties": {
+						"template": {"type": "string"},
+						"persist": {"type": "boolean", "default": true}
+					},
+					"required": ["template"],
+					"examples": ["items:\n  main:\n    template: \"{{ randAlphaNum 32 }}\"\n    persist: true"]
+				}
+			}
+		}
+	}`)
+
+	result, err := NewGenerator().Generate(schema)
+	if err != nil {
+		t.Fatalf("Generate failed: %v", err)
+	}
+	out := string(result)
+	expected := "#   items:\n#     main:\n#       template: \"{{ randAlphaNum 32 }}\"\n#       persist: true\nitems: {}\n"
+	if !strings.Contains(out, expected) {
+		t.Errorf("Direct map example has incorrect indentation or duplicates the synthetic entry:\n%s", out)
+	}
+	if strings.Contains(out, "Example entry - rename as needed") {
+		t.Errorf("Direct map example must not include a synthetic entry:\n%s", out)
+	}
+	assertValidYAML(t, result)
+}
+
 func TestGenerator_Generate_RequiredFieldsExpanded(t *testing.T) {
 	schema := []byte(`{
 		"$schema": "https://json-schema.org/draft/2020-12/schema",

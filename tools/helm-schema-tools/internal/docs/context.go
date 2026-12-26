@@ -10,14 +10,15 @@ type IndexContext struct {
 
 // PageContext is the template data for a single property page.
 type PageContext struct {
-	Name        string
-	Description string
-	Schema      *jsonschema.Schema
-	Properties  []*NamedProperty // direct or instance properties, sorted
-	ChildPages  []string
-	IsMap       bool           // true when the property uses additionalProperties
-	ParentName  string         // only set when IsMap is true
-	Variants    []*TypeVariant // oneOf branches with const type fields
+	Name              string
+	Description       string
+	Schema            *jsonschema.Schema
+	Properties        []*NamedProperty // direct or instance properties, sorted
+	ChildPages        []string
+	IsMap             bool           // true when the property uses additionalProperties
+	HasDirectExamples bool           // true when a direct string example replaces the generic map usage
+	ParentName        string         // only set when IsMap is true
+	Variants          []*TypeVariant // oneOf branches with const type fields
 }
 
 // NamedProperty pairs a property key with its schema and precomputed metadata.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.4.0/charts/library/common/schemas/containers.json",
+  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.0/charts/library/common/schemas/containers.json",
   "$defs": {
     "container": {
       "type": "object",
@@ -102,6 +102,10 @@
           "description": "Keep the standard input open on the container.",
           "type": "boolean",
           "default": false
+        },
+        "stopSignal": {
+          "description": "Signal to send to the container process when it is stopped, overriding the STOPSIGNAL from the container image. For example 'SIGTERM' or 'SIGUSR1'. (Requires Kubernetes 1.38 or newer)",
+          "type": "string"
         },
         "terminationMessagePath": {
           "description": "Path at which the file to which the container's termination message will be written is mounted into the container's filesystem. See https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle for details.",
@@ -329,6 +333,22 @@
         "service": {
           "description": "Identifier of a container port or service to probe. When unset, the probe uses the container's primary port.",
           "type": "string"
+        },
+        "protocol": {
+          "description": "Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe over HTTP/2 cleartext (h2c), for example for gRPC services without TLS. (Requires Kubernetes 1.38 or newer)",
+          "type": "string",
+          "enum": [
+            "HTTP",
+            "HTTP2"
+          ]
+        },
+        "mode": {
+          "description": "Connection mode for GRPC probes. Set to 'TLS' to use TLS without certificate verification. (Requires Kubernetes 1.38 or newer)",
+          "type": "string",
+          "enum": [
+            "PLAINTEXT",
+            "TLS"
+          ]
         },
         "spec": {
           "description": "Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged with values derived from `type`/`command`/`path`/`port`. Typical fields include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`.",

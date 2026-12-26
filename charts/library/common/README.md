@@ -1,6 +1,6 @@
 # common
 
-![Version: 5.4.0](https://img.shields.io/badge/Version-5.4.0-informational?style=flat-square) ![Type: library](https://img.shields.io/badge/Type-library-informational?style=flat-square)
+![Version: 5.5.0](https://img.shields.io/badge/Version-5.5.0-informational?style=flat-square) ![Type: library](https://img.shields.io/badge/Type-library-informational?style=flat-square)
 
 Function library for Helm charts
 
@@ -31,11 +31,11 @@ Include this chart as a dependency in your `Chart.yaml` e.g.
 # Chart.yaml
 dependencies:
   - name: common
-    version: 5.4.0
+    version: 5.5.0
     repository: https://bjw-s-labs.github.io/helm-charts/
 ```
 
-For more information, take a look at the [Docs](http://bjw-s-labs.github.io/helm-charts/docs/common-library/introduction/).
+For more information, take a look at the [Docs](https://bjw-s-labs.github.io/helm-charts/docs/).
 
 ## Configuration
 
@@ -49,7 +49,7 @@ These values will be validated by a JSON schema which can be found [here](https:
 
 ## Support
 
-- See the [Docs](http://bjw-s-labs.github.io/helm-charts/docs/)
+- See the [Docs](https://bjw-s-labs.github.io/helm-charts/docs/)
 - Open an [issue](https://github.com/bjw-s-labs/helm-charts/issues/new/choose)
 - Join the home-operations [Discord](https://discord.gg/home-operations) community
 

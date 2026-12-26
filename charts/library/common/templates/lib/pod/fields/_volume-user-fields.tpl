@@ -1,0 +1,42 @@
+{{- /*
+KEP-5936 AtomicWriteVolumeUserFields (beta, enabled by default in Kubernetes 1.38).
+Keeps the per-item "user" UID field only on clusters >= 1.38 and strips it otherwise.
+*/ -}}
+{{- define "bjw-s.common.lib.pod.field.atomicWriteUserFields.items" -}}
+  {{- $gte38 := ge (.rootContext.Capabilities.KubeVersion.Minor | int) 38 -}}
+  {{- $items := list -}}
+  {{- range .items -}}
+    {{- if $gte38 -}}
+      {{- $items = append $items . -}}
+    {{- else -}}
+      {{- $items = append $items (omit . "user") -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $items | toYaml -}}
+{{- end -}}
+
+{{- /*
+KEP-5936 AtomicWriteVolumeUserFields (beta, enabled by default in Kubernetes 1.38).
+Processes projected volume sources, keeping "defaultUser" and per-item "user"
+UID fields only on clusters >= 1.38 and stripping them otherwise.
+*/ -}}
+{{- define "bjw-s.common.lib.pod.field.atomicWriteUserFields.sources" -}}
+  {{- $rootContext := .rootContext -}}
+  {{- $gte38 := ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38 -}}
+  {{- $sources := list -}}
+  {{- range .sources -}}
+    {{- $src := . -}}
+    {{- range $kind := list "configMap" "secret" "downwardAPI" -}}
+      {{- if hasKey $src $kind -}}
+        {{- if not $gte38 -}}
+          {{- $_ := set $src $kind (omit (get $src $kind) "defaultUser") -}}
+        {{- end -}}
+        {{- if hasKey (get $src $kind) "items" -}}
+          {{- $_ := set (get $src $kind) "items" (include "bjw-s.common.lib.pod.field.atomicWriteUserFields.items" (dict "rootContext" $rootContext "items" (get $src $kind).items) | fromYamlArray) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $sources = append $sources $src -}}
+  {{- end -}}
+  {{- $sources | toYaml -}}
+{{- end -}}

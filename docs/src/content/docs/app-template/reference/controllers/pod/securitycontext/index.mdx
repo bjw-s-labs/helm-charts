@@ -21,6 +21,7 @@ Configure the Security Context for the Pod.
 | `runAsGroup` | `integer` | No | - | The GID to run the entrypoint of the container process. U... |
 | `runAsNonRoot` | `boolean` | No | - | Indicates that the container must run as a non-root user.... |
 | `runAsUser` | `integer` | No | - | The UID to run the entrypoint of the container process. D... |
+| `seLinuxChangePolicy` | `string` | No | - | seLinuxChangePolicy defines how the SELinux context of a ... |
 | [`seLinuxOptions`](./selinuxoptions/) | `object` | No | - | The SELinux context to be applied to all containers. If u... |
 | [`seccompProfile`](./seccompprofile/) | `object` | No | - | The seccomp options to use by the containers in this pod.... |
 | `supplementalGroups` | `array` | No | - | A list of groups applied to the first process run in each... |
@@ -52,6 +53,12 @@ Indicates that the container must run as a non-root user. If true, the Kubelet w
 #### runAsUser
 
 The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.
+
+#### seLinuxChangePolicy
+
+seLinuxChangePolicy defines how the SELinux context of a volume is changed before being exposed inside the pod. Valid values are &#34;Mount&#34; and &#34;Recursive&#34;. If not specified, &#34;Mount&#34; is used. Recursive is needed when two pods share a ReadWriteMany volume from a CSI driver with seLinuxMount enabled (on by default since Kubernetes 1.37). Note that this field cannot be set when spec.os.name is windows.
+
+**Allowed values:** `Mount`, `Recursive`
 
 #### supplementalGroups
 

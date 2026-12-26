@@ -244,6 +244,13 @@ defaultPodOptions:
     # value specified in SecurityContext takes precedence for that container. Note
     # that this field cannot be set when spec.os.name is windows.
     # runAsUser:
+    # -- (string) seLinuxChangePolicy defines how the SELinux context of a volume is
+    # changed before being exposed inside the pod. Valid values are "Mount" and
+    # "Recursive". If not specified, "Mount" is used. Recursive is needed when two
+    # pods share a ReadWriteMany volume from a CSI driver with seLinuxMount enabled
+    # (on by default since Kubernetes 1.37). Note that this field cannot be set when
+    # spec.os.name is windows.
+    # seLinuxChangePolicy:
     # -- The SELinux context to be applied to all containers. If unspecified, the
     # container runtime will allocate a random SELinux context for each container.
     # May also be set in SecurityContext. If set in both SecurityContext and
@@ -531,6 +538,13 @@ controllers: {}
       # value specified in SecurityContext takes precedence for that container. Note
       # that this field cannot be set when spec.os.name is windows.
       # runAsUser:
+      # -- (string) seLinuxChangePolicy defines how the SELinux context of a volume is
+      # changed before being exposed inside the pod. Valid values are "Mount" and
+      # "Recursive". If not specified, "Mount" is used. Recursive is needed when two
+      # pods share a ReadWriteMany volume from a CSI driver with seLinuxMount enabled
+      # (on by default since Kubernetes 1.37). Note that this field cannot be set when
+      # spec.os.name is windows.
+      # seLinuxChangePolicy:
       # -- The SELinux context to be applied to all containers. If unspecified, the
       # container runtime will allocate a random SELinux context for each container.
       # May also be set in SecurityContext. If set in both SecurityContext and
@@ -870,6 +884,13 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
+        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
+        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
+        # (Requires Kubernetes 1.38 or newer)
+        # protocol:
+        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
+        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # mode:
         # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
         # with values derived from `type`/`command`/`path`/`port`. Typical fields
         # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
@@ -964,6 +985,13 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
+        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
+        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
+        # (Requires Kubernetes 1.38 or newer)
+        # protocol:
+        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
+        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # mode:
         # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
         # with values derived from `type`/`command`/`path`/`port`. Typical fields
         # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
@@ -1058,6 +1086,13 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
+        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
+        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
+        # (Requires Kubernetes 1.38 or newer)
+        # protocol:
+        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
+        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # mode:
         # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
         # with values derived from `type`/`command`/`path`/`port`. Typical fields
         # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
@@ -1238,6 +1273,10 @@ controllers: {}
         # type: ""
       # -- Keep the standard input open on the container.
       # stdin: false
+      # -- (string) Signal to send to the container process when it is stopped,
+      # overriding the STOPSIGNAL from the container image. For example 'SIGTERM' or
+      # 'SIGUSR1'. (Requires Kubernetes 1.38 or newer)
+      # stopSignal:
       # -- (string) Path at which the file to which the container's termination
       # message will be written is mounted into the container's filesystem. See
       # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle
@@ -1410,6 +1449,13 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
+        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
+        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
+        # (Requires Kubernetes 1.38 or newer)
+        # protocol:
+        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
+        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # mode:
         # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
         # with values derived from `type`/`command`/`path`/`port`. Typical fields
         # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
@@ -1504,6 +1550,13 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
+        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
+        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
+        # (Requires Kubernetes 1.38 or newer)
+        # protocol:
+        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
+        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # mode:
         # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
         # with values derived from `type`/`command`/`path`/`port`. Typical fields
         # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
@@ -1598,6 +1651,13 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
+        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
+        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
+        # (Requires Kubernetes 1.38 or newer)
+        # protocol:
+        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
+        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # mode:
         # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
         # with values derived from `type`/`command`/`path`/`port`. Typical fields
         # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
@@ -1778,6 +1838,10 @@ controllers: {}
         # type: ""
       # -- Keep the standard input open on the container.
       # stdin: false
+      # -- (string) Signal to send to the container process when it is stopped,
+      # overriding the STOPSIGNAL from the container image. For example 'SIGTERM' or
+      # 'SIGUSR1'. (Requires Kubernetes 1.38 or newer)
+      # stopSignal:
       # -- (string) Path at which the file to which the container's termination
       # message will be written is mounted into the container's filesystem. See
       # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle
@@ -1954,8 +2018,13 @@ secrets: {}
   # main:
     # -- Set to false to disable the Secret.
     # enabled: true
-    # -- Set to true to include this Secret in the checksum calculation for rolling
-    # updates.
+    # -- Include this Secret in the `checksum/secrets` pod template annotation so
+    # changes can trigger a rolling update. The checksum is a fingerprint of the
+    # Secret contents. It does not contain the values. A reader who knows the other
+    # checksum inputs can use the annotation to test guesses for weak or predictable
+    # values. If this Secret contains such values, set `includeInChecksum` to
+    # `false`. To restart pods when the Secret changes, use a separate rollout
+    # trigger that does not depend on Secret contents.
     # includeInChecksum: true
     # -- Specify a list of controller identifiers for which to include this Secret
     # in the checksum calculation for rolling updates.
@@ -1966,6 +2035,15 @@ secrets: {}
     # labels: {}
     # -- (string) Secret type.
     # type:
+    # -- Secret data content. Values must use base64 encoding, either as plain
+    # strings or as objects that can reuse values stored in an existing Secret.
+    # @default -- See below
+    #   data:
+    #     username: dXNlcm5hbWU=
+    #     password:
+    #       value: "{{ randAlphaNum 32 | b64enc }}"
+    #       preferExistingSecret: true
+    # data: {}
     # -- Secret stringData content.
     # stringData: {}
     # -- (string) Override the default resource name. Mutually exclusive with prefix

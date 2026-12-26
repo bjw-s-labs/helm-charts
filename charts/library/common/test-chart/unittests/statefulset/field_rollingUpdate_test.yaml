@@ -35,6 +35,25 @@ tests:
       - notExists:
           path: spec.updateStrategy.rollingUpdate
 
+  - it: renders Recreate without rollingUpdate options on Kubernetes 1.37
+    capabilities:
+      majorVersion: 1
+      minorVersion: 37
+    set:
+      controllers.main:
+        strategy: Recreate
+        rollingUpdate:
+          partition: 2
+    documentSelector:
+      path: $[?(@.kind == "StatefulSet")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.updateStrategy.type
+          value: Recreate
+      - notExists:
+          path: spec.updateStrategy.rollingUpdate
+
   - it: strategy RollingUpdate with partition only should render partition
     set:
       controllers.main:

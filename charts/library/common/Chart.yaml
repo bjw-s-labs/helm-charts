@@ -3,7 +3,7 @@ apiVersion: v2
 name: common
 description: Function library for Helm charts
 type: library
-version: 5.4.0
+version: 5.5.0
 kubeVersion: ">=1.31.0-0"
 keywords:
   - common
@@ -18,13 +18,31 @@ annotations:
   artifacthub.io/changes: |-
     - kind: added
       description: |-
-        Added volumeMode (Filesystem | Block) for persistentVolumeClaim (including existingClaim), ephemeral and statefulset volumeClaimTemplates. Block items are attached to containers as volumeDevices (raw block devices) instead of volumeMounts.
+        Added explicit `data` support for Secrets.
+    - kind: added
+      description: |-
+        Added per-key `preferExistingSecret` support for Secret `data` values, reusing values stored in an existing Secret across upgrades.
+    - kind: added
+      description: |-
+        Added `stopSignal` for containers. Rendered only on Kubernetes 1.38 or newer.
+    - kind: added
+      description: |-
+        Added `protocol: HTTP2` (h2c) support for HTTP/HTTPS probes. Rendered only on Kubernetes 1.38 or newer.
+    - kind: added
+      description: |-
+        Added `mode: TLS` support for gRPC probes. Rendered only on Kubernetes 1.38 or newer.
+    - kind: added
+      description: |-
+        Added `mode` (Unix permission bits) support for `emptyDir` persistence items. Rendered only on Kubernetes 1.38 or newer.
+    - kind: added
+      description: |-
+        Added file owner UID fields (`defaultUser` and per-item `user`, KEP-5936) for `configMap`, `secret` and `projected` persistence items. Rendered only on Kubernetes 1.38 or newer.
+    - kind: added
+      description: |-
+        Added the `Recreate` update strategy for StatefulSets. Kubernetes 1.38 enables it by default. On Kubernetes 1.37, enable `StatefulSetRecreateStrategy` to use it.
     - kind: fixed
       description: |-
-        Fixed loader.generate failing when .Values is Helm's own Values type (no .Values.common)
+        Fixed values schema rejecting `seLinuxChangePolicy` in pod-level `securityContext` (and `defaultPodOptions.securityContext`)
     - kind: fixed
       description: |-
-        Removed duplicate _enabled_roles.tpl from lib/pvc (canonical definition lives in lib/role)
-    - kind: fixed
-      description: |-
-        Fixed slow rendering of many Routes, Ingresses, Services, ServiceAccounts and ListenerSets. Each object is now built once instead of once for each object of the same kind.
+        Fixed the documentation link in the README. The previous URL returned 404.
