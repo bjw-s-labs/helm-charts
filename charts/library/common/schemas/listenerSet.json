@@ -40,7 +40,7 @@
               "type": "string"
             },
             "name": {
-              "description": "Name of the referenced Gateway. This field is required.",
+              "description": "Name of the referenced Gateway. Required.",
               "type": "string"
             },
             "namespace": {
@@ -53,28 +53,28 @@
           ]
         },
         "listeners": {
-          "description": "Listeners associated with this ListenerSet. Each listener defines how the attached Gateway listens for connections.",
+          "description": "Listeners for this ListenerSet. Each listener defines how the attached Gateway listens for connections.",
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
             "properties": {
               "name": {
-                "description": "Name of the Listener. This name must be unique within the ListenerSet.",
+                "description": "Name of the listener. Must be unique within the ListenerSet.",
                 "type": "string"
               },
               "hostname": {
-                "description": "Hostname specifies the virtual hostname to match for protocol types that define this concept.",
+                "description": "Hostname to match, for protocol types that define this concept.",
                 "type": "string"
               },
               "port": {
-                "description": "Port is the network port on which this listener listens.",
+                "description": "Network port this listener listens on.",
                 "type": "integer",
                 "minimum": 1,
                 "maximum": 65535
               },
               "protocol": {
-                "description": "Protocol specifies the network protocol this listener expects to receive.",
+                "description": "Network protocol this listener expects to receive.",
                 "type": "string",
                 "enum": [
                   "HTTP",
@@ -85,12 +85,12 @@
                 ]
               },
               "tls": {
-                "description": "TLS is the TLS configuration for the Listener. Required when the protocol is 'HTTPS' or 'TLS'. Additional TLS configuration fields (e.g. options, frontendValidation) are passed through as-is.",
+                "description": "TLS configuration for the listener. Required when the protocol is 'HTTPS' or 'TLS'. Additional TLS fields (e.g. options, frontendValidation) pass through as-is.",
                 "type": "object",
                 "additionalProperties": true,
                 "properties": {
                   "mode": {
-                    "description": "Mode defines the TLS behavior for the listener. 'Terminate' terminates TLS at the Gateway, 'Passthrough' forwards the TLS session to the backend.",
+                    "description": "TLS behavior for the listener. 'Terminate' ends TLS at the Gateway. 'Passthrough' forwards the TLS session to the backend.",
                     "type": "string",
                     "enum": [
                       "Terminate",
@@ -98,22 +98,22 @@
                     ]
                   },
                   "certificateRefs": {
-                    "description": "CertificateRefs contains a series of references to Kubernetes objects that contain TLS certificates and private keys.",
+                    "description": "References to Kubernetes objects that contain TLS certificates and private keys.",
                     "type": "array",
                     "items": {
                       "type": "object",
                       "additionalProperties": false,
                       "properties": {
                         "group": {
-                          "description": "Group is the group of the referenced object. Defaults to an empty string (core group).",
+                          "description": "Group of the referenced object. Defaults to an empty string (core group).",
                           "type": "string"
                         },
                         "kind": {
-                          "description": "Kind is the kind of the referenced object. Defaults to 'Secret'.",
+                          "description": "Kind of the referenced object. Defaults to 'Secret'.",
                           "type": "string"
                         },
                         "name": {
-                          "description": "Name is the name of the referenced object.",
+                          "description": "Name of the referenced object.",
                           "type": "string"
                         }
                       }
@@ -122,17 +122,17 @@
                 }
               },
               "allowedRoutes": {
-                "description": "AllowedRoutes defines the types of routes that are allowed to attach to the Gateway listeners configured by this ListenerSet. Additional allowedRoutes fields are passed through as-is.",
+                "description": "Route types allowed to attach to the Gateway listeners configured by this ListenerSet. Additional allowedRoutes fields pass through as-is.",
                 "type": "object",
                 "additionalProperties": true,
                 "properties": {
                   "namespaces": {
-                    "description": "Namespaces indicates from which namespaces Routes may attach to this listener.",
+                    "description": "Namespaces from which Routes may attach to this listener.",
                     "type": "object",
                     "additionalProperties": false,
                     "properties": {
                       "from": {
-                        "description": "From defines which namespaces Routes may originate from. Defaults to 'Same'.",
+                        "description": "Namespaces Routes may originate from. Defaults to 'Same'.",
                         "type": "string",
                         "enum": [
                           "Same",
@@ -141,14 +141,14 @@
                         ]
                       },
                       "selector": {
-                        "description": "Selector is a label selector used to select namespaces when 'from' is set to 'Selector'.",
+                        "description": "Label selector for namespaces, used when 'from' is 'Selector'.",
                         "type": "object",
                         "additionalProperties": true
                       }
                     }
                   },
                   "kinds": {
-                    "description": "Kinds specifies groups and kinds of Routes that are allowed to attach to this listener.",
+                    "description": "Groups and kinds of Routes allowed to attach to this listener.",
                     "type": "array",
                     "items": {
                       "type": "object",

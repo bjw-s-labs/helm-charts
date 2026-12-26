@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for all Route objects that are created
+Blueprint for all Route objects created
 within the common library.
 */}}
 {{- define "bjw-s.common.class.route" -}}

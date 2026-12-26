@@ -17,12 +17,12 @@
           "default": true
         },
         "includeInChecksum": {
-          "description": "Set to true to include this ConfigMap in the checksum calculation for rolling updates.",
+          "description": "Set to true to include this ConfigMap in rolling-update checksums.",
           "type": "boolean",
           "default": true
         },
         "includeChecksumInControllers": {
-          "description": "Specify a list of controller identifiers for which to include this ConfigMap in the checksum calculation for rolling updates.",
+          "description": "List controller identifiers to include this ConfigMap in their rolling-update checksums.",
           "type": "array"
         },
         "annotations": {

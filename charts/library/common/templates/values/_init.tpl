@@ -3,7 +3,7 @@ Merge the local chart values and the common chart defaults
 */}}
 {{/*
 Strings are evaluated against the post-merge root context.
-Annotation, label and extra selector label keys are evaluated because they are user-defined labels and metadata.
+Annotation, label and extra selector label keys are user-defined, so they are evaluated.
 ExternalSecret target template data is intentionally deferred for downstream evaluation.
 */}}
 {{- define "bjw-s.common.values.evaluateTemplate" -}}

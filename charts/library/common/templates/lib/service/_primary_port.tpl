@@ -15,14 +15,14 @@ Return the primary port for a given Service object.
     {{- end -}}
   {{- end -}}
 
-  {{- /* Determine the port that has been marked as primary */ -}}
+  {{- /* Determine the port marked as primary */ -}}
   {{- range $name, $port := $filteredPorts -}}
     {{- if and (hasKey $port "primary") $port.primary -}}
       {{- $result = $port -}}
     {{- end -}}
   {{- end -}}
 
-  {{- /* Return the first port (alphabetically) if none has been explicitly marked as primary */ -}}
+  {{- /* Return the first port (alphabetically) if none is explicitly marked as primary */ -}}
   {{- if not $result -}}
     {{- $firstPortKey := keys $filteredPorts | sortAlpha | first -}}
     {{- if $firstPortKey -}}

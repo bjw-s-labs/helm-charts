@@ -19,8 +19,8 @@ Pod-level options for this controller.
 | [`affinity`](./affinity/) | `object` | No | - | Set affinity constraint rules. See https://kubernetes.io/... |
 | `annotations` | `object / null` | No | - | Annotations to set on the item. Keys and values support H... |
 | `automountServiceAccountToken` | `boolean` | No | `false` | Set to true to automatically mount the service account to... |
-| [`dnsConfig`](./dnsconfig/) | `object` | No | - | Specifies the DNS parameters of a pod. Parameters specifi... |
-| `dnsPolicy` | `string` | No | - | Configure the Pod DNS policy. Defaults to &#39;ClusterFir... |
+| [`dnsConfig`](./dnsconfig/) | `object` | No | - | DNS parameters of the pod. These merge into the generated... |
+| `dnsPolicy` | `string` | No | - | Pod DNS policy. Defaults to &#39;ClusterFirst&#39; when h... |
 | `enableServiceLinks` | `boolean` | No | `false` | Enable/disable the generation of environment variables fo... |
 | `hostAliases` | `array` | No | - | Use hostAliases to add custom entries to /etc/hosts - map... |
 | `hostIPC` | `boolean` | No | `false` | Set to true to use the host&#39;s ipc namespace. |
@@ -32,13 +32,13 @@ Pod-level options for this controller.
 | `labels` | `object / null` | No | - | Labels to set on the item. Keys and values support Helm t... |
 | `nodeSelector` | `object` | No | - | Node selection constraint. See https://kubernetes.io/docs... |
 | `priorityClassName` | `string` | No | - | Custom priority class for different treatment by the sche... |
-| `resizePolicy` | `array` | No | - | Pod-level resize policy for controlling container restart... |
-| `resourceClaims` | `array` | No | - | ResourceClaims defines which ResourceClaims must be alloc... |
+| `resizePolicy` | `array` | No | - | Pod-level resize policy for container restart on resource... |
+| `resourceClaims` | `array` | No | - | ResourceClaims that must be allocated and reserved before... |
 | [`resources`](./resources/) | `object` | No | - | Set the resource requests / limits for the Pod. (Requires... |
 | `restartPolicy` | `string` | No | - | Set container restart policy. Defaults to &#39;Always&#39... |
 | `runtimeClassName` | `string` | No | - | Set a runtimeClassName other than the default one (ie: `n... |
 | `schedulerName` | `string` | No | - | Set a custom scheduler name. |
-| `schedulingGates` | `array` | No | - | SchedulingGates is an opaque list of values that if speci... |
+| `schedulingGates` | `array` | No | - | An opaque list of values that blocks pod scheduling. If i... |
 | [`securityContext`](./securitycontext/) | `object` | No | - | Configure the Security Context for the Pod. |
 | `shareProcessNamespace` | `boolean / null` | No | `false` | Allows sharing process namespace between containers in a ... |
 | `terminationGracePeriodSeconds` | `integer / null` | No | - | Duration in seconds the pod needs to terminate gracefully... |
@@ -57,7 +57,7 @@ Set to true to automatically mount the service account token.
 
 #### dnsPolicy
 
-Configure the Pod DNS policy. Defaults to &#39;ClusterFirst&#39; if hostNetwork is false and &#39;ClusterFirstWithHostNet&#39; if hostNetwork is true.
+Pod DNS policy. Defaults to &#39;ClusterFirst&#39; when hostNetwork is false, &#39;ClusterFirstWithHostNet&#39; when hostNetwork is true.
 
 #### enableServiceLinks
 
@@ -71,7 +71,7 @@ See https://kubernetes.io/docs/concepts/services-networking/add-entries-to-pod-e
 
 #### hostNetwork
 
-Set to false to disable host networking on the Pod. When using hostNetwork, make sure you set dnsPolicy to &#39;ClusterFirstWithHostNet&#39;
+Set to false to disable host networking on the Pod. When using hostNetwork, set dnsPolicy to &#39;ClusterFirstWithHostNet&#39;
 
 #### hostUsers
 
@@ -92,11 +92,11 @@ Custom priority class for different treatment by the scheduler.
 
 #### resizePolicy
 
-Pod-level resize policy for controlling container restart on resource resize. (Requires Kubernetes 1.36 or newer with InPlacePodLevelResourcesVerticalScaling enabled)
+Pod-level resize policy for container restart on resource resize. (Requires Kubernetes 1.36 or newer with InPlacePodLevelResourcesVerticalScaling enabled)
 
 #### resourceClaims
 
-ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name. (Requires Kubernetes 1.32 or newer)
+ResourceClaims that must be allocated and reserved before the Pod can start. Containers that consume them by name get the resources. (Requires Kubernetes 1.32 or newer)
 
 #### restartPolicy
 
@@ -108,7 +108,7 @@ Set a runtimeClassName other than the default one (ie: `nvidia`).
 
 #### schedulingGates
 
-SchedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
+An opaque list of values that blocks pod scheduling. If it is not empty, the pod stays in the SchedulingGated state and the scheduler does not try to schedule it.
 See https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/
 
 #### shareProcessNamespace

@@ -7,7 +7,7 @@ Renders the Service objects required by the chart.
   {{- /* Generate named Services as required */ -}}
   {{- $enabledServices := (include "bjw-s.common.lib.service.enabledServices" (dict "rootContext" $rootContext) | fromYaml ) -}}
   {{- range $identifier := keys $enabledServices -}}
-    {{- /* Use the object that enabledServices already built. A call to getByIdentifier here would build all objects again. */ -}}
+    {{- /* Reuse the object that enabledServices already built. A getByIdentifier call would rebuild all objects. */ -}}
     {{- $serviceObject := get $enabledServices $identifier -}}
 
     {{- /* Perform validations on the Service before rendering */ -}}

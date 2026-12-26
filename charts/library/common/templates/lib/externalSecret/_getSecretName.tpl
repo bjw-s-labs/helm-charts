@@ -1,5 +1,5 @@
 {{/*
-Return the name of the Secret that is managed by an ExternalSecret object.
+Return the name of the Secret managed by an ExternalSecret object.
 */}}
 {{- define "bjw-s.common.lib.externalSecret.getSecretName" -}}
   {{- $externalSecretObject := . -}}

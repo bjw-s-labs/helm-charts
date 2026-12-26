@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=values.schema.json
 
-# -- Allows for configuring chart-wide settings
+# -- Configure chart-wide settings
 global:
   # -- (string) Set the chart name
   nameOverride: null
-  # -- (string) Set the chart fullname definition
+  # -- (string) Set the chart fullname
   fullnameOverride: null
   # -- Always append identifier slugs to resource names, regardless of the enabled
   # resource count.
@@ -15,10 +15,10 @@ global:
   labels: {}
   # -- Set additional global annotations.
   annotations: {}
-  # -- When true (default), automatically create a dedicated ServiceAccount using
-  # the release name as the identifier if no serviceAccount is explicitly
-  # configured. If any serviceAccount entries are present, the default is not
-  # created and user configuration takes precedence.
+  # -- When true (default), create a dedicated ServiceAccount with the release
+  # name as the identifier if no serviceAccount is explicitly configured. If any
+  # serviceAccount entries exist, the default is not created and user
+  # configuration takes precedence.
   createDefaultServiceAccount: true
   # -- Configure global string template evaluation.
   templateEvaluation: {}
@@ -26,8 +26,8 @@ global:
     # templates produced by templated values.
     # passes: 1
     # -- Paths excluded from global template evaluation. Each path is a list of map
-    # keys or array indexes represented as strings. Matching paths and their
-    # descendants are left unchanged.
+    # keys or array indexes as strings. Matching paths and their descendants stay
+    # unchanged.
     #   excludePaths:
     #     - [controllers, main, containers, main, env, VPN_PORT_FORWARDING_UP_COMMAND]
     # excludePaths: []
@@ -41,15 +41,14 @@ namespace:
   # -- Labels to set on the item. Keys and values support Helm templating.
   labels: {}
 
-# -- Set the strategy for the default pod options. Defaults to overwrite.
-# overwrite: If pod-level options are set, use those instead of the defaults.
-# merge: If pod-level options are set, merge them with the defaults.
+# -- Strategy for the default pod options. Defaults to overwrite. overwrite: use
+# pod-level options instead of the defaults. merge: merge pod-level options with
+# the defaults.
 defaultPodOptionsStrategy: overwrite
 
-# -- Set default options for all controllers / pods here. Each of these options
-# can be overridden on a controller level. Useful for setting node selectors,
-# tolerations, security contexts, or service accounts that should apply to every
-# pod.
+# -- Default options for all controllers and pods. Each option can be overridden
+# at the controller level. Useful for node selectors, tolerations, security
+# contexts, or service accounts that apply to every pod.
 defaultPodOptions:
   # -- Set affinity constraint rules. See
   # https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity
@@ -120,9 +119,9 @@ defaultPodOptions:
   annotations: {}
   # -- Set to true to automatically mount the service account token.
   automountServiceAccountToken: false
-  # -- Specifies the DNS parameters of a pod. Parameters specified here will be
-  # merged to the generated DNS configuration based on DNSPolicy. Configuring the
-  # `ndots` option may resolve nslookup issues on some Kubernetes setups.
+  # -- DNS parameters of the pod. These merge into the generated DNS configuration
+  # based on DNSPolicy. Setting `ndots` may resolve nslookup issues on some
+  # Kubernetes setups.
   dnsConfig: {}
     # -- A list of DNS name server IP addresses. This will be appended to the base
     # nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
@@ -136,8 +135,8 @@ defaultPodOptions:
     # the base search paths generated from DNSPolicy. Duplicated search paths will
     # be removed.
     # searches: []
-  # -- (string) Configure the Pod DNS policy. Defaults to 'ClusterFirst' if
-  # hostNetwork is false and 'ClusterFirstWithHostNet' if hostNetwork is true.
+  # -- (string) Pod DNS policy. Defaults to 'ClusterFirst' when hostNetwork is
+  # false, 'ClusterFirstWithHostNet' when hostNetwork is true.
   # dnsPolicy:
   # -- Enable/disable the generation of environment variables for services. See
   # https://kubernetes.io/docs/concepts/services-networking/connect-applications-service/#accessing-the-service
@@ -149,7 +148,7 @@ defaultPodOptions:
   # -- Set to true to use the host's ipc namespace.
   hostIPC: false
   # -- Set to false to disable host networking on the Pod. When using hostNetwork,
-  # make sure you set dnsPolicy to 'ClusterFirstWithHostNet'
+  # set dnsPolicy to 'ClusterFirstWithHostNet'
   hostNetwork: false
   # -- Set to true to use the host's pid namespace.
   hostPID: false
@@ -185,14 +184,12 @@ defaultPodOptions:
     # cannot exceed Limits. More info:
     # https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
     # requests: {}
-  # -- ResourceClaims defines which ResourceClaims must be allocated and reserved
-  # before the Pod is allowed to start. The resources will be made available to
-  # those containers which consume them by name. (Requires Kubernetes 1.32 or
-  # newer)
+  # -- ResourceClaims that must be allocated and reserved before the Pod can
+  # start. Containers that consume them by name get the resources. (Requires
+  # Kubernetes 1.32 or newer)
   resourceClaims: []
-  # -- Pod-level resize policy for controlling container restart on resource
-  # resize. (Requires Kubernetes 1.36 or newer with
-  # InPlacePodLevelResourcesVerticalScaling enabled)
+  # -- Pod-level resize policy for container restart on resource resize. (Requires
+  # Kubernetes 1.36 or newer with InPlacePodLevelResourcesVerticalScaling enabled)
   resizePolicy: []
   # -- (string) Set container restart policy. Defaults to 'Always'. When
   # controller.type is 'cronjob' it defaults to 'Never'.
@@ -201,10 +198,9 @@ defaultPodOptions:
   # runtimeClassName:
   # -- (string) Set a custom scheduler name.
   # schedulerName:
-  # -- SchedulingGates is an opaque list of values that if specified will block
-  # scheduling the pod. If schedulingGates is not empty, the pod will stay in the
-  # SchedulingGated state and the scheduler will not attempt to schedule the pod.
-  # See
+  # -- An opaque list of values that blocks pod scheduling. If it is not empty,
+  # the pod stays in the SchedulingGated state and the scheduler does not try to
+  # schedule it. See
   # https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/
   schedulingGates: []
   # -- Configure the Security Context for the Pod.
@@ -310,9 +306,9 @@ defaultPodOptions:
   # https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/
   topologySpreadConstraints: []
 
-# -- Define the Pod controllers to be generated by the chart. Each key is a
-# controller identifier. Supported types: deployment (default), statefulset,
-# daemonset, cronjob, job.
+# -- Define the Pod controllers to generate. Each key is a controller
+# identifier. Supported types: deployment (default), statefulset, daemonset,
+# cronjob, job.
 # @default -- See below
 
 #   controllers:
@@ -335,13 +331,13 @@ controllers: {}
     # -- Labels to set on the item. Keys and values support Helm templating.
     # labels: {}
     # -- Additional labels identifying this controller's pods. Included in pod
-    # labels and generated selectors for workloads, Services, policies, PodMonitors,
-    # disruption budgets and default topology spread constraints. Keys and values
-    # support Helm templating. These labels override the standard selector labels
-    # and take precedence over regular pod labels. Resource-specific
-    # extraSelectorLabels apply only to that resource's selector. Changing
-    # controller selector labels on an existing workload may require recreating it
-    # because workload selectors are immutable.
+    # labels and the generated selectors for workloads, Services, policies,
+    # PodMonitors, disruption budgets, and default topology spread constraints. Keys
+    # and values support Helm templating. These labels override the standard
+    # selector labels and take precedence over regular pod labels. Resource-specific
+    # extraSelectorLabels apply only to that resource's selector. Workload selectors
+    # are immutable, so changing them on an existing workload may require recreating
+    # it.
     # extraSelectorLabels: {}
     # -- Pod-level options for this controller.
     # pod: {}
@@ -414,9 +410,9 @@ controllers: {}
     # annotations: {}
     # -- Set to true to automatically mount the service account token.
     # automountServiceAccountToken: false
-    # -- Specifies the DNS parameters of a pod. Parameters specified here will be
-    # merged to the generated DNS configuration based on DNSPolicy. Configuring the
-    # `ndots` option may resolve nslookup issues on some Kubernetes setups.
+    # -- DNS parameters of the pod. These merge into the generated DNS configuration
+    # based on DNSPolicy. Setting `ndots` may resolve nslookup issues on some
+    # Kubernetes setups.
     # dnsConfig: {}
       # -- A list of DNS name server IP addresses. This will be appended to the base
       # nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
@@ -430,8 +426,8 @@ controllers: {}
       # the base search paths generated from DNSPolicy. Duplicated search paths will
       # be removed.
       # searches: []
-    # -- (string) Configure the Pod DNS policy. Defaults to 'ClusterFirst' if
-    # hostNetwork is false and 'ClusterFirstWithHostNet' if hostNetwork is true.
+    # -- (string) Pod DNS policy. Defaults to 'ClusterFirst' when hostNetwork is
+    # false, 'ClusterFirstWithHostNet' when hostNetwork is true.
     # dnsPolicy:
     # -- Enable/disable the generation of environment variables for services. See
     # https://kubernetes.io/docs/concepts/services-networking/connect-applications-service/#accessing-the-service
@@ -443,7 +439,7 @@ controllers: {}
     # -- Set to true to use the host's ipc namespace.
     # hostIPC: false
     # -- Set to false to disable host networking on the Pod. When using hostNetwork,
-    # make sure you set dnsPolicy to 'ClusterFirstWithHostNet'
+    # set dnsPolicy to 'ClusterFirstWithHostNet'
     # hostNetwork: false
     # -- Set to true to use the host's pid namespace.
     # hostPID: false
@@ -479,14 +475,12 @@ controllers: {}
       # cannot exceed Limits. More info:
       # https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
       # requests: {}
-    # -- ResourceClaims defines which ResourceClaims must be allocated and reserved
-    # before the Pod is allowed to start. The resources will be made available to
-    # those containers which consume them by name. (Requires Kubernetes 1.32 or
-    # newer)
+    # -- ResourceClaims that must be allocated and reserved before the Pod can
+    # start. Containers that consume them by name get the resources. (Requires
+    # Kubernetes 1.32 or newer)
     # resourceClaims: []
-    # -- Pod-level resize policy for controlling container restart on resource
-    # resize. (Requires Kubernetes 1.36 or newer with
-    # InPlacePodLevelResourcesVerticalScaling enabled)
+    # -- Pod-level resize policy for container restart on resource resize. (Requires
+    # Kubernetes 1.36 or newer with InPlacePodLevelResourcesVerticalScaling enabled)
     # resizePolicy: []
     # -- (string) Set container restart policy. Defaults to 'Always'. When
     # controller.type is 'cronjob' it defaults to 'Never'.
@@ -495,10 +489,9 @@ controllers: {}
     # runtimeClassName:
     # -- (string) Set a custom scheduler name.
     # schedulerName:
-    # -- SchedulingGates is an opaque list of values that if specified will block
-    # scheduling the pod. If schedulingGates is not empty, the pod will stay in the
-    # SchedulingGated state and the scheduler will not attempt to schedule the pod.
-    # See
+    # -- An opaque list of values that blocks pod scheduling. If it is not empty,
+    # the pod stays in the SchedulingGated state and the scheduler does not try to
+    # schedule it. See
     # https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/
     # schedulingGates: []
     # -- Configure the Security Context for the Pod.
@@ -604,8 +597,8 @@ controllers: {}
     # https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/
     # topologySpreadConstraints: []
     # -- (int) Number of desired pods. When a HorizontalPodAutoscaler is configured,
-    # `replicas` is automatically suppressed on the controller and propagated to HPA
-    # `minReplicas` if not explicitly set.
+    # `replicas` is suppressed on the controller and propagated to HPA `minReplicas`
+    # unless set explicitly.
     # replicas: null
     # -- (int) ReplicaSet revision history limit.
     # revisionHistoryLimit:
@@ -614,7 +607,7 @@ controllers: {}
     # -- Strategy for default container options. overwrite: use container-level
     # options if set. merge: merge container-level options with defaults.
     # defaultContainerOptionsStrategy: overwrite
-    # -- Default options for all (init)Containers. Each can be overridden on a
+    # -- Default options for all (init)Containers. Each can be overridden at the
     # container level.
     # defaultContainerOptions: {}
     # args: []
@@ -739,19 +732,18 @@ controllers: {}
       # args: []
       # -- Command for the container entrypoint.
       # command: []
-      # -- Specify container dependencies to determine render order.
+      # -- Container dependencies that determine the render order.
       # dependsOn: []
-      # -- Environment variables for the container. Supports multiple syntax styles:
-      # simple map (key: value), list of K8s v1.EnvVar entries, and valueFrom
-      # references (configMapKeyRef, secretKeyRef, fieldRef, resourceFieldRef). See
-      # the Environment Variables howto for detailed patterns and examples.
+      # -- Environment variables for the container. Supported styles: simple map (key:
+      # value), list of K8s v1.EnvVar entries, and valueFrom references
+      # (configMapKeyRef, secretKeyRef, fieldRef, resourceFieldRef). See the
+      # Environment Variables howto for patterns and examples.
       # env: []
-      # -- Secrets and/or ConfigMaps to load as environment variables in bulk. Each
-      # entry references either a ConfigMap (via `configMap` name or
-      # `configMapRef.identifier`), a Secret (via `secret` name or
-      # `secretRef.identifier`), or an ExternalSecret (via
-      # `externalSecretRef.identifier`), with optional `prefix`. See the Environment
-      # Variables howto for detailed patterns.
+      # -- Load Secrets and/or ConfigMaps as environment variables in bulk. Each entry
+      # references a ConfigMap (`configMap` name or `configMapRef.identifier`), a
+      # Secret (`secret` name or `secretRef.identifier`), or an ExternalSecret
+      # (`externalSecretRef.identifier`), with optional `prefix`. See the Environment
+      # Variables howto for patterns.
       # envFrom: []
       # -- Image configuration for the container.
       # image: {}
@@ -766,8 +758,7 @@ controllers: {}
       # -- Lifecycle event hooks (postStart, preStop) for the container. See
       # https://kubernetes.io/docs/tasks/configure-pod-container/attach-handler-lifecycle-event/
       # and
-      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle
-      # for details.
+      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle.
       # lifecycle: {}
       # -- PostStart is called immediately after a container is created. If the
       # handler fails, the container is terminated and restarted according to its
@@ -865,8 +856,7 @@ controllers: {}
       # -- Ports to expose from the container.
       # ports: []
       # -- Probe settings for the container. See
-      # https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
-      # for details.
+      # https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/.
       # probes: {}
       # -- Liveness probe configuration.
       # liveness: {}
@@ -884,9 +874,9 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
-        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
-        # (Requires Kubernetes 1.38 or newer)
+        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
+        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
+        # Kubernetes 1.38 or newer)
         # protocol:
         # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
         # certificate verification. (Requires Kubernetes 1.38 or newer)
@@ -965,9 +955,9 @@ controllers: {}
           # second. Minimum value is 1. More info:
           # https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
           # timeoutSeconds: null
-        # -- (string) Probe type. Defaults to `COMMAND` when command is configured,
-        # otherwise `TCP`. `AUTO` attempts to infer the probe type from the configured
-        # command or the container's ports.
+        # -- (string) Probe type. Defaults to `COMMAND` when command is set, otherwise
+        # `TCP`. `AUTO` infers the type from the configured command or the container's
+        # ports.
         # type:
       # -- Readiness probe configuration.
       # readiness: {}
@@ -985,9 +975,9 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
-        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
-        # (Requires Kubernetes 1.38 or newer)
+        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
+        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
+        # Kubernetes 1.38 or newer)
         # protocol:
         # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
         # certificate verification. (Requires Kubernetes 1.38 or newer)
@@ -1066,9 +1056,9 @@ controllers: {}
           # second. Minimum value is 1. More info:
           # https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
           # timeoutSeconds: null
-        # -- (string) Probe type. Defaults to `COMMAND` when command is configured,
-        # otherwise `TCP`. `AUTO` attempts to infer the probe type from the configured
-        # command or the container's ports.
+        # -- (string) Probe type. Defaults to `COMMAND` when command is set, otherwise
+        # `TCP`. `AUTO` infers the type from the configured command or the container's
+        # ports.
         # type:
       # -- Startup probe configuration.
       # startup: {}
@@ -1086,9 +1076,9 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
-        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
-        # (Requires Kubernetes 1.38 or newer)
+        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
+        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
+        # Kubernetes 1.38 or newer)
         # protocol:
         # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
         # certificate verification. (Requires Kubernetes 1.38 or newer)
@@ -1167,9 +1157,9 @@ controllers: {}
           # second. Minimum value is 1. More info:
           # https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
           # timeoutSeconds: null
-        # -- (string) Probe type. Defaults to `COMMAND` when command is configured,
-        # otherwise `TCP`. `AUTO` attempts to infer the probe type from the configured
-        # command or the container's ports.
+        # -- (string) Probe type. Defaults to `COMMAND` when command is set, otherwise
+        # `TCP`. `AUTO` infers the type from the configured command or the container's
+        # ports.
         # type:
       # -- Resource requests and limits for the container.
       # resources: {}
@@ -1188,8 +1178,8 @@ controllers: {}
       # cannot exceed Limits. More info:
       # https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
       # requests: {}
-      # -- Configure whether the container should be restarted when resizing. This
-      # allows fine-grained control based on resource type (CPU or memory).
+      # -- Configure whether the container is restarted when a resource is resized,
+      # per resource type (CPU or memory).
       # resizePolicy: []
       # -- (string) Restart policy for the container.
       # restartPolicy:
@@ -1273,21 +1263,19 @@ controllers: {}
         # type: ""
       # -- Keep the standard input open on the container.
       # stdin: false
-      # -- (string) Signal to send to the container process when it is stopped,
-      # overriding the STOPSIGNAL from the container image. For example 'SIGTERM' or
-      # 'SIGUSR1'. (Requires Kubernetes 1.38 or newer)
+      # -- (string) Signal to send to the container process when it stops, overriding
+      # the image's STOPSIGNAL. Example: 'SIGTERM' or 'SIGUSR1'. (Requires Kubernetes
+      # 1.38 or newer)
       # stopSignal:
-      # -- (string) Path at which the file to which the container's termination
-      # message will be written is mounted into the container's filesystem. See
-      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle
-      # for details.
+      # -- (string) Path inside the container's filesystem where the file for the
+      # container's termination message is mounted. See
+      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle.
       # terminationMessagePath:
-      # -- (string) How the container's termination message should be populated.
-      # `File` will read the termination message from terminationMessagePath.
-      # `FallbackToLogsOnError` uses the last chunk of container log output if the
-      # termination message file is empty or the container errored. See
-      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle
-      # for details.
+      # -- (string) How the container's termination message is populated. `File` reads
+      # the termination message from terminationMessagePath. `FallbackToLogsOnError`
+      # uses the last chunk of container log output if the termination message file is
+      # empty or the container errored. See
+      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle.
       # terminationMessagePolicy:
       # -- Allocate a TTY for the container.
       # tty: false
@@ -1304,19 +1292,18 @@ controllers: {}
       # args: []
       # -- Command for the container entrypoint.
       # command: []
-      # -- Specify container dependencies to determine render order.
+      # -- Container dependencies that determine the render order.
       # dependsOn: []
-      # -- Environment variables for the container. Supports multiple syntax styles:
-      # simple map (key: value), list of K8s v1.EnvVar entries, and valueFrom
-      # references (configMapKeyRef, secretKeyRef, fieldRef, resourceFieldRef). See
-      # the Environment Variables howto for detailed patterns and examples.
+      # -- Environment variables for the container. Supported styles: simple map (key:
+      # value), list of K8s v1.EnvVar entries, and valueFrom references
+      # (configMapKeyRef, secretKeyRef, fieldRef, resourceFieldRef). See the
+      # Environment Variables howto for patterns and examples.
       # env: []
-      # -- Secrets and/or ConfigMaps to load as environment variables in bulk. Each
-      # entry references either a ConfigMap (via `configMap` name or
-      # `configMapRef.identifier`), a Secret (via `secret` name or
-      # `secretRef.identifier`), or an ExternalSecret (via
-      # `externalSecretRef.identifier`), with optional `prefix`. See the Environment
-      # Variables howto for detailed patterns.
+      # -- Load Secrets and/or ConfigMaps as environment variables in bulk. Each entry
+      # references a ConfigMap (`configMap` name or `configMapRef.identifier`), a
+      # Secret (`secret` name or `secretRef.identifier`), or an ExternalSecret
+      # (`externalSecretRef.identifier`), with optional `prefix`. See the Environment
+      # Variables howto for patterns.
       # envFrom: []
       # -- Image configuration for the container.
       # image: {}
@@ -1331,8 +1318,7 @@ controllers: {}
       # -- Lifecycle event hooks (postStart, preStop) for the container. See
       # https://kubernetes.io/docs/tasks/configure-pod-container/attach-handler-lifecycle-event/
       # and
-      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle
-      # for details.
+      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle.
       # lifecycle: {}
       # -- PostStart is called immediately after a container is created. If the
       # handler fails, the container is terminated and restarted according to its
@@ -1430,8 +1416,7 @@ controllers: {}
       # -- Ports to expose from the container.
       # ports: []
       # -- Probe settings for the container. See
-      # https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
-      # for details.
+      # https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/.
       # probes: {}
       # -- Liveness probe configuration.
       # liveness: {}
@@ -1449,9 +1434,9 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
-        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
-        # (Requires Kubernetes 1.38 or newer)
+        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
+        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
+        # Kubernetes 1.38 or newer)
         # protocol:
         # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
         # certificate verification. (Requires Kubernetes 1.38 or newer)
@@ -1530,9 +1515,9 @@ controllers: {}
           # second. Minimum value is 1. More info:
           # https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
           # timeoutSeconds: null
-        # -- (string) Probe type. Defaults to `COMMAND` when command is configured,
-        # otherwise `TCP`. `AUTO` attempts to infer the probe type from the configured
-        # command or the container's ports.
+        # -- (string) Probe type. Defaults to `COMMAND` when command is set, otherwise
+        # `TCP`. `AUTO` infers the type from the configured command or the container's
+        # ports.
         # type:
       # -- Readiness probe configuration.
       # readiness: {}
@@ -1550,9 +1535,9 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
-        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
-        # (Requires Kubernetes 1.38 or newer)
+        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
+        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
+        # Kubernetes 1.38 or newer)
         # protocol:
         # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
         # certificate verification. (Requires Kubernetes 1.38 or newer)
@@ -1631,9 +1616,9 @@ controllers: {}
           # second. Minimum value is 1. More info:
           # https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
           # timeoutSeconds: null
-        # -- (string) Probe type. Defaults to `COMMAND` when command is configured,
-        # otherwise `TCP`. `AUTO` attempts to infer the probe type from the configured
-        # command or the container's ports.
+        # -- (string) Probe type. Defaults to `COMMAND` when command is set, otherwise
+        # `TCP`. `AUTO` infers the type from the configured command or the container's
+        # ports.
         # type:
       # -- Startup probe configuration.
       # startup: {}
@@ -1651,9 +1636,9 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe
-        # over HTTP/2 cleartext (h2c), for example for gRPC services without TLS.
-        # (Requires Kubernetes 1.38 or newer)
+        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
+        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
+        # Kubernetes 1.38 or newer)
         # protocol:
         # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
         # certificate verification. (Requires Kubernetes 1.38 or newer)
@@ -1732,9 +1717,9 @@ controllers: {}
           # second. Minimum value is 1. More info:
           # https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
           # timeoutSeconds: null
-        # -- (string) Probe type. Defaults to `COMMAND` when command is configured,
-        # otherwise `TCP`. `AUTO` attempts to infer the probe type from the configured
-        # command or the container's ports.
+        # -- (string) Probe type. Defaults to `COMMAND` when command is set, otherwise
+        # `TCP`. `AUTO` infers the type from the configured command or the container's
+        # ports.
         # type:
       # -- Resource requests and limits for the container.
       # resources: {}
@@ -1753,8 +1738,8 @@ controllers: {}
       # cannot exceed Limits. More info:
       # https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
       # requests: {}
-      # -- Configure whether the container should be restarted when resizing. This
-      # allows fine-grained control based on resource type (CPU or memory).
+      # -- Configure whether the container is restarted when a resource is resized,
+      # per resource type (CPU or memory).
       # resizePolicy: []
       # -- (string) Restart policy for the container.
       # restartPolicy:
@@ -1838,34 +1823,32 @@ controllers: {}
         # type: ""
       # -- Keep the standard input open on the container.
       # stdin: false
-      # -- (string) Signal to send to the container process when it is stopped,
-      # overriding the STOPSIGNAL from the container image. For example 'SIGTERM' or
-      # 'SIGUSR1'. (Requires Kubernetes 1.38 or newer)
+      # -- (string) Signal to send to the container process when it stops, overriding
+      # the image's STOPSIGNAL. Example: 'SIGTERM' or 'SIGUSR1'. (Requires Kubernetes
+      # 1.38 or newer)
       # stopSignal:
-      # -- (string) Path at which the file to which the container's termination
-      # message will be written is mounted into the container's filesystem. See
-      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle
-      # for details.
+      # -- (string) Path inside the container's filesystem where the file for the
+      # container's termination message is mounted. See
+      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle.
       # terminationMessagePath:
-      # -- (string) How the container's termination message should be populated.
-      # `File` will read the termination message from terminationMessagePath.
-      # `FallbackToLogsOnError` uses the last chunk of container log output if the
-      # termination message file is empty or the container errored. See
-      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle
-      # for details.
+      # -- (string) How the container's termination message is populated. `File` reads
+      # the termination message from terminationMessagePath. `FallbackToLogsOnError`
+      # uses the last chunk of container log output if the termination message file is
+      # empty or the container errored. See
+      # https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle.
       # terminationMessagePolicy:
       # -- Allocate a TTY for the container.
       # tty: false
       # -- (string) Working directory for the container.
       # workingDir:
-    # -- ServiceAccount used by the controller. Only use one of `name` or
-    # `identifier`. When both are specified, `identifier` takes priority.
+    # -- ServiceAccount used by the controller. Use only one of `name` or
+    # `identifier`. When both are set, `identifier` takes priority.
     # serviceAccount: {}
     # -- (string) Reference a serviceAccount by its name.
     # name:
     # -- (string) Reference a serviceAccount configured in this chart by its key.
     # identifier:
-    # -- PodDisruptionBudget Policy for this controller.
+    # -- PodDisruptionBudget policy for this controller.
     # podDisruptionBudget: {}
     # -- (int/string)
     # minAvailable:
@@ -1876,8 +1859,7 @@ controllers: {}
     # forceRename:
     # -- HorizontalPodAutoscaler configuration for this controller. Only supported
     # for deployment and statefulset types. See
-    # https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/ for
-    # details.
+    # https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/.
     # horizontalPodAutoscaler: {}
     # -- Annotations to set on the item. Keys and values support Helm templating.
     # annotations: {}
@@ -1888,20 +1870,19 @@ controllers: {}
     # minReplicas: null
     # -- Maximum number of replicas.
     # maxReplicas: 1
-    # -- Metrics to use for scaling. Passed through directly to the autoscaling/v2
-    # HPA spec.
+    # -- Metrics for scaling. Passed through directly to the autoscaling/v2 HPA
+    # spec.
     # metrics: []
-    # -- Scaling behavior configuration. Passed through directly to the
-    # autoscaling/v2 HPA spec.
+    # -- Scaling behavior. Passed through directly to the autoscaling/v2 HPA spec.
     # behavior: {}
     # -- Prefix to prepend to the resource name. Mutually exclusive with
     # forceRename.
     # prefix: ""
-    # -- Rolling update options. Only valid when strategy is `RollingUpdate`. Both
-    # the shorthand keys (`surge`/`unavailable`) and the upstream Kubernetes keys
-    # (`maxSurge`/`maxUnavailable`) are accepted. When both are set, the Kubernetes
-    # key takes priority. The shorthand keys are deprecated and Will be removed in
-    # v6.0.
+    # -- Rolling update options. Only valid when strategy is `RollingUpdate`.
+    # Accepts both the shorthand keys (`surge`/`unavailable`) and the upstream
+    # Kubernetes keys (`maxSurge`/`maxUnavailable`). When both are set, the
+    # Kubernetes key takes priority. The shorthand keys are deprecated and will be
+    # removed in v6.0.
     # rollingUpdate: {}
     # -- (int/string) Deprecated: use `maxUnavailable` instead. Will be removed in
     # v6.0. Maximum number of pods that can be unavailable during the update.
@@ -1919,11 +1900,11 @@ controllers: {}
     # -- Controller upgrade strategy. Valid values: `Recreate` or `RollingUpdate`.
     # strategy: Recreate
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
-# -- Kubernetes serviceAccount objects to be generated by the chart
+# -- Kubernetes serviceAccount objects the chart generates
 # @default -- See below
 serviceAccount: {}
   # Example entry - rename as needed
@@ -1946,23 +1927,22 @@ serviceAccount: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
-# -- Kubernetes ConfigMaps to be generated by the chart. Additional ConfigMaps
-# can be added by adding a dictionary key similar to the 'config' object.
+# -- Kubernetes ConfigMaps the chart generates. Add more with a dictionary key
+# like the 'config' object.
 # @default -- See below
 configMaps: {}
   # Example entry - rename as needed
   # main:
     # -- Set to false to disable the ConfigMap.
     # enabled: true
-    # -- Set to true to include this ConfigMap in the checksum calculation for
-    # rolling updates.
+    # -- Set to true to include this ConfigMap in rolling-update checksums.
     # includeInChecksum: true
-    # -- Specify a list of controller identifiers for which to include this
-    # ConfigMap in the checksum calculation for rolling updates.
+    # -- List controller identifiers to include this ConfigMap in their
+    # rolling-update checksums.
     # includeChecksumInControllers: []
     # -- Annotations to set on the item. Keys and values support Helm templating.
     # annotations: {}
@@ -1979,8 +1959,8 @@ configMaps: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
 # -- Generate ConfigMaps from files in the chart filesystem
@@ -2008,10 +1988,9 @@ configMapsFromFolder:
         # escaped: false
         # isEnvFile: false
 
-# -- Kubernetes Secrets to be generated by the chart. Be aware that these values
-# are not encrypted by default, and could therefore be visible to anybody with
-# access to the values.yaml file. Additional Secrets can be added by adding a
-# dictionary key similar to the 'secret' object.
+# -- Kubernetes Secrets the chart generates. These values are not encrypted by
+# default and could be visible to anybody with access to the values.yaml file.
+# Add more Secrets with a dictionary key like the 'secret' object.
 # @default -- See below
 secrets: {}
   # Example entry - rename as needed
@@ -2020,14 +1999,14 @@ secrets: {}
     # enabled: true
     # -- Include this Secret in the `checksum/secrets` pod template annotation so
     # changes can trigger a rolling update. The checksum is a fingerprint of the
-    # Secret contents. It does not contain the values. A reader who knows the other
-    # checksum inputs can use the annotation to test guesses for weak or predictable
-    # values. If this Secret contains such values, set `includeInChecksum` to
-    # `false`. To restart pods when the Secret changes, use a separate rollout
-    # trigger that does not depend on Secret contents.
+    # Secret contents, not the values. A reader who knows the other checksum inputs
+    # can use the annotation to test guesses for weak or predictable values. If this
+    # Secret contains such values, set `includeInChecksum` to `false`. To restart
+    # pods when the Secret changes, use a separate rollout trigger that does not
+    # depend on Secret contents.
     # includeInChecksum: true
-    # -- Specify a list of controller identifiers for which to include this Secret
-    # in the checksum calculation for rolling updates.
+    # -- Controller identifiers to include this Secret in the checksum for rolling
+    # updates.
     # includeChecksumInControllers: []
     # -- Annotations to set on the item. Keys and values support Helm templating.
     # annotations: {}
@@ -2035,8 +2014,8 @@ secrets: {}
     # labels: {}
     # -- (string) Secret type.
     # type:
-    # -- Secret data content. Values must use base64 encoding, either as plain
-    # strings or as objects that can reuse values stored in an existing Secret.
+    # -- Secret data. Values must be base64-encoded, as plain strings or as objects
+    # that can reuse values stored in an existing Secret.
     # @default -- See below
     #   data:
     #     username: dXNlcm5hbWU=
@@ -2053,8 +2032,8 @@ secrets: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
 # -- Default SecretStore or ClusterSecretStore reference for ExternalSecret
@@ -2065,8 +2044,8 @@ defaultExternalSecretStoreRef:
   # -- Name of the SecretStore resource.
   name: ""
 
-# -- ExternalSecret objects to be generated by the chart. Each key is an
-# ExternalSecret identifier.
+# -- ExternalSecret objects the chart generates. Each key is an ExternalSecret
+# identifier.
 # @default -- See below
 externalSecrets: {}
   # Example entry - rename as needed
@@ -2079,8 +2058,7 @@ externalSecrets: {}
     # labels: {}
     # -- (string) Policy controlling when the ExternalSecret is refreshed.
     # refreshPolicy:
-    # -- (string) Amount of time before values are read again from the SecretStore
-    # provider.
+    # -- (string) Time before values are read again from the SecretStore provider.
     # refreshInterval:
     # -- SecretStore or ClusterSecretStore to fetch secret data from. Values
     # override defaultExternalSecretStoreRef.
@@ -2090,26 +2068,26 @@ externalSecrets: {}
     # -- Name of the SecretStore resource.
     # name: ""
     # -- Time windows restricting when periodic refreshes may occur. See
-    # https://external-secrets.io/latest/api/externalsecret/ for details.
+    # https://external-secrets.io/latest/api/externalsecret/.
     # syncWindows: {}
     # -- Whether the windows allow or deny periodic refreshes.
     # kind: allow
     # -- Schedule and duration pairs defining the refresh windows.
     # windows: [{"duration":"","schedule":""}]
-    # -- Target Secret configuration. For more details, see
+    # -- Target Secret configuration. See
     # https://external-secrets.io/latest/api/externalsecret/.
     # target: {}
     # -- (string) Policy controlling how the target Secret is created.
     # creationPolicy:
     # -- Policy controlling what happens to the target Secret when provider data is
-    # deleted. Defaults to Delete to clean up the target Secret when provider data
-    # is removed.
+    # deleted. Defaults to Delete, which cleans up the target Secret when provider
+    # data is removed.
     # deletionPolicy: Delete
     # -- Mappings between Kubernetes Secret keys and provider data. See
-    # https://external-secrets.io/latest/api/externalsecret/ for details.
+    # https://external-secrets.io/latest/api/externalsecret/.
     # data: []
     # -- Provider data sources whose values are merged into the target Secret. See
-    # https://external-secrets.io/latest/api/externalsecret/ for details.
+    # https://external-secrets.io/latest/api/externalsecret/.
     # dataFrom: []
     # -- (string) Override the default resource name. Mutually exclusive with prefix
     # and suffix.
@@ -2118,8 +2096,8 @@ externalSecrets: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
 # -- Generate Secrets from files in the chart filesystem
@@ -2146,8 +2124,8 @@ secretsFromFolder:
         # escaped: false
         # isEnvFile: false
 
-# -- Kubernetes Ingress objects to be generated by the chart. Each key is an
-# ingress identifier.
+# -- Kubernetes Ingress objects the chart generates. Each key is an ingress
+# identifier.
 # @default -- See below
 
 #   ingress:
@@ -2212,14 +2190,14 @@ ingress: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
-# -- Kubernetes Gateway API *Route objects to be generated by the chart.
-# Additional routes can be added by adding a dictionary key similar to the
-# 'main' route. See https://gateway-api.sigs.k8s.io/references/spec/ for the
-# Gateway API specification.
+# -- Kubernetes Gateway API *Route objects the chart generates. Add more routes
+# with a dictionary key like the 'main' route. See
+# https://gateway-api.sigs.k8s.io/references/spec/ for the Gateway API
+# specification.
 # @default -- See below
 route: {}
   # Example entry - rename as needed
@@ -2230,13 +2208,13 @@ route: {}
     # annotations: {}
     # -- Labels to set on the item. Keys and values support Helm templating.
     # labels: {}
-    # -- (string) Override the namespace the Route is deployed to. When set to a
-    # different namespace than the release namespace, a ReferenceGrant is
-    # automatically generated (unless disabled).
+    # -- (string) Override the namespace the Route is deployed to. If it differs
+    # from the release namespace, a ReferenceGrant is generated automatically
+    # (unless disabled).
     # namespaceOverride:
     # -- ReferenceGrant auto-generation for cross-namespace backend references. When
-    # the Route is deployed to a different namespace than its backend Services, a
-    # ReferenceGrant is automatically generated in the Services' namespace (the
+    # the Route is in a different namespace than its backend Services, a
+    # ReferenceGrant is generated automatically in the Services' namespace (the
     # release namespace).
     # referenceGrant:
       # -- Set to false to disable automatic ReferenceGrant generation.
@@ -2257,13 +2235,13 @@ route: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
-# -- Kubernetes Gateway API ListenerSet objects to be generated by the chart.
-# Each key is a ListenerSet identifier. Routes can attach to a ListenerSet by
-# referencing its identifier via the route parentRefs[].identifier key. See
+# -- Kubernetes Gateway API ListenerSet objects the chart generates. Each key is
+# a ListenerSet identifier. Routes attach to a ListenerSet by referencing its
+# identifier via the route parentRefs[].identifier key. See
 # https://gateway-api.sigs.k8s.io/references/spec/ for the Gateway API
 # specification.
 # @default -- See below
@@ -2285,13 +2263,13 @@ listenerSets: {}
     # group:
     # -- (string) Kind of the referenced Gateway. Defaults to 'Gateway'.
     # kind:
-    # -- Name of the referenced Gateway. This field is required.
+    # -- Name of the referenced Gateway. Required.
     # name: ""
     # -- (string) Namespace of the referenced Gateway. Defaults to the namespace the
     # ListenerSet is deployed to.
     # namespace:
-    # -- Listeners associated with this ListenerSet. Each listener defines how the
-    # attached Gateway listens for connections.
+    # -- Listeners for this ListenerSet. Each listener defines how the attached
+    # Gateway listens for connections.
     # listeners: []
     # -- (string) Override the default resource name. Mutually exclusive with prefix
     # and suffix.
@@ -2300,12 +2278,12 @@ listenerSets: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
-# -- Kubernetes Service objects to be generated by the chart. Each key is a
-# service identifier.
+# -- Kubernetes Service objects the chart generates. Each key is a service
+# identifier.
 # @default -- See below
 
 #   service:
@@ -2358,7 +2336,7 @@ service: {}
     # -- (string) trafficDistribution for the Service. Supported values:
     # PreferClose, PreferSameZone, PreferSameNode.
     # trafficDistribution:
-    # -- (string) Controller this Service should target.
+    # -- (string) Controller this Service targets.
     # controller:
     # -- Set to true to make this the primary Service for the controller (used in
     # probes, notes, etc). Only one Service can be marked as primary.
@@ -2386,9 +2364,9 @@ service: {}
       # -- (string) Port protocol. Supported values: HTTP, HTTPS, TCP, UDP. HTTP and
       # HTTPS spawn a TCP service and are used for internal URL and name generation.
       # protocol:
-      # -- (string/int) Set the targetPort if you want the Service port to differ from
-      # the application port. If set, this value is used in the container definition
-      # instead of 'port'. Named ports are not supported for this field.
+      # -- (string/int) Set targetPort when the Service port differs from the
+      # application port. If set, it is used in the container definition instead of
+      # 'port'. Named ports are not supported for this field.
       # targetPort:
       # -- (string/int) nodePort value for LoadBalancer and NodePort Service types.
       # See
@@ -2404,13 +2382,12 @@ service: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
-# -- serviceMonitor objects to be generated by the chart. Additional
-# ServiceMonitors can be added by adding a dictionary key similar to the 'main'
-# ServiceMonitor.
+# -- serviceMonitor objects the chart generates. Add more with a dictionary key
+# like the 'main' ServiceMonitor.
 # @default -- See below
 serviceMonitor: {}
   # Example entry - rename as needed
@@ -2421,8 +2398,8 @@ serviceMonitor: {}
     # annotations: {}
     # -- Labels to set on the item. Keys and values support Helm templating.
     # labels: {}
-    # -- The label to use to retrieve the job name from the target service's
-    # metadata. Defaults to 'app.kubernetes.io/name'.
+    # -- Label used to get the job name from the target service's metadata. Defaults
+    # to 'app.kubernetes.io/name'.
     # jobLabel: app.kubernetes.io/name
     # -- Endpoints allowed as part of this ServiceMonitor.
     # endpoints: []
@@ -2447,12 +2424,12 @@ serviceMonitor: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
-# -- podMonitor objects to be generated by the chart. Additional PodMonitors can
-# be added by adding a dictionary key similar to the 'main' PodMonitor.
+# -- podMonitor objects the chart generates. Add more with a dictionary key like
+# the 'main' PodMonitor.
 # @default -- See below
 podMonitor: {}
   # Example entry - rename as needed
@@ -2463,12 +2440,11 @@ podMonitor: {}
     # annotations: {}
     # -- Labels to set on the item. Keys and values support Helm templating.
     # labels: {}
-    # -- The label to use to retrieve the job name from the target pod's metadata.
-    # Defaults to 'app.kubernetes.io/name'.
+    # -- Label used to get the job name from the target pod's metadata. Defaults to
+    # 'app.kubernetes.io/name'.
     # jobLabel: app.kubernetes.io/name
-    # -- Pod metrics endpoints allowed as part of this PodMonitor. Typical fields
-    # per endpoint include `port`, `scheme`, `path`, `interval`, `scrapeTimeout`.
-    # See
+    # -- Pod metrics endpoints for this PodMonitor. Typical fields per endpoint:
+    # `port`, `scheme`, `path`, `interval`, `scrapeTimeout`. See
     # https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#podmetricsendpoint
     # for the full schema.
     # podMetricsEndpoints: []
@@ -2481,7 +2457,7 @@ podMonitor: {}
     # matchExpressions: []
     # -- Controller whose pods to monitor.
     # controller: {}
-    # -- Reference a controller identifier defined within the chart values.
+    # -- Reference a controller identifier defined in the chart values.
     # identifier: ""
     # -- Transfers labels from the Kubernetes Pod onto the created metrics. See
     # https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#podmonitorspec
@@ -2494,13 +2470,12 @@ podMonitor: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
-# -- networkPolicy objects to be generated by the chart. Additional
-# networkPolicies can be added by adding a dictionary key similar to the 'main'
-# networkPolicy.
+# -- networkPolicy objects the chart generates. Add more with a dictionary key
+# like the 'main' networkPolicy.
 # @default -- See below
 
 #   networkpolicies:
@@ -2522,15 +2497,15 @@ networkpolicies: {}
     # type:
     # -- Annotations to set on the item. Keys and values support Helm templating.
     # annotations: {}
-    # -- (string) Controller this NetworkPolicy should target. Mutually exclusive
-    # with controllers and podSelector.
+    # -- (string) Controller this NetworkPolicy targets. Mutually exclusive with
+    # controllers and podSelector.
     # controller:
-    # -- (list) Controllers this NetworkPolicy should target. Each entry can be an
-    # exact controller identifier or a regular expression. Mutually exclusive with
+    # -- (list) Controllers this NetworkPolicy targets. Each entry can be an exact
+    # controller identifier or a regular expression. Mutually exclusive with
     # controller and podSelector.
     # controllers:
-    # -- Additional match labels to add to the pod selector. These are merged with
-    # labels derived from the controller selection.
+    # -- Additional match labels for the pod selector. Merged with labels derived
+    # from the controller selection.
     # extraSelectorLabels: {}
     # -- Labels to set on the item. Keys and values support Helm templating.
     # labels: {}
@@ -2539,15 +2514,13 @@ networkpolicies: {}
     # podSelector: null
     # -- Policy types for the NetworkPolicy.
     # policyTypes: ["Egress"]
-    # -- Ingress and egress rules for the NetworkPolicy. See
-    # https://kubernetes.io/docs/concepts/services-networking/network-policies/#networkpolicy-resource
-    # for details. Use `- {}` as an item to allow all traffic for that direction.
+    # -- Ingress and egress rules. See
+    # https://kubernetes.io/docs/concepts/services-networking/network-policies/#networkpolicy-resource.
+    # Use `- {}` as an item to allow all traffic in that direction.
     # rules:
-      # -- Ingress rules for this networkPolicy. An entry of `{}` allows all ingress
-      # traffic.
+      # -- Ingress rules. An entry of `{}` allows all ingress traffic.
       # ingress: []
-      # -- Egress rules for this networkPolicy. An entry of `{}` allows all egress
-      # traffic.
+      # -- Egress rules. An entry of `{}` allows all egress traffic.
       # egress: []
     # -- (string) Override the default resource name. Mutually exclusive with prefix
     # and suffix.
@@ -2556,15 +2529,15 @@ networkpolicies: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
-# -- Configure persistent storage and mount options. Each key is an identifier
-# for a persistence item. Supported types: persistentVolumeClaim (default),
-# configMap, secret, nfs, emptyDir, hostPath, image, projected, custom. By
-# default each item mounts to /<identifier>. Use globalMounts or advancedMounts
-# to customize mount paths.
+# -- Persistent storage and mount options. Each key is an identifier for a
+# persistence item. Supported types: persistentVolumeClaim (default), configMap,
+# secret, nfs, emptyDir, hostPath, image, projected, custom. By default each
+# item mounts to /<identifier>. Use globalMounts or advancedMounts to customize
+# mount paths.
 # @default -- See below
 
 #   persistence:
@@ -2596,20 +2569,20 @@ persistence: {}
   # Example entry - rename as needed
   # main:
     # type: persistentVolumeClaim
-    # -- AccessMode for the persistent volume. Make sure to select an access mode
-    # that is supported by your storage provider! See
+    # -- AccessMode for the persistent volume. Choose an access mode that your
+    # storage provider supports. See
     # https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes
     # accessMode: ""
     # -- Annotations to set on the item. Keys and values support Helm templating.
     # annotations: {}
-    # -- The optional data source for the persistentVolumeClaim. See
+    # -- Optional data source for the persistentVolumeClaim. See
     # https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources
     # dataSource: {}
     # -- (string)
     # apiGroup:
     # kind: ""
     # name: ""
-    # -- The optional volume populator for the persistentVolumeClaim. See
+    # -- Optional volume populator for the persistentVolumeClaim. See
     # https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources
     # dataSourceRef: {}
     # -- (string)
@@ -2620,24 +2593,22 @@ persistence: {}
     # labels: {}
     # -- (bool) Set to true to retain the PVC upon helm uninstall.
     # retain:
-    # -- The amount of storage that is requested for the persistent volume.
+    # -- Amount of storage requested for the persistent volume.
     # size: ""
-    # -- (string) Storage Class for the config volume. If set to '-', dynamic
-    # provisioning is disabled. If set to something else, the given storageClass is
-    # used. If undefined (the default) or set to null, no storageClassName spec is
-    # set, choosing the default provisioner.
+    # -- (string) Storage Class for the config volume. '-': dynamic provisioning
+    # disabled. Any other value: that storageClass is used. Undefined (default) or
+    # null: no storageClassName spec is set, so the default provisioner is chosen.
     # storageClass:
     # -- (string)
     # volumeName:
-    # -- (string) volumeMode of the claim. With Block, each mount is attached to the
+    # -- (string) volumeMode of the claim. Block: each mount attaches to the
     # container as a raw device (volumeDevices) at its path, defaulting to
-    # /dev/<identifier>; subPath, subPathExpr, readOnly and mountPropagation are not
-    # supported.
+    # /dev/<identifier>. subPath, subPathExpr, readOnly, and mountPropagation are
+    # not supported.
     # volumeMode:
-    # -- Explicitly configure mounts for specific controllers and containers.
-    # Structure: advancedMounts.<controller_name>.<container_name>[].path Use this
-    # instead of globalMounts when different controllers need different mount
-    # configurations.
+    # -- Configure mounts for specific controllers and containers. Structure:
+    # advancedMounts.<controller_name>.<container_name>[].path Use this instead of
+    # globalMounts when controllers need different mount configurations.
     #   advancedMounts:
     #     main:
     #       main:
@@ -2651,9 +2622,9 @@ persistence: {}
     # -- (string) Override the default resource name. Mutually exclusive with prefix
     # and suffix.
     # forceRename:
-    # -- Configure mounts to all controllers and containers. By default the
-    # persistence item will be mounted to /<name_of_the_persistence_item>. Each
-    # entry supports: path, readOnly, subPath, subPathExpr, and mountPropagation.
+    # -- Mount this volume on all controllers and containers. Default mount path:
+    # /<name_of_the_persistence_item>. Each entry supports: path, readOnly, subPath,
+    # subPathExpr, mountPropagation.
     #   globalMounts:
     #     - path: /config
     #   globalMounts:
@@ -2666,11 +2637,11 @@ persistence: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
 
-# -- Configure the Roles and Role Bindings for the chart here
+# -- Configure the Roles and Role Bindings for the chart
 rbac:
   # -- (Cluster)Role objects to be generated by the chart
   # @default -- See below
@@ -2694,8 +2665,8 @@ rbac:
       # forceRename.
       # prefix: ""
       # -- (string) Suffix to append to the resource name. Defaults to the resource
-      # identifier if there are multiple items, otherwise empty. Mutually exclusive
-      # with forceRename.
+      # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+      # forceRename.
       # suffix:
   # -- (Cluster)RoleBinding objects to be generated by the chart
   # @default -- See below
@@ -2713,7 +2684,7 @@ rbac:
       # labels: {}
       # -- Reference the Role or ClusterRole to bind to.
       # roleRef:
-        # -- Reference an Role or ClusterRole configured in this chart by its key.
+        # -- Reference a Role or ClusterRole configured in this chart by its key.
         # identifier: ""
         # -- (string) Reference a Role or ClusterRole by its name.
         # name:
@@ -2729,12 +2700,11 @@ rbac:
       # forceRename.
       # prefix: ""
       # -- (string) Suffix to append to the resource name. Defaults to the resource
-      # identifier if there are multiple items, otherwise empty. Mutually exclusive
-      # with forceRename.
+      # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+      # forceRename.
       # suffix:
 
-# -- Allows for the inclusion of raw Kubernetes resources that are not supported
-# by the chart otherwise​
+# -- Include raw Kubernetes resources the chart does not otherwise support​
 # @default -- See below
 rawResources: {}
   # Example entry - rename as needed
@@ -2746,13 +2716,12 @@ rawResources: {}
     # forceRename.
     # prefix: ""
     # -- (string) Suffix to append to the resource name. Defaults to the resource
-    # identifier if there are multiple items, otherwise empty. Mutually exclusive
-    # with forceRename.
+    # identifier if multiple items exist, otherwise empty. Mutually exclusive with
+    # forceRename.
     # suffix:
     # -- Set to false to disable the resource.
     # enabled: true
-    # -- The raw K8s resource manifest to be rendered. apiVersion and kind are
-    # required.
+    # -- Raw K8s resource manifest to render. apiVersion and kind are required.
     # manifest:
       # -- apiVersion of the resource.
       # apiVersion: ""

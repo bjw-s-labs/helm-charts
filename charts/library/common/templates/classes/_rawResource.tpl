@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for all raw resource objects that are created
+Blueprint for all raw resource objects created
 within the common library.
 */}}
 {{- define "bjw-s.common.class.rawResource" -}}

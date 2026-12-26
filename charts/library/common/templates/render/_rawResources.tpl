@@ -1,5 +1,5 @@
 {{/*
-Renders other arbirtrary objects required by the chart.
+Renders other arbitrary objects required by the chart.
 */}}
 {{- define "bjw-s.common.render.rawResources" -}}
   {{- $rootContext := $ -}}

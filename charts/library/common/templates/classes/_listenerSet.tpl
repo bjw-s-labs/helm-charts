@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for all ListenerSet objects that are
+Blueprint for all ListenerSet objects
 created within the common library.
 */}}
 {{- define "bjw-s.common.class.listenerSet" -}}

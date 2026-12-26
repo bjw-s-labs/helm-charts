@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for Deployment objects that are created
+Blueprint for Deployment objects created
 using the common library.
 */}}
 {{- define "bjw-s.common.class.deployment" -}}

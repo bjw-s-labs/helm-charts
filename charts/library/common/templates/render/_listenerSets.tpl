@@ -7,7 +7,7 @@ Renders the ListenerSet objects required by the chart
   {{- /* Generate named ListenerSets as required */ -}}
   {{- $enabledListenerSets := (include "bjw-s.common.lib.listenerSet.enabledListenerSets" (dict "rootContext" $rootContext) | fromYaml ) -}}
   {{- range $identifier := keys $enabledListenerSets -}}
-    {{- /* Use the object that enabledListenerSets already built. A call to getByIdentifier here would build all objects again. */ -}}
+    {{- /* Reuse the object that enabledListenerSets already built. A getByIdentifier call would rebuild all objects. */ -}}
     {{- $listenerSetObject := get $enabledListenerSets $identifier -}}
 
     {{- /* Perform validations on the ListenerSet before rendering */ -}}

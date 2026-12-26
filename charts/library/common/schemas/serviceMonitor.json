@@ -23,7 +23,7 @@
           "$ref": "definitions.json#/$defs/labels"
         },
         "jobLabel": {
-          "description": "The label to use to retrieve the job name from the target service's metadata. Defaults to 'app.kubernetes.io/name'.",
+          "description": "Label used to get the job name from the target service's metadata. Defaults to 'app.kubernetes.io/name'.",
           "default": "app.kubernetes.io/name",
           "type": "string"
         },
@@ -87,7 +87,7 @@
               ]
             },
             {
-              "description": "Reference to a service identifier defined within the chart values.",
+              "description": "Reference to a service identifier defined in the chart values.",
               "type": "object",
               "additionalProperties": false,
               "properties": {

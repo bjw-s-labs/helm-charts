@@ -20,7 +20,7 @@
           "$ref": "#/$defs/command"
         },
         "dependsOn": {
-          "description": "Specify container dependencies to determine render order.",
+          "description": "Container dependencies that determine the render order.",
           "oneOf": [
             {
               "type": "array",
@@ -34,11 +34,11 @@
           ]
         },
         "env": {
-          "description": "Environment variables for the container. Supports multiple syntax styles: simple map (key: value), list of K8s v1.EnvVar entries, and valueFrom references (configMapKeyRef, secretKeyRef, fieldRef, resourceFieldRef). See the Environment Variables howto for detailed patterns and examples.",
+          "description": "Environment variables for the container. Supported styles: simple map (key: value), list of K8s v1.EnvVar entries, and valueFrom references (configMapKeyRef, secretKeyRef, fieldRef, resourceFieldRef). See the Environment Variables howto for patterns and examples.",
           "$ref": "#/$defs/env"
         },
         "envFrom": {
-          "description": "Secrets and/or ConfigMaps to load as environment variables in bulk. Each entry references either a ConfigMap (via `configMap` name or `configMapRef.identifier`), a Secret (via `secret` name or `secretRef.identifier`), or an ExternalSecret (via `externalSecretRef.identifier`), with optional `prefix`. See the Environment Variables howto for detailed patterns.",
+          "description": "Load Secrets and/or ConfigMaps as environment variables in bulk. Each entry references a ConfigMap (`configMap` name or `configMapRef.identifier`), a Secret (`secret` name or `secretRef.identifier`), or an ExternalSecret (`externalSecretRef.identifier`), with optional `prefix`. See the Environment Variables howto for patterns.",
           "$ref": "#/$defs/envFrom"
         },
         "image": {
@@ -46,7 +46,7 @@
           "$ref": "#/$defs/image"
         },
         "lifecycle": {
-          "description": "Lifecycle event hooks (postStart, preStop) for the container. See https://kubernetes.io/docs/tasks/configure-pod-container/attach-handler-lifecycle-event/ and https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle for details.",
+          "description": "Lifecycle event hooks (postStart, preStop) for the container. See https://kubernetes.io/docs/tasks/configure-pod-container/attach-handler-lifecycle-event/ and https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle.",
           "$ref": "k8s-api.json#/$defs/core.v1.Lifecycle"
         },
         "nameOverride": {
@@ -61,7 +61,7 @@
           }
         },
         "probes": {
-          "description": "Probe settings for the container. See https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/ for details.",
+          "description": "Probe settings for the container. See https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/.",
           "type": "object",
           "additionalProperties": false,
           "properties": {
@@ -84,7 +84,7 @@
           "$ref": "k8s-api.json#/$defs/core.v1.ResourceRequirements"
         },
         "resizePolicy": {
-          "description": "Configure whether the container should be restarted when resizing. This allows fine-grained control based on resource type (CPU or memory).",
+          "description": "Configure whether the container is restarted when a resource is resized, per resource type (CPU or memory).",
           "items": {
             "$ref": "k8s-api.json#/$defs/core.v1.ContainerResizePolicy"
           },
@@ -104,15 +104,15 @@
           "default": false
         },
         "stopSignal": {
-          "description": "Signal to send to the container process when it is stopped, overriding the STOPSIGNAL from the container image. For example 'SIGTERM' or 'SIGUSR1'. (Requires Kubernetes 1.38 or newer)",
+          "description": "Signal to send to the container process when it stops, overriding the image's STOPSIGNAL. Example: 'SIGTERM' or 'SIGUSR1'. (Requires Kubernetes 1.38 or newer)",
           "type": "string"
         },
         "terminationMessagePath": {
-          "description": "Path at which the file to which the container's termination message will be written is mounted into the container's filesystem. See https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle for details.",
+          "description": "Path inside the container's filesystem where the file for the container's termination message is mounted. See https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle.",
           "type": "string"
         },
         "terminationMessagePolicy": {
-          "description": "How the container's termination message should be populated. `File` will read the termination message from terminationMessagePath. `FallbackToLogsOnError` uses the last chunk of container log output if the termination message file is empty or the container errored. See https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle for details.",
+          "description": "How the container's termination message is populated. `File` reads the termination message from terminationMessagePath. `FallbackToLogsOnError` uses the last chunk of container log output if the termination message file is empty or the container errored. See https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle.",
           "type": "string",
           "enum": [
             "File",
@@ -335,7 +335,7 @@
           "type": "string"
         },
         "protocol": {
-          "description": "Protocol to use for HTTP/HTTPS probes. Set to 'HTTP2' to probe over HTTP/2 cleartext (h2c), for example for gRPC services without TLS. (Requires Kubernetes 1.38 or newer)",
+          "description": "Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires Kubernetes 1.38 or newer)",
           "type": "string",
           "enum": [
             "HTTP",
@@ -355,7 +355,7 @@
           "$ref": "k8s-api.json#/$defs/core.v1.Probe"
         },
         "type": {
-          "description": "Probe type. Defaults to `COMMAND` when command is configured, otherwise `TCP`. `AUTO` attempts to infer the probe type from the configured command or the container's ports.",
+          "description": "Probe type. Defaults to `COMMAND` when command is set, otherwise `TCP`. `AUTO` infers the type from the configured command or the container's ports.",
           "type": "string",
           "enum": [
             "TCP",

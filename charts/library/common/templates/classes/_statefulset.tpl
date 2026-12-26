@@ -1,5 +1,5 @@
 {{/*
-This template serves as the blueprint for the StatefulSet objects that are created
+Blueprint for the StatefulSet objects created
 within the common library.
 */}}
 {{- define "bjw-s.common.class.statefulset" -}}
