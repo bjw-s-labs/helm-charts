@@ -2030,18 +2030,17 @@ secrets: {}
     # labels: {}
     # -- (string) Secret type.
     # type:
-    # -- Secret data content. Values must use base64 encoding.
+    # -- Secret data content. Values must use base64 encoding, either as plain
+    # strings or as objects that can reuse values stored in an existing Secret.
+    # @default -- See below
+    #   data:
+    #     username: dXNlcm5hbWU=
+    #     password:
+    #       value: "{{ randAlphaNum 32 | b64enc }}"
+    #       preferExistingSecret: true
     # data: {}
     # -- Secret stringData content.
     # stringData: {}
-    # -- Secret values rendered from templates and reused from an existing Secret
-    # when available.
-    # @default -- See below
-    #   generatedData:
-    #     main:
-    #       template: "{{ randAlphaNum 32 }}"
-    #       persist: true
-    # generatedData: {}
     # -- (string) Override the default resource name. Mutually exclusive with prefix
     # and suffix.
     # forceRename:

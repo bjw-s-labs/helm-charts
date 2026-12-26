@@ -19,15 +19,7 @@ within the common library.
   {{- with $secretObject.stringData -}}
     {{- $stringData = (toYaml $secretObject.stringData) | trim -}}
   {{- end -}}
-{{- $dataMap := dict -}}
-{{- range $key, $value := $secretObject.data | default dict -}}
-  {{- $_ := set $dataMap $key $value -}}
-{{- end -}}
-{{- range $key, $settings := $secretObject.generatedData | default dict -}}
-  {{- if and (not (hasKey ($secretObject.stringData | default dict) $key)) (not (hasKey $dataMap $key)) -}}
-    {{- $_ := set $dataMap $key (include "bjw-s.common.lib.secret.generatedValue" (dict "rootContext" $rootContext "secretObject" $secretObject "key" $key "settings" $settings)) -}}
-  {{- end -}}
-{{- end -}}
+  {{- $dataMap := include "bjw-s.common.lib.secret.resolveData" (dict "rootContext" $rootContext "secretObject" $secretObject) | fromYaml -}}
 ---
 apiVersion: v1
 kind: Secret

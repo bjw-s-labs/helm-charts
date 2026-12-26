@@ -21,7 +21,7 @@ annotations:
         Added explicit `data` support for Secrets.
     - kind: added
       description: |-
-        Added per-key `generatedData` support for Secret values that persist across upgrades.
+        Added per-key `preferExistingSecret` support for Secret `data` values, reusing values stored in an existing Secret across upgrades.
     - kind: added
       description: |-
         Added `stopSignal` for containers. Rendered only on Kubernetes 1.38 or newer.
