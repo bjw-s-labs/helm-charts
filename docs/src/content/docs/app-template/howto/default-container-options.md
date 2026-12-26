@@ -3,9 +3,9 @@ title: "Default Container Options"
 description: "Configure default options that apply to all containers in a controller"
 ---
 
-It is possible to configure default container options under the `controllers.*.defaultContainerOptions` key. These options will be applied to all containers within the controller.
+You can set default container options under the `controllers.*.defaultContainerOptions` key. The chart applies these options to all containers in the controller.
 
-The following fields can be configured on this level:
+You can set these fields at this level:
 
 - `args`
 - `command`
@@ -17,16 +17,16 @@ The following fields can be configured on this level:
 
 ## Only applying to regular containers
 
-By default the `defaultContainerOptions` will be applied to both `initContainers` and regular `containers`.
-If you wish to only apply the default options to regular containers, set `controllers.*.applyDefaultContainerOptionsToInitContainers` to `false`.
+By default, the `defaultContainerOptions` apply to both `initContainers` and regular `containers`.
+If you want to apply the default options only to regular containers, set `controllers.*.applyDefaultContainerOptionsToInitContainers` to `false`.
 
 ## Default value strategies
 
 ### Overwrite
 
-The default strategy for configuring default container options is `overwrite`. This means that if a container has an entry for a default container option it will be overwritten entirely by the container-specific configuration.
+The default strategy is `overwrite`. If a container has an entry for a default container option, the container-specific configuration overwrites the default entry entirely.
 
-This behavior can be set explicitly by setting `controllers.*.defaultContainerOptionsStrategy` to `overwrite`.
+To set this behavior explicitly, set `controllers.*.defaultContainerOptionsStrategy` to `overwrite`.
 
 An (abbreviated) example of the `overwrite` strategy:
 
@@ -47,7 +47,7 @@ controllers:
             cpu: 100m
 ```
 
-The expected `resources` field on the `main` container is expected to look like this:
+The `resources` field on the `main` container then looks like this:
 
 ```yaml
 resources:
@@ -57,9 +57,9 @@ resources:
 
 ### Merge
 
-An alternative strategy for configuring default container options is `merge`. This means that if a container has an entry for a default container option it will be merged with the container-specific configuration.
+An alternative strategy is `merge`. If a container has an entry for a default container option, the chart merges the default entry with the container-specific configuration.
 
-This behavior can be set explicitly by setting `defaultContainerOptionsStrategy` to `merge`.
+To set this behavior explicitly, set `defaultContainerOptionsStrategy` to `merge`.
 
 An (abbreviated) example of the `merge` strategy:
 
@@ -81,7 +81,7 @@ controllers:
             cpu: 100m
 ```
 
-The expected `resources` field on the `main` container is expected to look like this:
+The `resources` field on the `main` container then looks like this:
 
 ```yaml
 resources:

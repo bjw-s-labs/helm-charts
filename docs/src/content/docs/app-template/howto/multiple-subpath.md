@@ -5,9 +5,7 @@ sidebar:
   label: "Multiple SubPaths"
 ---
 
-It is possible to mount multiple subPaths from the same volume to a
-container. This can be achieved by specifying `subPath` with a list
-instead of a string.
+You can mount multiple subPaths from the same volume in a container. To do this, set `subPath` to a list instead of a string.
 
 ## Example
 
