@@ -1,5 +1,5 @@
 {{/*
-This template serves as the blueprint for the job objects that are created
+Blueprint for the job objects created
 within the common library.
 */}}
 {{- define "bjw-s.common.class.job" -}}

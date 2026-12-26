@@ -11,11 +11,11 @@
         },
         "globalMounts": {
           "$ref": "#/$defs/globalMounts",
-          "description": "Configure mounts to all controllers and containers.\nBy default the persistence item will be mounted to /<name_of_the_persistence_item>.\nEach entry supports: path, readOnly, subPath, subPathExpr, and mountPropagation."
+          "description": "Mount this volume on all controllers and containers.\nDefault mount path: /<name_of_the_persistence_item>.\nEach entry supports: path, readOnly, subPath, subPathExpr, mountPropagation."
         },
         "advancedMounts": {
           "$ref": "#/$defs/advancedMounts",
-          "description": "Explicitly configure mounts for specific controllers and containers.\nStructure: advancedMounts.<controller_name>.<container_name>[].path\nUse this instead of globalMounts when different controllers need different mount configurations."
+          "description": "Configure mounts for specific controllers and containers.\nStructure: advancedMounts.<controller_name>.<container_name>[].path\nUse this instead of globalMounts when controllers need different mount configurations."
         }
       },
       "unevaluatedProperties": false,
@@ -57,7 +57,7 @@
     },
     "item.type.persistentVolumeClaim": {
       "type": "object",
-      "description": "Dynamically provision a PersistentVolumeClaim. This is the default persistence type and will be used when no type is specified.",
+      "description": "Dynamically provision a PersistentVolumeClaim. Default persistence type, used when no type is specified.",
       "examples": [
         "persistence:\n  config:\n    type: persistentVolumeClaim\n    accessMode: ReadWriteOnce\n    size: 1Gi",
         "persistence:\n  config:\n    type: persistentVolumeClaim\n    accessMode: ReadWriteOnce\n    size: 10Gi\n    storageClass: fast-ssd\n    retain: true\n    globalMounts:\n      - path: /config"
@@ -77,18 +77,18 @@
         },
         "accessMode": {
           "type": "string",
-          "description": "AccessMode for the persistent volume. Make sure to select an access mode that is supported by your storage provider!\nSee https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes"
+          "description": "AccessMode for the persistent volume. Choose an access mode that your storage provider supports.\nSee https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes"
         },
         "annotations": {
           "$ref": "definitions.json#/$defs/annotations"
         },
         "dataSource": {
           "$ref": "#/$defs/dataSourceReference",
-          "description": "The optional data source for the persistentVolumeClaim.\nSee https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources"
+          "description": "Optional data source for the persistentVolumeClaim.\nSee https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources"
         },
         "dataSourceRef": {
           "$ref": "#/$defs/dataSourceReference",
-          "description": "The optional volume populator for the persistentVolumeClaim.\nSee https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources"
+          "description": "Optional volume populator for the persistentVolumeClaim.\nSee https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources"
         },
         "labels": {
           "$ref": "definitions.json#/$defs/labels"
@@ -99,11 +99,11 @@
         },
         "size": {
           "type": "string",
-          "description": "The amount of storage that is requested for the persistent volume."
+          "description": "Amount of storage requested for the persistent volume."
         },
         "storageClass": {
           "type": "string",
-          "description": "Storage Class for the config volume.\nIf set to '-', dynamic provisioning is disabled.\nIf set to something else, the given storageClass is used.\nIf undefined (the default) or set to null, no storageClassName spec is set, choosing the default provisioner."
+          "description": "Storage Class for the config volume.\n'-': dynamic provisioning disabled.\nAny other value: that storageClass is used.\nUndefined (default) or null: no storageClassName spec is set, so the default provisioner is chosen."
         },
         "volumeName": {
           "type": "string"
@@ -115,7 +115,7 @@
     },
     "item.type.persistentVolumeClaimExisting": {
       "type": "object",
-      "description": "Attach an existing PersistentVolumeClaim instead of creating a new one.",
+      "description": "Attach an existing PersistentVolumeClaim instead of creating one.",
       "examples": [
         "persistence:\n  config:\n    type: persistentVolumeClaim\n    existingClaim: my-app-data"
       ],
@@ -128,7 +128,7 @@
         },
         "existingClaim": {
           "type": "string",
-          "description": "The name of an existing PersistentVolumeClaim to use.\nThis will not create a new PVC, but use the existing one instead."
+          "description": "Name of an existing PersistentVolumeClaim to use.\nNo new PVC is created. The existing one is used."
         },
         "volumeMode": {
           "$ref": "#/$defs/volumeMode"
@@ -137,7 +137,7 @@
     },
     "item.type.configMap": {
       "type": "object",
-      "description": "Mount a ConfigMap as a volume. Use 'name' for external ConfigMaps, or 'identifier' to reference one managed by this chart.",
+      "description": "Mount a ConfigMap as a volume. Use 'name' for external ConfigMaps, 'identifier' for one managed by this chart.",
       "examples": [
         "persistence:\n  config:\n    type: configMap\n    name: my-configmap",
         "persistence:\n  config:\n    type: configMap\n    identifier: my-chart-configmap\n    globalMounts:\n      - path: /etc/app/config\n        readOnly: true",
@@ -192,7 +192,7 @@
         "defaultUser": {
           "type": "integer",
           "format": "int64",
-          "description": "Owner UID applied to all files of this volume at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items may override this with 'user'."
+          "description": "Owner UID for all files of this volume, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items can override with 'user'."
         },
         "items": {
           "type": "array",
@@ -212,7 +212,7 @@
               "user": {
                 "type": "integer",
                 "format": "int64",
-                "description": "Owner UID for this individual file. Takes precedence over 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
+                "description": "Owner UID for this file. Overrides 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
               }
             }
           }
@@ -221,7 +221,7 @@
     },
     "item.type.secret": {
       "type": "object",
-      "description": "Mount a Secret as a volume. Use 'name' for an existing Secret, 'identifier' for a Secret managed by this chart, or 'externalSecretRef' for an ExternalSecret managed by this chart.",
+      "description": "Mount a Secret as a volume. Use 'name' for an existing Secret, 'identifier' for a chart-managed Secret, or 'externalSecretRef' for a chart-managed ExternalSecret.",
       "examples": [
         "persistence:\n  credentials:\n    type: secret\n    name: my-secret",
         "persistence:\n  tls:\n    type: secret\n    name: app-tls-cert\n    globalMounts:\n      - path: /etc/ssl/certs\n        readOnly: true"
@@ -317,7 +317,7 @@
         "defaultUser": {
           "type": "integer",
           "format": "int64",
-          "description": "Owner UID applied to all files of this volume at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items may override this with 'user'."
+          "description": "Owner UID for all files of this volume, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items can override with 'user'."
         },
         "items": {
           "type": "array",
@@ -337,7 +337,7 @@
               "user": {
                 "type": "integer",
                 "format": "int64",
-                "description": "Owner UID for this individual file. Takes precedence over 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
+                "description": "Owner UID for this file. Overrides 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
               }
             }
           }
@@ -362,11 +362,11 @@
         },
         "path": {
           "type": "string",
-          "description": "The NFS export path on the server."
+          "description": "NFS export path on the server."
         },
         "server": {
           "type": "string",
-          "description": "The NFS server hostname or IP address."
+          "description": "NFS server hostname or IP address."
         }
       }
     },
@@ -390,11 +390,11 @@
         },
         "sizeLimit": {
           "type": "string",
-          "description": "Maximum size of the volume (e.g. '1Gi'). Only enforced for tmpfs."
+          "description": "Maximum volume size (e.g. '1Gi'). Enforced only for tmpfs."
         },
         "mode": {
           "type": "string",
-          "description": "Unix permission bits (octal, between 0000 and 01777) set on the emptyDir directory. If unset, the directory is created with 0777. (Requires Kubernetes 1.38 or newer)"
+          "description": "Unix permission bits (octal, 0000 to 01777) for the emptyDir directory. If unset, the directory is created with 0777. (Requires Kubernetes 1.38 or newer)"
         }
       }
     },
@@ -414,15 +414,15 @@
         },
         "accessMode": {
           "type": "string",
-          "description": "AccessMode for the ephemeral volume. Make sure to select an access mode that is supported by your storage provider!\nSee https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes"
+          "description": "AccessMode for the ephemeral volume. Choose an access mode that your storage provider supports.\nSee https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes"
         },
         "storageClass": {
           "type": "string",
-          "description": "Storage Class for the ephemeral volume.\nIf set to '-', dynamic provisioning is disabled.\nIf set to something else, the given storageClass is used.\nIf undefined (the default) or set to null, no storageClassName spec is set, choosing the default provisioner."
+          "description": "Storage Class for the ephemeral volume.\n'-': dynamic provisioning disabled.\nAny other value: that storageClass is used.\nUndefined (default) or null: no storageClassName spec is set, so the default provisioner is chosen."
         },
         "size": {
           "type": "string",
-          "description": "The amount of storage that is requested for the ephemeral volume."
+          "description": "Amount of storage requested for the ephemeral volume."
         },
         "volumeMode": {
           "$ref": "#/$defs/volumeMode"
@@ -431,7 +431,7 @@
     },
     "item.type.hostPath": {
       "type": "object",
-      "description": "Mount a path from the host node into the pod. Use with caution as it ties the pod to a specific node.",
+      "description": "Mount a path from the host node into the pod. Use with caution: it ties the pod to a specific node.",
       "examples": [
         "persistence:\n  dev-tun:\n    type: hostPath\n    hostPath: /dev/net/tun\n    hostPathType: CharDevice",
         "persistence:\n  data:\n    type: hostPath\n    hostPath: /mnt/local-data\n    hostPathType: DirectoryOrCreate"
@@ -449,7 +449,7 @@
         },
         "hostPathType": {
           "type": "string",
-          "description": "Type of the host path. Values: DirectoryOrCreate, Directory, FileOrCreate, File, Socket, CharDevice, BlockDevice."
+          "description": "Host path type. Values: DirectoryOrCreate, Directory, FileOrCreate, File, Socket, CharDevice, BlockDevice."
         }
       }
     },
@@ -469,7 +469,7 @@
           "const": "image"
         },
         "image": {
-          "description": "OCI artifact reference to be used.",
+          "description": "OCI artifact reference to use.",
           "oneOf": [
             {
               "type": "string"
@@ -480,7 +480,7 @@
           ]
         },
         "pullPolicy": {
-          "description": "The image pull policy for the image persistence item.",
+          "description": "Image pull policy for this item.",
           "type": "string",
           "enum": [
             "Always",
@@ -492,7 +492,7 @@
     },
     "item.type.projected": {
       "type": "object",
-      "description": "Project one or more sources into a single volume. Sources may be ServiceAccount tokens, ConfigMaps or Secrets, all mounted into the same directory.",
+      "description": "Project one or more sources into a single volume. Sources can be ServiceAccount tokens, ConfigMaps, or Secrets, all mounted in the same directory.",
       "examples": [
         "persistence:\n  api-token:\n    type: projected\n    sources:\n      - serviceAccountToken:\n          audience: https://api.example.com\n          expirationSeconds: 3600\n          path: token",
         "persistence:\n  bundle:\n    type: projected\n    defaultMode: 0400\n    sources:\n      - serviceAccountToken:\n          audience: vault\n          path: vault-token\n      - configMap:\n          name: ca-bundle\n          items:\n            - key: ca.crt\n              path: ca.crt"
@@ -507,16 +507,16 @@
         },
         "defaultMode": {
           "type": "integer",
-          "description": "Permissions applied to the projected files, in octal (for example 0400). Individual items may override this."
+          "description": "Permissions for the projected files, in octal (for example 0400). Individual items can override this."
         },
         "defaultUser": {
           "type": "integer",
           "format": "int64",
-          "description": "Owner UID applied to all projected files at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual source items may override this with 'user'."
+          "description": "Owner UID for all projected files, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual source items can override with 'user'."
         },
         "sources": {
           "type": "array",
-          "description": "The list of volume projections to mount into this volume.",
+          "description": "Volume projections to mount into this volume.",
           "minItems": 1,
           "items": {
             "$ref": "#/$defs/volumeProjection"
@@ -526,7 +526,7 @@
     },
     "volumeProjection": {
       "type": "object",
-      "description": "A single projection source. Exactly one of serviceAccountToken, configMap or secret must be set.",
+      "description": "Single projection source. Set exactly one of serviceAccountToken, configMap, or secret.",
       "additionalProperties": false,
       "oneOf": [
         {
@@ -555,15 +555,15 @@
           "properties": {
             "audience": {
               "type": "string",
-              "description": "The intended audience of the token. A recipient of the token must identify itself with this identifier, otherwise it should reject the token. Defaults to the API server's identifier."
+              "description": "Intended audience of the token. The recipient must identify itself with this identifier, otherwise it should reject the token. Defaults to the API server identifier."
             },
             "expirationSeconds": {
               "type": "integer",
-              "description": "The requested duration of validity of the token, in seconds. The kubelet starts rotating the token once it is older than 80% of this value, or after 24 hours, whichever is sooner."
+              "description": "Requested token validity duration, in seconds. The kubelet rotates the token once it is older than 80% of this value, or after 24 hours, whichever comes first."
             },
             "path": {
               "type": "string",
-              "description": "The path relative to the mount point of the file to project the token into."
+              "description": "Path, relative to the mount point, of the file to project the token into."
             }
           }
         },
@@ -576,7 +576,7 @@
           "properties": {
             "name": {
               "type": "string",
-              "description": "The name of the ConfigMap to project."
+              "description": "Name of the ConfigMap to project."
             },
             "optional": {
               "type": "boolean",
@@ -585,11 +585,11 @@
             "defaultUser": {
               "type": "integer",
               "format": "int64",
-              "description": "Owner UID applied to all files from this source at creation time. Requires Kubernetes 1.38 or newer (KEP-5936). Individual items may override this with 'user'."
+              "description": "Owner UID for all files from this source, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936). Individual items can override with 'user'."
             },
             "items": {
               "type": "array",
-              "description": "Map specific keys to specific paths within the volume.",
+              "description": "Map specific keys to specific paths in the volume.",
               "items": {
                 "$ref": "#/$defs/keyToPath"
               }
@@ -605,7 +605,7 @@
           "properties": {
             "name": {
               "type": "string",
-              "description": "The name of the Secret to project."
+              "description": "Name of the Secret to project."
             },
             "optional": {
               "type": "boolean",
@@ -614,11 +614,11 @@
             "defaultUser": {
               "type": "integer",
               "format": "int64",
-              "description": "Owner UID applied to all files from this source at creation time. Requires Kubernetes 1.38 or newer (KEP-5936). Individual items may override this with 'user'."
+              "description": "Owner UID for all files from this source, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936). Individual items can override with 'user'."
             },
             "items": {
               "type": "array",
-              "description": "Map specific keys to specific paths within the volume.",
+              "description": "Map specific keys to specific paths in the volume.",
               "items": {
                 "$ref": "#/$defs/keyToPath"
               }
@@ -629,7 +629,7 @@
     },
     "keyToPath": {
       "type": "object",
-      "description": "Maps a key from a ConfigMap or Secret to a path within the volume.",
+      "description": "Maps a key from a ConfigMap or Secret to a path in the volume.",
       "required": [
         "key",
         "path"
@@ -637,26 +637,26 @@
       "properties": {
         "key": {
           "type": "string",
-          "description": "The key to project."
+          "description": "Key to project."
         },
         "path": {
           "type": "string",
-          "description": "The relative path of the file to map the key to."
+          "description": "Relative path of the file to map the key to."
         },
         "mode": {
           "type": "integer",
-          "description": "Permissions applied to this file, in octal (for example 0400)."
+          "description": "Permissions for this file, in octal (for example 0400)."
         },
         "user": {
           "type": "integer",
           "format": "int64",
-          "description": "Owner UID for this individual file. Takes precedence over the source-level 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
+          "description": "Owner UID for this file. Overrides the source-level 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
         }
       }
     },
     "item.type.custom": {
       "type": "object",
-      "description": "Specify a custom volume type not covered by the built-in types. The volumeSpec is passed through directly to the pod spec.",
+      "description": "Custom volume type not covered by the built-in types. volumeSpec passes through to the pod spec directly.",
       "examples": [
         "persistence:\n  ceph:\n    type: custom\n    volumeSpec:\n      cephfs:\n        monitors:\n          - 10.0.0.1:6789\n        user: admin\n        secretRef:\n          name: ceph-secret",
         "persistence:\n  projected:\n    type: custom\n    volumeSpec:\n      projected:\n        sources:\n          - secret:\n              name: my-secret\n          - configMap:\n              name: my-config"
@@ -671,7 +671,7 @@
         },
         "volumeSpec": {
           "type": "object",
-          "description": "Raw Kubernetes volume specification. Passed through directly to the pod spec volumes list."
+          "description": "Raw Kubernetes volume specification. Passed through to the pod spec volumes list directly."
         }
       }
     },
@@ -695,7 +695,7 @@
       }
     },
     "globalMounts": {
-      "description": "Mount the volume to all controllers and containers. Each entry specifies a mount point.",
+      "description": "Mount the volume on all controllers and containers. Each entry specifies a mount point.",
       "type": "array",
       "examples": [
         "globalMounts:\n  - path: /config",
@@ -706,7 +706,7 @@
       }
     },
     "advancedMounts": {
-      "description": "Mount the volume to specific controllers and containers. Use when different containers need different mount configurations.",
+      "description": "Mount the volume on specific controllers and containers. Use when containers need different mount configurations.",
       "examples": [
         "advancedMounts:\n  main:\n    main:\n      - path: /config\n    sidecar:\n      - path: /shared\n        readOnly: true"
       ],
@@ -728,14 +728,14 @@
       "properties": {
         "path": {
           "type": "string",
-          "description": "The path where the volume should be mounted in the container.\nIf not specified, the mount path will be set to /<identifier_of_the_peristence_item>.\nFor a volumeMode Block item this is the devicePath, defaulting to /dev/<identifier_of_the_persistence_item>."
+          "description": "Mount path of the volume in the container.\nIf unset, the mount path is /<identifier_of_the_peristence_item>.\nFor volumeMode Block this is the devicePath, defaulting to /dev/<identifier_of_the_persistence_item>."
         },
         "readOnly": {
           "type": "boolean"
         },
         "subPath": {
           "type": "string",
-          "description": "The subPath within the volume to mount.\nIf not specified, the entire volume will be mounted."
+          "description": "SubPath within the volume to mount.\nIf unset, the entire volume is mounted."
         },
         "subPathExpr": {
           "type": "string"
@@ -751,7 +751,7 @@
         "Filesystem",
         "Block"
       ],
-      "description": "volumeMode of the claim. With Block, each mount is attached to the container as a raw device (volumeDevices) at its path, defaulting to /dev/<identifier>; subPath, subPathExpr, readOnly and mountPropagation are not supported."
+      "description": "volumeMode of the claim. Block: each mount attaches to the container as a raw device (volumeDevices) at its path, defaulting to /dev/<identifier>. subPath, subPathExpr, readOnly, and mountPropagation are not supported."
     }
   }
 }

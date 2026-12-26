@@ -7,7 +7,7 @@ sidebar:
 
 ## Set environment variables directly
 
-Setting environment variables for a container can be done in several ways. The simplest is to define them directly in the container settings using the `env` field. This can be done with a list of key/value items or a dictionary of items:
+You can set environment variables for a container in several ways. The simplest way is to define them in the container settings with the `env` field. You can use a list of key/value items or a dictionary of items:
 
 **List of key / values items:**
 
@@ -33,7 +33,7 @@ containers:
 
 ### Environment variables ordering
 
-Sometimes (for example, when relying on [dependent environment variables](https://kubernetes.io/docs/tasks/inject-data-application/define-interdependent-environment-variables/)) the order of the environment variables is important. In those cases it is possible to explicitly define environment variable dependency through the `dependsOn` field:
+Sometimes the order of the environment variables matters. For example, a variable can depend on another variable. See [dependent environment variables](https://kubernetes.io/docs/tasks/inject-data-application/define-interdependent-environment-variables/) in the Kubernetes documentation. In those cases, you can define the dependency with the `dependsOn` field:
 
 ```yaml
 containers:
@@ -81,7 +81,7 @@ controllers:
 
 ## Secrets
 
-Secrets are managed in the same way:
+You manage Secrets in the same way:
 
 ```yaml
 secrets:

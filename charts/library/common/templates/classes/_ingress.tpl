@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for all Ingress objects that are created
+Blueprint for all Ingress objects created
 within the common library.
 */}}
 

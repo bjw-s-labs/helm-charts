@@ -1,11 +1,11 @@
 ---
 title: "global"
-description: "Allows for configuring chart-wide settings"
+description: "Configure chart-wide settings"
 sidebar:
   label: "global"
 ---
 
-Allows for configuring chart-wide settings
+Configure chart-wide settings
 
 ## Type
 
@@ -18,8 +18,8 @@ Allows for configuring chart-wide settings
 |----------|------|----------|---------|-------------|
 | `alwaysAppendIdentifierToResourceName` | `boolean` | No | `false` | Always append identifier slugs to resource names, regardl... |
 | `annotations` | `object / null` | No | - | Set additional global annotations. |
-| `createDefaultServiceAccount` | `boolean` | No | `true` | When true (default), automatically create a dedicated Ser... |
-| `fullnameOverride` | `string / null` | No | - | Set the chart fullname definition |
+| `createDefaultServiceAccount` | `boolean` | No | `true` | When true (default), create a dedicated ServiceAccount wi... |
+| `fullnameOverride` | `string / null` | No | - | Set the chart fullname |
 | `labels` | `object / null` | No | - | Set additional global labels. |
 | `nameOverride` | `string / null` | No | - | Set the chart name |
 | `propagateGlobalMetadataToPods` | `boolean` | No | `false` | Set to true to propagate global metadata to Pod labels. |
@@ -33,7 +33,7 @@ Always append identifier slugs to resource names, regardless of the enabled reso
 
 #### createDefaultServiceAccount
 
-When true (default), automatically create a dedicated ServiceAccount using the release name as the identifier if no serviceAccount is explicitly configured. If any serviceAccount entries are present, the default is not created and user configuration takes precedence.
+When true (default), create a dedicated ServiceAccount with the release name as the identifier if no serviceAccount is explicitly configured. If any serviceAccount entries exist, the default is not created and user configuration takes precedence.
 
 ## Related Pages
 

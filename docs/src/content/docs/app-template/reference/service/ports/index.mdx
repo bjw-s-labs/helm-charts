@@ -39,7 +39,7 @@ Available properties:
 | [`portRange`](./portrange/) | `object` | No | - | A range of ports to include in the Service. |
 | `primary` | `boolean` | No | `false` | Set to true to make this the primary port (used in probes... |
 | `protocol` | `string` | No | - | Port protocol. Supported values: HTTP, HTTPS, TCP, UDP. H... |
-| `targetPort` | `string / integer` | No | - | Set the targetPort if you want the Service port to differ... |
+| `targetPort` | `string / integer` | No | - | Set targetPort when the Service port differs from the app... |
 
 ### Property Details
 
@@ -67,7 +67,7 @@ HTTP and HTTPS spawn a TCP service and are used for internal URL and name genera
 
 #### targetPort
 
-Set the targetPort if you want the Service port to differ from the application port. If set, this value is used in the container definition instead of &#39;port&#39;.
+Set targetPort when the Service port differs from the application port. If set, it is used in the container definition instead of &#39;port&#39;.
 Named ports are not supported for this field.
 
 ## Related Pages

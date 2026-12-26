@@ -68,7 +68,7 @@
           "default": true
         },
         "type": {
-          "description": "Resource implementation to render. Omit this field to render a native Kubernetes NetworkPolicy. Supported values: native and cilium. Set type to cilium to configure a CiliumNetworkPolicy.",
+          "description": "Resource implementation to render. Omit to render a native Kubernetes NetworkPolicy. Supported values: native, cilium. Set type to cilium for a CiliumNetworkPolicy.",
           "type": "string",
           "enum": [
             "native"
@@ -78,11 +78,11 @@
           "$ref": "definitions.json#/$defs/annotations"
         },
         "controller": {
-          "description": "Controller this NetworkPolicy should target. Mutually exclusive with controllers and podSelector.",
+          "description": "Controller this NetworkPolicy targets. Mutually exclusive with controllers and podSelector.",
           "type": "string"
         },
         "controllers": {
-          "description": "Controllers this NetworkPolicy should target. Each entry can be an exact controller identifier or a regular expression. Mutually exclusive with controller and podSelector.",
+          "description": "Controllers this NetworkPolicy targets. Each entry can be an exact controller identifier or a regular expression. Mutually exclusive with controller and podSelector.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -90,7 +90,7 @@
           }
         },
         "extraSelectorLabels": {
-          "description": "Additional match labels to add to the pod selector. These are merged with labels derived from the controller selection.",
+          "description": "Additional match labels for the pod selector. Merged with labels derived from the controller selection.",
           "type": "object",
           "additionalProperties": {
             "type": "string"
@@ -115,19 +115,19 @@
           }
         },
         "rules": {
-          "description": "Ingress and egress rules for the NetworkPolicy. See https://kubernetes.io/docs/concepts/services-networking/network-policies/#networkpolicy-resource for details. Use `- {}` as an item to allow all traffic for that direction.",
+          "description": "Ingress and egress rules. See https://kubernetes.io/docs/concepts/services-networking/network-policies/#networkpolicy-resource. Use `- {}` as an item to allow all traffic in that direction.",
           "type": "object",
           "additionalProperties": false,
           "properties": {
             "ingress": {
-              "description": "Ingress rules for this networkPolicy. An entry of `{}` allows all ingress traffic.",
+              "description": "Ingress rules. An entry of `{}` allows all ingress traffic.",
               "type": "array",
               "items": {
                 "$ref": "#/$defs/ingressRule"
               }
             },
             "egress": {
-              "description": "Egress rules for this networkPolicy. An entry of `{}` allows all egress traffic.",
+              "description": "Egress rules. An entry of `{}` allows all egress traffic.",
               "type": "array",
               "items": {
                 "$ref": "#/$defs/egressRule"

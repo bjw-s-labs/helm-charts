@@ -118,7 +118,7 @@
           ]
         },
         "controller": {
-          "description": "Controller this Service should target.",
+          "description": "Controller this Service targets.",
           "type": "string"
         },
         "primary": {
@@ -189,7 +189,7 @@
           ]
         },
         "targetPort": {
-          "description": "Set the targetPort if you want the Service port to differ from the application port. If set, this value is used in the container definition instead of 'port'.\nNamed ports are not supported for this field.",
+          "description": "Set targetPort when the Service port differs from the application port. If set, it is used in the container definition instead of 'port'.\nNamed ports are not supported for this field.",
           "type": [
             "string",
             "integer"

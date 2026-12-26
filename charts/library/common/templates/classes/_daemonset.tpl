@@ -1,5 +1,5 @@
 {{/*
-This template serves as the blueprint for the DaemonSet objects that are created
+Blueprint for the DaemonSet objects created
 within the common library.
 */}}
 {{- define "bjw-s.common.class.daemonset" -}}

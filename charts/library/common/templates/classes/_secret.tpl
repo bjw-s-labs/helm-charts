@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for all Secret objects that are created
+Blueprint for all Secret objects created
 within the common library.
 */}}
 {{- define "bjw-s.common.class.secret" -}}
