@@ -2021,7 +2021,13 @@ secrets: {}
     #       value: "{{ randAlphaNum 32 | b64enc }}"
     #       preferExistingSecret: true
     # data: {}
-    # -- Secret stringData content.
+    # -- Secret string data. Use plain strings or objects that can reuse values from
+    # an existing Secret.
+    # @default -- See below
+    #   stringData:
+    #     password:
+    #       value: "{{ randAlphaNum 32 }}"
+    #       preferExistingSecret: true
     # stringData: {}
     # -- (string) Override the default resource name. Mutually exclusive with prefix
     # and suffix.
