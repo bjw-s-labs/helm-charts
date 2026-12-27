@@ -20,11 +20,11 @@
         },
         "dnsConfig": {
           "$ref": "k8s-api.json#/$defs/core.v1.PodDNSConfig",
-          "description": "Specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy. Configuring the `ndots` option may resolve nslookup issues on some Kubernetes setups."
+          "description": "DNS parameters of the pod. These merge into the generated DNS configuration based on DNSPolicy. Setting `ndots` may resolve nslookup issues on some Kubernetes setups."
         },
         "dnsPolicy": {
           "type": "string",
-          "description": "Configure the Pod DNS policy. Defaults to 'ClusterFirst' if hostNetwork is false and 'ClusterFirstWithHostNet' if hostNetwork is true."
+          "description": "Pod DNS policy. Defaults to 'ClusterFirst' when hostNetwork is false, 'ClusterFirstWithHostNet' when hostNetwork is true."
         },
         "enableServiceLinks": {
           "type": "boolean",
@@ -46,7 +46,7 @@
         "hostNetwork": {
           "type": "boolean",
           "default": false,
-          "description": "Set to false to disable host networking on the Pod. When using hostNetwork, make sure you set dnsPolicy to 'ClusterFirstWithHostNet'"
+          "description": "Set to false to disable host networking on the Pod. When using hostNetwork, set dnsPolicy to 'ClusterFirstWithHostNet'"
         },
         "hostPID": {
           "type": "boolean",
@@ -92,14 +92,14 @@
           "$ref": "k8s-api.json#/$defs/core.v1.ResourceRequirements"
         },
         "resourceClaims": {
-          "description": "ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name. (Requires Kubernetes 1.32 or newer)",
+          "description": "ResourceClaims that must be allocated and reserved before the Pod can start. Containers that consume them by name get the resources. (Requires Kubernetes 1.32 or newer)",
           "type": "array",
           "items": {
             "$ref": "k8s-api.json#/$defs/core.v1.PodResourceClaim"
           }
         },
         "resizePolicy": {
-          "description": "Pod-level resize policy for controlling container restart on resource resize. (Requires Kubernetes 1.36 or newer with InPlacePodLevelResourcesVerticalScaling enabled)",
+          "description": "Pod-level resize policy for container restart on resource resize. (Requires Kubernetes 1.36 or newer with InPlacePodLevelResourcesVerticalScaling enabled)",
           "type": "array",
           "items": {
             "$ref": "k8s-api.json#/$defs/core.v1.ContainerResizePolicy"
@@ -124,7 +124,7 @@
             "properties": {
               "name": {
                 "type": "string",
-                "description": "Name of the scheduling gate. Each gate is a string literal that represents a criteria that Pod should be satisfied before considered schedulable."
+                "description": "Name of the scheduling gate. Each gate is a string literal for a condition the Pod must meet before it is considered schedulable."
               }
             },
             "required": [
@@ -132,7 +132,7 @@
             ],
             "additionalProperties": false
           },
-          "description": "SchedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.\nSee https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/"
+          "description": "An opaque list of values that blocks pod scheduling. If it is not empty, the pod stays in the SchedulingGated state and the scheduler does not try to schedule it.\nSee https://kubernetes.io/docs/concepts/scheduling-eviction/pod-scheduling-readiness/"
         },
         "securityContext": {
           "$ref": "k8s-api.json#/$defs/core.v1.PodSecurityContext",

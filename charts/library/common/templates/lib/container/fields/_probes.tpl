@@ -82,7 +82,7 @@ Probes used by the container.
               {{- $_ := set (index $probeDefinition $probeHeader) "mode" $probeValues.mode -}}
             {{- end -}}
 
-        {{- /* default to tcpSocket probe */ -}}
+        {{- /* Default to tcpSocket probe */ -}}
         {{- else -}}
           {{- $probeHeader = "tcpSocket" -}}
           {{- $_ := set $probeDefinition $probeHeader dict -}}

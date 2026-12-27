@@ -1,5 +1,5 @@
 {{/*
-Determine a recourse name based on Helm values
+Determine a resource name based on Helm values
 */}}
 {{- define "bjw-s.common.lib.determineResourceNameFromValues" -}}
   {{- $rootContext := .rootContext -}}

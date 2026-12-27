@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for all ExternalSecret objects that are created
+Blueprint for all ExternalSecret objects created
 within the common library.
 */}}
 {{- define "bjw-s.common.class.externalSecret" -}}

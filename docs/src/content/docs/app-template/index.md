@@ -3,20 +3,17 @@ title: "App Template"
 description: "A Helm chart to deploy any application using the common library"
 ---
 
-App Template is a companion Helm chart that works alongside the **Common Library** to deploy any application in Kubernetes. Since Helm [library charts](https://helm.sh/docs/topics/library_charts/) cannot be installed directly, App Template provides a ready-to-use wrapper that leverages the Common Library's powerful resource rendering capabilities.
+App Template is a Helm chart that works with the Common Library to deploy any application in Kubernetes. Helm [library charts](https://helm.sh/docs/topics/library_charts/) cannot be installed directly. App Template is a ready-to-use wrapper that uses the resource rendering functions of the Common Library.
 
 ## How it works
 
-The App Template chart accepts standard Kubernetes resource definitions in its `values.yaml` and passes them to the Common Library for processing. The Common Library then renders the appropriate Kubernetes manifests (Deployments, Services, ConfigMaps, etc.) based on your configuration.
+The App Template chart reads standard Kubernetes resource definitions from your `values.yaml` and passes them to the Common Library. The Common Library renders the matching Kubernetes manifests, such as Deployments, Services, and ConfigMaps.
 
-This separation means:
-
-- **App Template** handles deployment structure and user-facing configuration
-- **Common Library** handles the complex logic of rendering Kubernetes resources
+App Template handles the deployment structure and the user-facing configuration. The Common Library handles the logic that renders the Kubernetes resources.
 
 ## Quick example
 
-Here is an example `values.yaml` file that deploys [vaultwarden](https://github.com/dani-garcia/vaultwarden):
+The following example `values.yaml` file deploys [vaultwarden](https://github.com/dani-garcia/vaultwarden):
 
 ```yaml
 controllers:
@@ -71,7 +68,7 @@ persistence:
 
 ## Source code
 
-The source code for both charts can be found here:
+You can find the source code for both charts here:
 
 - [App Template](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/other/app-template)
 - [Common Library](https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common)

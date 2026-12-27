@@ -17,7 +17,7 @@
           "default": true
         },
         "manifest": {
-          "description": "The raw K8s resource manifest to be rendered. apiVersion and kind are required.",
+          "description": "Raw K8s resource manifest to render. apiVersion and kind are required.",
           "type": "object",
           "properties": {
             "apiVersion": {

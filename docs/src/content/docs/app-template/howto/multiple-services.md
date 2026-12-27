@@ -7,7 +7,7 @@ sidebar:
 
 ## With a single controller
 
-It is possible to have multiple Service objects that point to a single controller.
+You can create multiple Service objects that point to a single controller.
 
 ### Example
 
@@ -36,7 +36,7 @@ service:
 
 ## With multiple controllers
 
-It is also possible have multiple Service objects that point to different controllers.
+You can also create multiple Service objects that point to different controllers.
 
 ### Example
 

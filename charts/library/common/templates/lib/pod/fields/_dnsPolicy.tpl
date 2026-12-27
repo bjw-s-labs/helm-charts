@@ -8,7 +8,7 @@ Returns the value for dnsPolicy
   {{- /* Default to "ClusterFirst" */ -}}
   {{- $dnsPolicy := "ClusterFirst" -}}
 
-  {{- /* Get hostNetwork value "" */ -}}
+  {{- /* Get hostNetwork value */ -}}
   {{- $hostNetwork:= include "bjw-s.common.lib.pod.getOption" (dict "ctx" $ctx "option" "hostNetwork") -}}
   {{- if (eq $hostNetwork "true") -}}
     {{- $dnsPolicy = "ClusterFirstWithHostNet" -}}

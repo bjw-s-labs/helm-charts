@@ -1,13 +1,13 @@
 ---
 title: "persistence"
-description: "Configure persistent storage and mount options. Each key is an identifier for a persistence item...."
+description: "Persistent storage and mount options. Each key is an identifier for a persistence item. Supported..."
 sidebar:
   label: "persistence"
 ---
 
 import { Tabs, TabItem, Badge } from '@astrojs/starlight/components';
 
-Configure persistent storage and mount options. Each key is an identifier for a persistence item.
+Persistent storage and mount options. Each key is an identifier for a persistence item.
 Supported types: persistentVolumeClaim (default), configMap, secret, nfs, emptyDir, hostPath, image, projected, custom.
 By default each item mounts to /&lt;identifier&gt;. Use globalMounts or advancedMounts to customize mount paths.
 
@@ -272,7 +272,7 @@ persistence:
 <Tabs>
   <TabItem label="persistentVolumeClaim (1)">
 
-Dynamically provision a PersistentVolumeClaim. This is the default persistence type and will be used when no type is specified.
+Dynamically provision a PersistentVolumeClaim. Default persistence type, used when no type is specified.
 
 
 ```yaml
@@ -287,36 +287,36 @@ persistence:
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| `accessMode` | `string` | **Yes** | - | AccessMode for the persistent volume. Make sure to select... |
+| `accessMode` | `string` | **Yes** | - | AccessMode for the persistent volume. Choose an access mo... |
 | `annotations` | `object / null` | No | - | Annotations to set on the item. Keys and values support H... |
-| `dataSource` | `object` | No | - | The optional data source for the persistentVolumeClaim. S... |
-| `dataSourceRef` | `object` | No | - | The optional volume populator for the persistentVolumeCla... |
+| `dataSource` | `object` | No | - | Optional data source for the persistentVolumeClaim. See h... |
+| `dataSourceRef` | `object` | No | - | Optional volume populator for the persistentVolumeClaim. ... |
 | `forceRename` | `string` | No | - | Override the default resource name. Mutually exclusive wi... |
 | `labels` | `object / null` | No | - | Labels to set on the item. Keys and values support Helm t... |
 | `prefix` | `string` | No | `` | Prefix to prepend to the resource name. Mutually exclusiv... |
 | `retain` | `boolean` | No | - | Set to true to retain the PVC upon helm uninstall. |
-| `size` | `string` | **Yes** | - | The amount of storage that is requested for the persisten... |
-| `storageClass` | `string` | No | - | Storage Class for the config volume. If set to &#39;-&#39... |
+| `size` | `string` | **Yes** | - | Amount of storage requested for the persistent volume. |
+| `storageClass` | `string` | No | - | Storage Class for the config volume. &#39;-&#39;: dynamic... |
 | `suffix` | `string` | No | - | Suffix to append to the resource name. Defaults to the re... |
-| `volumeMode` | `string` | No | - | volumeMode of the claim. With Block, each mount is attach... |
+| `volumeMode` | `string` | No | - | volumeMode of the claim. Block: each mount attaches to th... |
 | `volumeName` | `string` | No | - |  |
 
 <details>
 <summary>Property details</summary>
 #### `accessMode`
 
-AccessMode for the persistent volume. Make sure to select an access mode that is supported by your storage provider!
+AccessMode for the persistent volume. Choose an access mode that your storage provider supports.
 See https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes
 #### `annotations`
 
 Annotations to set on the item. Keys and values support Helm templating.
 #### `dataSource`
 
-The optional data source for the persistentVolumeClaim.
+Optional data source for the persistentVolumeClaim.
 See https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources
 #### `dataSourceRef`
 
-The optional volume populator for the persistentVolumeClaim.
+Optional volume populator for the persistentVolumeClaim.
 See https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-populators-and-data-sources
 #### `forceRename`
 
@@ -327,27 +327,24 @@ Labels to set on the item. Keys and values support Helm templating.
 #### `prefix`
 
 Prefix to prepend to the resource name. Mutually exclusive with forceRename.
-#### `size`
-
-The amount of storage that is requested for the persistent volume.
 #### `storageClass`
 
 Storage Class for the config volume.
-If set to &#39;-&#39;, dynamic provisioning is disabled.
-If set to something else, the given storageClass is used.
-If undefined (the default) or set to null, no storageClassName spec is set, choosing the default provisioner.
+&#39;-&#39;: dynamic provisioning disabled.
+Any other value: that storageClass is used.
+Undefined (default) or null: no storageClassName spec is set, so the default provisioner is chosen.
 #### `suffix`
 
-Suffix to append to the resource name. Defaults to the resource identifier if there are multiple items, otherwise empty. Mutually exclusive with forceRename.
+Suffix to append to the resource name. Defaults to the resource identifier if multiple items exist, otherwise empty. Mutually exclusive with forceRename.
 #### `volumeMode`
 
-volumeMode of the claim. With Block, each mount is attached to the container as a raw device (volumeDevices) at its path, defaulting to /dev/&lt;identifier&gt;; subPath, subPathExpr, readOnly and mountPropagation are not supported.
+volumeMode of the claim. Block: each mount attaches to the container as a raw device (volumeDevices) at its path, defaulting to /dev/&lt;identifier&gt;. subPath, subPathExpr, readOnly, and mountPropagation are not supported.
 </details>
 
   </TabItem>
   <TabItem label="persistentVolumeClaim (2)">
 
-Attach an existing PersistentVolumeClaim instead of creating a new one.
+Attach an existing PersistentVolumeClaim instead of creating one.
 
 
 ```yaml
@@ -361,24 +358,24 @@ persistence:
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| `existingClaim` | `string` | **Yes** | - | The name of an existing PersistentVolumeClaim to use. Thi... |
-| `volumeMode` | `string` | No | - | volumeMode of the claim. With Block, each mount is attach... |
+| `existingClaim` | `string` | **Yes** | - | Name of an existing PersistentVolumeClaim to use. No new ... |
+| `volumeMode` | `string` | No | - | volumeMode of the claim. Block: each mount attaches to th... |
 
 <details>
 <summary>Property details</summary>
 #### `existingClaim`
 
-The name of an existing PersistentVolumeClaim to use.
-This will not create a new PVC, but use the existing one instead.
+Name of an existing PersistentVolumeClaim to use.
+No new PVC is created. The existing one is used.
 #### `volumeMode`
 
-volumeMode of the claim. With Block, each mount is attached to the container as a raw device (volumeDevices) at its path, defaulting to /dev/&lt;identifier&gt;; subPath, subPathExpr, readOnly and mountPropagation are not supported.
+volumeMode of the claim. Block: each mount attaches to the container as a raw device (volumeDevices) at its path, defaulting to /dev/&lt;identifier&gt;. subPath, subPathExpr, readOnly, and mountPropagation are not supported.
 </details>
 
   </TabItem>
   <TabItem label="configMap">
 
-Mount a ConfigMap as a volume. Use &#39;name&#39; for external ConfigMaps, or &#39;identifier&#39; to reference one managed by this chart.
+Mount a ConfigMap as a volume. Use &#39;name&#39; for external ConfigMaps, &#39;identifier&#39; for one managed by this chart.
 
 
 ```yaml
@@ -393,7 +390,7 @@ persistence:
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `defaultMode` | `integer` | No | - |  |
-| `defaultUser` | `integer` | No | - | Owner UID applied to all files of this volume at creation... |
+| `defaultUser` | `integer` | No | - | Owner UID for all files of this volume, set at creation. ... |
 | `identifier` | `string` | No | - |  |
 | `items` | `array` | No | - |  |
 | `name` | `string` | **Yes** | - |  |
@@ -402,13 +399,13 @@ persistence:
 <summary>Property details</summary>
 #### `defaultUser`
 
-Owner UID applied to all files of this volume at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items may override this with &#39;user&#39;.
+Owner UID for all files of this volume, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items can override with &#39;user&#39;.
 </details>
 
   </TabItem>
   <TabItem label="secret">
 
-Mount a Secret as a volume. Use &#39;name&#39; for an existing Secret, &#39;identifier&#39; for a Secret managed by this chart, or &#39;externalSecretRef&#39; for an ExternalSecret managed by this chart.
+Mount a Secret as a volume. Use &#39;name&#39; for an existing Secret, &#39;identifier&#39; for a chart-managed Secret, or &#39;externalSecretRef&#39; for a chart-managed ExternalSecret.
 
 
 ```yaml
@@ -423,7 +420,7 @@ persistence:
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `defaultMode` | `integer` | No | - |  |
-| `defaultUser` | `integer` | No | - | Owner UID applied to all files of this volume at creation... |
+| `defaultUser` | `integer` | No | - | Owner UID for all files of this volume, set at creation. ... |
 | `externalSecretRef` | `string` | No | - |  |
 | `identifier` | `string` | No | - |  |
 | `items` | `array` | No | - |  |
@@ -433,7 +430,7 @@ persistence:
 <summary>Property details</summary>
 #### `defaultUser`
 
-Owner UID applied to all files of this volume at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items may override this with &#39;user&#39;.
+Owner UID for all files of this volume, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items can override with &#39;user&#39;.
 </details>
 
   </TabItem>
@@ -454,8 +451,8 @@ persistence:
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| `path` | `string` | **Yes** | - | The NFS export path on the server. |
-| `server` | `string` | **Yes** | - | The NFS server hostname or IP address. |
+| `path` | `string` | **Yes** | - | NFS export path on the server. |
+| `server` | `string` | **Yes** | - | NFS server hostname or IP address. |
 
   </TabItem>
   <TabItem label="emptyDir">
@@ -474,8 +471,8 @@ persistence:
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `medium` | `string` | No | - | Storage medium. Set to &#39;Memory&#39; for tmpfs (RAM-ba... |
-| `mode` | `string` | No | - | Unix permission bits (octal, between 0000 and 01777) set ... |
-| `sizeLimit` | `string` | No | - | Maximum size of the volume (e.g. &#39;1Gi&#39;). Only enf... |
+| `mode` | `string` | No | - | Unix permission bits (octal, 0000 to 01777) for the empty... |
+| `sizeLimit` | `string` | No | - | Maximum volume size (e.g. &#39;1Gi&#39;). Enforced only f... |
 
 <details>
 <summary>Property details</summary>
@@ -484,10 +481,10 @@ persistence:
 Storage medium. Set to &#39;Memory&#39; for tmpfs (RAM-backed). Leave empty for node disk.
 #### `mode`
 
-Unix permission bits (octal, between 0000 and 01777) set on the emptyDir directory. If unset, the directory is created with 0777. (Requires Kubernetes 1.38 or newer)
+Unix permission bits (octal, 0000 to 01777) for the emptyDir directory. If unset, the directory is created with 0777. (Requires Kubernetes 1.38 or newer)
 #### `sizeLimit`
 
-Maximum size of the volume (e.g. &#39;1Gi&#39;). Only enforced for tmpfs.
+Maximum volume size (e.g. &#39;1Gi&#39;). Enforced only for tmpfs.
 </details>
 
   </TabItem>
@@ -506,35 +503,32 @@ persistence:
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| `accessMode` | `string` | No | - | AccessMode for the ephemeral volume. Make sure to select ... |
-| `size` | `string` | No | - | The amount of storage that is requested for the ephemeral... |
-| `storageClass` | `string` | No | - | Storage Class for the ephemeral volume. If set to &#39;-&... |
-| `volumeMode` | `string` | No | - | volumeMode of the claim. With Block, each mount is attach... |
+| `accessMode` | `string` | No | - | AccessMode for the ephemeral volume. Choose an access mod... |
+| `size` | `string` | No | - | Amount of storage requested for the ephemeral volume. |
+| `storageClass` | `string` | No | - | Storage Class for the ephemeral volume. &#39;-&#39;: dyna... |
+| `volumeMode` | `string` | No | - | volumeMode of the claim. Block: each mount attaches to th... |
 
 <details>
 <summary>Property details</summary>
 #### `accessMode`
 
-AccessMode for the ephemeral volume. Make sure to select an access mode that is supported by your storage provider!
+AccessMode for the ephemeral volume. Choose an access mode that your storage provider supports.
 See https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes
-#### `size`
-
-The amount of storage that is requested for the ephemeral volume.
 #### `storageClass`
 
 Storage Class for the ephemeral volume.
-If set to &#39;-&#39;, dynamic provisioning is disabled.
-If set to something else, the given storageClass is used.
-If undefined (the default) or set to null, no storageClassName spec is set, choosing the default provisioner.
+&#39;-&#39;: dynamic provisioning disabled.
+Any other value: that storageClass is used.
+Undefined (default) or null: no storageClassName spec is set, so the default provisioner is chosen.
 #### `volumeMode`
 
-volumeMode of the claim. With Block, each mount is attached to the container as a raw device (volumeDevices) at its path, defaulting to /dev/&lt;identifier&gt;; subPath, subPathExpr, readOnly and mountPropagation are not supported.
+volumeMode of the claim. Block: each mount attaches to the container as a raw device (volumeDevices) at its path, defaulting to /dev/&lt;identifier&gt;. subPath, subPathExpr, readOnly, and mountPropagation are not supported.
 </details>
 
   </TabItem>
   <TabItem label="hostPath">
 
-Mount a path from the host node into the pod. Use with caution as it ties the pod to a specific node.
+Mount a path from the host node into the pod. Use with caution: it ties the pod to a specific node.
 
 
 ```yaml
@@ -550,13 +544,13 @@ persistence:
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `hostPath` | `string` | No | - | Path on the host node to mount. |
-| `hostPathType` | `string` | No | - | Type of the host path. Values: DirectoryOrCreate, Directo... |
+| `hostPathType` | `string` | No | - | Host path type. Values: DirectoryOrCreate, Directory, Fil... |
 
 <details>
 <summary>Property details</summary>
 #### `hostPathType`
 
-Type of the host path. Values: DirectoryOrCreate, Directory, FileOrCreate, File, Socket, CharDevice, BlockDevice.
+Host path type. Values: DirectoryOrCreate, Directory, FileOrCreate, File, Socket, CharDevice, BlockDevice.
 </details>
 
   </TabItem>
@@ -576,13 +570,13 @@ persistence:
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| `image` | `object` | **Yes** | - | OCI artifact reference to be used. |
-| `pullPolicy` | `string` | No | - | The image pull policy for the image persistence item. |
+| `image` | `object` | **Yes** | - | OCI artifact reference to use. |
+| `pullPolicy` | `string` | No | - | Image pull policy for this item. |
 
   </TabItem>
   <TabItem label="projected">
 
-Project one or more sources into a single volume. Sources may be ServiceAccount tokens, ConfigMaps or Secrets, all mounted into the same directory.
+Project one or more sources into a single volume. Sources can be ServiceAccount tokens, ConfigMaps, or Secrets, all mounted in the same directory.
 
 
 ```yaml
@@ -600,24 +594,24 @@ persistence:
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| `defaultMode` | `integer` | No | - | Permissions applied to the projected files, in octal (for... |
-| `defaultUser` | `integer` | No | - | Owner UID applied to all projected files at creation time... |
-| `sources` | `array` | **Yes** | - | The list of volume projections to mount into this volume. |
+| `defaultMode` | `integer` | No | - | Permissions for the projected files, in octal (for exampl... |
+| `defaultUser` | `integer` | No | - | Owner UID for all projected files, set at creation. Requi... |
+| `sources` | `array` | **Yes** | - | Volume projections to mount into this volume. |
 
 <details>
 <summary>Property details</summary>
 #### `defaultMode`
 
-Permissions applied to the projected files, in octal (for example 0400). Individual items may override this.
+Permissions for the projected files, in octal (for example 0400). Individual items can override this.
 #### `defaultUser`
 
-Owner UID applied to all projected files at creation time. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual source items may override this with &#39;user&#39;.
+Owner UID for all projected files, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual source items can override with &#39;user&#39;.
 </details>
 
   </TabItem>
   <TabItem label="custom">
 
-Specify a custom volume type not covered by the built-in types. The volumeSpec is passed through directly to the pod spec.
+Custom volume type not covered by the built-in types. volumeSpec passes through to the pod spec directly.
 
 
 ```yaml
@@ -637,13 +631,13 @@ persistence:
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| `volumeSpec` | `object` | **Yes** | - | Raw Kubernetes volume specification. Passed through direc... |
+| `volumeSpec` | `object` | **Yes** | - | Raw Kubernetes volume specification. Passed through to th... |
 
 <details>
 <summary>Property details</summary>
 #### `volumeSpec`
 
-Raw Kubernetes volume specification. Passed through directly to the pod spec volumes list.
+Raw Kubernetes volume specification. Passed through to the pod spec volumes list directly.
 </details>
 
   </TabItem>
@@ -655,36 +649,36 @@ Common properties:
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| `accessMode` | `string` | **Yes** | - | AccessMode for the persistent volume. Make sure to select... |
-| `advancedMounts` | `object` | No | - | Explicitly configure mounts for specific controllers and ... |
+| `accessMode` | `string` | **Yes** | - | AccessMode for the persistent volume. Choose an access mo... |
+| `advancedMounts` | `object` | No | - | Configure mounts for specific controllers and containers.... |
 | `annotations` | `object / null` | No | - | Annotations to set on the item. Keys and values support H... |
-| [`dataSource`](./datasource/) | `object` | No | - | The optional data source for the persistentVolumeClaim. S... |
-| [`dataSourceRef`](./datasourceref/) | `object` | No | - | The optional volume populator for the persistentVolumeCla... |
+| [`dataSource`](./datasource/) | `object` | No | - | Optional data source for the persistentVolumeClaim. See h... |
+| [`dataSourceRef`](./datasourceref/) | `object` | No | - | Optional volume populator for the persistentVolumeClaim. ... |
 | `enabled` | `boolean` | No | `true` | Set to false to disable the persistence item. |
 | `forceRename` | `string` | No | - | Override the default resource name. Mutually exclusive wi... |
-| `globalMounts` | `array` | No | - | Configure mounts to all controllers and containers. By de... |
+| `globalMounts` | `array` | No | - | Mount this volume on all controllers and containers. Defa... |
 | `labels` | `object / null` | No | - | Labels to set on the item. Keys and values support Helm t... |
 | `prefix` | `string` | No | `` | Prefix to prepend to the resource name. Mutually exclusiv... |
 | `retain` | `boolean` | No | - | Set to true to retain the PVC upon helm uninstall. |
-| `size` | `string` | **Yes** | - | The amount of storage that is requested for the persisten... |
-| `storageClass` | `string` | No | - | Storage Class for the config volume. If set to &#39;-&#39... |
+| `size` | `string` | **Yes** | - | Amount of storage requested for the persistent volume. |
+| `storageClass` | `string` | No | - | Storage Class for the config volume. &#39;-&#39;: dynamic... |
 | `suffix` | `string` | No | - | Suffix to append to the resource name. Defaults to the re... |
 | `type` | `any` | No | - |  |
-| `volumeMode` | `string` | No | - | volumeMode of the claim. With Block, each mount is attach... |
+| `volumeMode` | `string` | No | - | volumeMode of the claim. Block: each mount attaches to th... |
 | `volumeName` | `string` | No | - |  |
 
 ### Property Details
 
 #### accessMode
 
-AccessMode for the persistent volume. Make sure to select an access mode that is supported by your storage provider!
+AccessMode for the persistent volume. Choose an access mode that your storage provider supports.
 See https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes
 
 #### advancedMounts
 
-Explicitly configure mounts for specific controllers and containers.
+Configure mounts for specific controllers and containers.
 Structure: advancedMounts.&lt;controller_name&gt;.&lt;container_name&gt;[].path
-Use this instead of globalMounts when different controllers need different mount configurations.
+Use this instead of globalMounts when controllers need different mount configurations.
 
 #### annotations
 
@@ -696,9 +690,9 @@ Override the default resource name. Mutually exclusive with prefix and suffix.
 
 #### globalMounts
 
-Configure mounts to all controllers and containers.
-By default the persistence item will be mounted to /&lt;name_of_the_persistence_item&gt;.
-Each entry supports: path, readOnly, subPath, subPathExpr, and mountPropagation.
+Mount this volume on all controllers and containers.
+Default mount path: /&lt;name_of_the_persistence_item&gt;.
+Each entry supports: path, readOnly, subPath, subPathExpr, mountPropagation.
 
 #### labels
 
@@ -708,24 +702,20 @@ Labels to set on the item. Keys and values support Helm templating.
 
 Prefix to prepend to the resource name. Mutually exclusive with forceRename.
 
-#### size
-
-The amount of storage that is requested for the persistent volume.
-
 #### storageClass
 
 Storage Class for the config volume.
-If set to &#39;-&#39;, dynamic provisioning is disabled.
-If set to something else, the given storageClass is used.
-If undefined (the default) or set to null, no storageClassName spec is set, choosing the default provisioner.
+&#39;-&#39;: dynamic provisioning disabled.
+Any other value: that storageClass is used.
+Undefined (default) or null: no storageClassName spec is set, so the default provisioner is chosen.
 
 #### suffix
 
-Suffix to append to the resource name. Defaults to the resource identifier if there are multiple items, otherwise empty. Mutually exclusive with forceRename.
+Suffix to append to the resource name. Defaults to the resource identifier if multiple items exist, otherwise empty. Mutually exclusive with forceRename.
 
 #### volumeMode
 
-volumeMode of the claim. With Block, each mount is attached to the container as a raw device (volumeDevices) at its path, defaulting to /dev/&lt;identifier&gt;; subPath, subPathExpr, readOnly and mountPropagation are not supported.
+volumeMode of the claim. Block: each mount attaches to the container as a raw device (volumeDevices) at its path, defaulting to /dev/&lt;identifier&gt;. subPath, subPathExpr, readOnly, and mountPropagation are not supported.
 
 **Allowed values:** `Filesystem`, `Block`
 

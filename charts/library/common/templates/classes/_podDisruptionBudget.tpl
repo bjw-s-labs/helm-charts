@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for PodDisruptionBudget objects that are created
+Blueprint for PodDisruptionBudget objects created
 using the common library.
 */}}
 {{- define "bjw-s.common.class.podDisruptionBudget" -}}

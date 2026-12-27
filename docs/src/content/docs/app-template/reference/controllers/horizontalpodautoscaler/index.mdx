@@ -5,7 +5,7 @@ sidebar:
   label: "horizontalPodAutoscaler"
 ---
 
-HorizontalPodAutoscaler configuration for this controller. Only supported for deployment and statefulset types. See https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/ for details.
+HorizontalPodAutoscaler configuration for this controller. Only supported for deployment and statefulset types. See https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/.
 
 ## Type
 
@@ -17,10 +17,10 @@ HorizontalPodAutoscaler configuration for this controller. Only supported for de
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `annotations` | `object / null` | No | - | Annotations to set on the item. Keys and values support H... |
-| `behavior` | `object` | No | - | Scaling behavior configuration. Passed through directly t... |
+| `behavior` | `object` | No | - | Scaling behavior. Passed through directly to the autoscal... |
 | `labels` | `object / null` | No | - | Labels to set on the item. Keys and values support Helm t... |
 | `maxReplicas` | `integer` | **Yes** | - | Maximum number of replicas. |
-| `metrics` | `array` | No | - | Metrics to use for scaling. Passed through directly to th... |
+| `metrics` | `array` | No | - | Metrics for scaling. Passed through directly to the autos... |
 | `minReplicas` | `integer / null` | No | - | Minimum number of replicas. Set to 0 to enable scale-to-z... |
 
 ### Property Details
@@ -31,7 +31,7 @@ Annotations to set on the item. Keys and values support Helm templating.
 
 #### behavior
 
-Scaling behavior configuration. Passed through directly to the autoscaling/v2 HPA spec.
+Scaling behavior. Passed through directly to the autoscaling/v2 HPA spec.
 
 #### labels
 
@@ -39,7 +39,7 @@ Labels to set on the item. Keys and values support Helm templating.
 
 #### metrics
 
-Metrics to use for scaling. Passed through directly to the autoscaling/v2 HPA spec.
+Metrics for scaling. Passed through directly to the autoscaling/v2 HPA spec.
 
 #### minReplicas
 

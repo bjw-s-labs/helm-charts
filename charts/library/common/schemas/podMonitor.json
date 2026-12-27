@@ -23,12 +23,12 @@
           "$ref": "definitions.json#/$defs/labels"
         },
         "jobLabel": {
-          "description": "The label to use to retrieve the job name from the target pod's metadata. Defaults to 'app.kubernetes.io/name'.",
+          "description": "Label used to get the job name from the target pod's metadata. Defaults to 'app.kubernetes.io/name'.",
           "default": "app.kubernetes.io/name",
           "type": "string"
         },
         "podMetricsEndpoints": {
-          "description": "Pod metrics endpoints allowed as part of this PodMonitor. Typical fields per endpoint include `port`, `scheme`, `path`, `interval`, `scrapeTimeout`. See https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#podmetricsendpoint for the full schema.",
+          "description": "Pod metrics endpoints for this PodMonitor. Typical fields per endpoint: `port`, `scheme`, `path`, `interval`, `scrapeTimeout`. See https://github.com/prometheus-operator/prometheus-operator/blob/main/Documentation/api-reference/api.md#podmetricsendpoint for the full schema.",
           "type": "array",
           "items": {
             "type": "object"
@@ -76,7 +76,7 @@
           "additionalProperties": false,
           "properties": {
             "identifier": {
-              "description": "Reference a controller identifier defined within the chart values.",
+              "description": "Reference a controller identifier defined in the chart values.",
               "type": "string"
             }
           },

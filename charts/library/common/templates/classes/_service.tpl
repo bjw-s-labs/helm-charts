@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for all Service objects that are created
+Blueprint for all Service objects created
 within the common library.
 */}}
 {{- define "bjw-s.common.class.service" -}}

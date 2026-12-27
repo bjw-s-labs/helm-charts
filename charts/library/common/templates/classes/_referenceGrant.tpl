@@ -1,6 +1,6 @@
 {{/*
-This template renders a ReferenceGrant object that authorizes a Route in a different namespace to reference Services in the release namespace.
-It returns empty output when no cross-namespace reference is detected.
+Renders a ReferenceGrant that authorizes a Route in a different namespace to reference Services in the release namespace.
+Returns empty output when no cross-namespace reference is detected.
 */}}
 {{- define "bjw-s.common.class.route.referenceGrant" -}}
   {{- $rootContext := .rootContext -}}

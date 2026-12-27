@@ -76,7 +76,7 @@
           "properties": {
             "identifier": {
               "type": "string",
-              "description": "Reference an Role or ClusterRole configured in this chart by its key."
+              "description": "Reference a Role or ClusterRole configured in this chart by its key."
             },
             "name": {
               "type": "string",
@@ -117,7 +117,7 @@
               },
               "name": {
                 "type": "string",
-                "description": "Reference an subject by its name."
+                "description": "Reference a subject by its name."
               },
               "kind": {
                 "type": "string",

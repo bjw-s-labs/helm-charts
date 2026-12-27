@@ -1,11 +1,11 @@
 ---
 title: "rollingUpdate"
-description: "Rolling update options. Only valid when strategy is `RollingUpdate`. Both the shorthand keys (`su..."
+description: "Set these fields only when `strategy` is `RollingUpdate`. If you set a Kubernetes key and its sho..."
 sidebar:
   label: "rollingUpdate"
 ---
 
-Rolling update options. Only valid when strategy is `RollingUpdate`. Both the shorthand keys (`surge`/`unavailable`) and the upstream Kubernetes keys (`maxSurge`/`maxUnavailable`) are accepted. When both are set, the Kubernetes key takes priority. The shorthand keys are deprecated and Will be removed in v6.0.
+Set these fields only when `strategy` is `RollingUpdate`. If you set a Kubernetes key and its shorthand, the Kubernetes key takes priority. The shorthand keys will be removed in v6.0.
 
 ## Type
 

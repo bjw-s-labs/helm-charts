@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for all ciliumNetworkPolicy objects that are created
+Blueprint for all ciliumNetworkPolicy objects created
 within the common library.
 */}}
 {{- define "bjw-s.common.class.ciliumNetworkPolicy" -}}

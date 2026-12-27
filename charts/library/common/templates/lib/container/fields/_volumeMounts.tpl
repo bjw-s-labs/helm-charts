@@ -74,7 +74,7 @@ volumeDevices for volumeMode Block items when block is true.
     {{- $source := get $persistenceItemSources $identifier -}}
     {{- /* Set some default values */ -}}
 
-    {{- /* Set the default mountPath to /<name_of_the_peristence_item>, or /dev/<name> for a block device */ -}}
+    {{- /* Set the default mountPath to /<name_of_the_persistence_item>, or /dev/<name> for a block device */ -}}
     {{- $mountPath := (printf "/%v" $identifier) -}}
     {{- if $isBlock -}}
       {{- $mountPath = (printf "/dev/%v" $identifier) -}}

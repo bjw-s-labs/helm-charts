@@ -3,7 +3,7 @@
   "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.0/charts/library/common/schemas/ciliumClusterwideNetworkPolicy.json",
   "$defs": {
     "instance": {
-      "description": "Cluster-scoped CiliumClusterwideNetworkPolicy implementation to render. The resource is rendered without metadata.namespace.",
+      "description": "Cluster-scoped CiliumClusterwideNetworkPolicy implementation to render. It renders without metadata.namespace.",
       "type": "object",
       "properties": {
         "type": {

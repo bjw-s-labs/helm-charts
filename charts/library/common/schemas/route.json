@@ -23,11 +23,11 @@
           "$ref": "definitions.json#/$defs/labels"
         },
         "namespaceOverride": {
-          "description": "Override the namespace the Route is deployed to. When set to a different namespace than the release namespace, a ReferenceGrant is automatically generated (unless disabled).",
+          "description": "Override the namespace the Route is deployed to. If it differs from the release namespace, a ReferenceGrant is generated automatically (unless disabled).",
           "type": "string"
         },
         "referenceGrant": {
-          "description": "ReferenceGrant auto-generation for cross-namespace backend references. When the Route is deployed to a different namespace than its backend Services, a ReferenceGrant is automatically generated in the Services' namespace (the release namespace).",
+          "description": "ReferenceGrant auto-generation for cross-namespace backend references. When the Route is in a different namespace than its backend Services, a ReferenceGrant is generated automatically in the Services' namespace (the release namespace).",
           "type": "object",
           "additionalProperties": false,
           "properties": {
@@ -80,7 +80,7 @@
                 "type": "string"
               },
               "identifier": {
-                "description": "Reference to a ListenerSet identifier defined within the chart values. The parent resource name, kind and group are resolved from the ListenerSet. Mutually exclusive with name.",
+                "description": "Reference to a ListenerSet identifier defined in the chart values. The parent resource name, kind, and group resolve from the ListenerSet. Mutually exclusive with name.",
                 "type": "string"
               },
               "sectionName": {
@@ -118,7 +118,7 @@
             "additionalProperties": false,
             "properties": {
               "name": {
-                "description": "Optional name of the route rule. This name must be unique within a Route if it is set.",
+                "description": "Optional name of the route rule. Must be unique within a Route when set.",
                 "type": "string"
               },
               "backendRefs": {
@@ -142,7 +142,7 @@
                       "type": "string"
                     },
                     "identifier": {
-                      "description": "Reference to a service identifier defined within the chart values.",
+                      "description": "Reference to a service identifier defined in the chart values.",
                       "type": "string"
                     },
                     "port": {
@@ -158,7 +158,7 @@
                 }
               },
               "matches": {
-                "description": "Matches define conditions used for matching the rule against incoming requests. Each match is independent, i.e. this rule will be matched\nif **any** one of the matches is satisfied.",
+                "description": "Matches define conditions for matching the rule against incoming requests. Each match is independent: the rule matches\nif **any** one match is satisfied.",
                 "type": "array",
                 "items": {
                   "anyOf": [
@@ -172,7 +172,7 @@
                 }
               },
               "filters": {
-                "description": "Filters define processing steps that must be completed during the\nrequest or response lifecycle.",
+                "description": "Filters define processing steps completed during the\nrequest or response lifecycle.",
                 "type": "array",
                 "items": {
                   "anyOf": [

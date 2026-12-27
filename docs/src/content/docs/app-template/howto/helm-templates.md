@@ -5,10 +5,9 @@ sidebar:
   label: "Helm Templates"
 ---
 
-Some fields in the common library `values.yaml` allow the use of Helm templates for their values.
-This is often indicated by a remark similar to `Helm template enabled` in the field description.
+Some fields in the common library `values.yaml` accept Helm templates. The field description often notes this with a remark similar to `Helm template enabled`.
 
-This feature allows you to set the value of that key to the output of the given Helm template.
+When you use a Helm template in such a field, the chart sets the field value to the output of the template.
 
 ## Example
 
@@ -30,7 +29,7 @@ containers:
       - --root=/add-ons/subcleaner
 ```
 
-This would render as follows:
+The chart renders this as follows:
 
 ```yaml
 containers:

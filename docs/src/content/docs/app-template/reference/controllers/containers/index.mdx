@@ -34,23 +34,23 @@ Available properties:
 |----------|------|----------|---------|-------------|
 | `args` | `array / string` | No | - | Arguments for the container entrypoint. |
 | `command` | `array / string` | No | - | Command for the container entrypoint. |
-| `dependsOn` | `array / string` | No | - | Specify container dependencies to determine render order. |
+| `dependsOn` | `array / string` | No | - | Container dependencies that determine the render order. |
 | `enabled` | `boolean` | No | `true` | Set to false to disable the container. |
-| `env` | `array / object` | No | - | Environment variables for the container. Supports multipl... |
-| `envFrom` | `array` | No | - | Secrets and/or ConfigMaps to load as environment variable... |
+| `env` | `array / object` | No | - | Environment variables for the container. Supported styles... |
+| `envFrom` | `array` | No | - | Load Secrets and/or ConfigMaps as environment variables i... |
 | [`image`](./image/) | `object` | No | - | Image configuration for the container. |
 | [`lifecycle`](./lifecycle/) | `object` | No | - | Lifecycle event hooks (postStart, preStop) for the contai... |
 | `nameOverride` | `string` | No | - | Override the container name. |
 | `ports` | `array` | No | - | Ports to expose from the container. |
 | [`probes`](./probes/) | `object` | No | - | Probe settings for the container. See https://kubernetes.... |
-| `resizePolicy` | `array` | No | - | Configure whether the container should be restarted when ... |
+| `resizePolicy` | `array` | No | - | Configure whether the container is restarted when a resou... |
 | [`resources`](./resources/) | `object` | No | - | Resource requests and limits for the container. |
 | `restartPolicy` | `string` | No | - | Restart policy for the container. |
 | [`securityContext`](./securitycontext/) | `object` | No | - | Security context for the container. |
 | `stdin` | `boolean` | No | `false` | Keep the standard input open on the container. |
-| `stopSignal` | `string` | No | - | Signal to send to the container process when it is stoppe... |
-| `terminationMessagePath` | `string` | No | - | Path at which the file to which the container&#39;s termi... |
-| `terminationMessagePolicy` | `string` | No | - | How the container&#39;s termination message should be pop... |
+| `stopSignal` | `string` | No | - | Signal to send to the container process when it stops, ov... |
+| `terminationMessagePath` | `string` | No | - | Path inside the container&#39;s filesystem where the file... |
+| `terminationMessagePolicy` | `string` | No | - | How the container&#39;s termination message is populated.... |
 | `tty` | `boolean` | No | `false` | Allocate a TTY for the container. |
 | `workingDir` | `string` | No | - | Working directory for the container. |
 
@@ -58,27 +58,27 @@ Available properties:
 
 #### env
 
-Environment variables for the container. Supports multiple syntax styles: simple map (key: value), list of K8s v1.EnvVar entries, and valueFrom references (configMapKeyRef, secretKeyRef, fieldRef, resourceFieldRef). See the Environment Variables howto for detailed patterns and examples.
+Environment variables for the container. Supported styles: simple map (key: value), list of K8s v1.EnvVar entries, and valueFrom references (configMapKeyRef, secretKeyRef, fieldRef, resourceFieldRef). See the Environment Variables howto for patterns and examples.
 
 #### envFrom
 
-Secrets and/or ConfigMaps to load as environment variables in bulk. Each entry references either a ConfigMap (via `configMap` name or `configMapRef.identifier`), a Secret (via `secret` name or `secretRef.identifier`), or an ExternalSecret (via `externalSecretRef.identifier`), with optional `prefix`. See the Environment Variables howto for detailed patterns.
+Load Secrets and/or ConfigMaps as environment variables in bulk. Each entry references a ConfigMap (`configMap` name or `configMapRef.identifier`), a Secret (`secret` name or `secretRef.identifier`), or an ExternalSecret (`externalSecretRef.identifier`), with optional `prefix`. See the Environment Variables howto for patterns.
 
 #### resizePolicy
 
-Configure whether the container should be restarted when resizing. This allows fine-grained control based on resource type (CPU or memory).
+Configure whether the container is restarted when a resource is resized, per resource type (CPU or memory).
 
 #### stopSignal
 
-Signal to send to the container process when it is stopped, overriding the STOPSIGNAL from the container image. For example &#39;SIGTERM&#39; or &#39;SIGUSR1&#39;. (Requires Kubernetes 1.38 or newer)
+Signal to send to the container process when it stops, overriding the image&#39;s STOPSIGNAL. Example: &#39;SIGTERM&#39; or &#39;SIGUSR1&#39;. (Requires Kubernetes 1.38 or newer)
 
 #### terminationMessagePath
 
-Path at which the file to which the container&#39;s termination message will be written is mounted into the container&#39;s filesystem. See https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle for details.
+Path inside the container&#39;s filesystem where the file for the container&#39;s termination message is mounted. See https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle.
 
 #### terminationMessagePolicy
 
-How the container&#39;s termination message should be populated. `File` will read the termination message from terminationMessagePath. `FallbackToLogsOnError` uses the last chunk of container log output if the termination message file is empty or the container errored. See https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle for details.
+How the container&#39;s termination message is populated. `File` reads the termination message from terminationMessagePath. `FallbackToLogsOnError` uses the last chunk of container log output if the termination message file is empty or the container errored. See https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#lifecycle.
 
 **Allowed values:** `File`, `FallbackToLogsOnError`
 

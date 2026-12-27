@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for HorizontalPodAutoscaler objects that are created
+Blueprint for HorizontalPodAutoscaler objects created
 using the common library.
 */}}
 {{- define "bjw-s.common.class.horizontalPodAutoscaler" -}}
