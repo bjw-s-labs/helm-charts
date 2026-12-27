@@ -62,7 +62,7 @@ Available properties:
 | `prefix` | `string` | No | `` | Prefix to prepend to the resource name. Mutually exclusiv... |
 | `replicas` | `integer / null` | No | `1` | Number of desired pods. When a HorizontalPodAutoscaler is... |
 | `revisionHistoryLimit` | `integer` | No | - | ReplicaSet revision history limit. |
-| [`rollingUpdate`](./rollingupdate/) | `object` | No | - | Rolling update options. Only valid when strategy is `Roll... |
+| [`rollingUpdate`](./rollingupdate/) | `object` | No | - | Set these fields only when `strategy` is `RollingUpdate`.... |
 | [`serviceAccount`](./serviceaccount/) | `object` | No | - | ServiceAccount used by the controller. Use only one of `n... |
 | `strategy` | `string` | No | `Recreate` | Controller upgrade strategy. Valid values: `Recreate` or ... |
 | `suffix` | `string` | No | - | Suffix to append to the resource name. Defaults to the re... |

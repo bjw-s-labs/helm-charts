@@ -526,7 +526,7 @@
       ]
     },
     "ingressRules": {
-      "description": "Ingress allow rules accept these direct Cilium 1.20.2 keys: fromEndpoints, fromRequires, fromCIDR, fromCIDRSet, fromEntities, fromGroups, fromNodes, toPorts, icmps, and authentication. Peer selector keys are mutually exclusive by presence, and fromControllers counts as fromEndpoints. icmps and toPorts are mutually exclusive by presence. Nested values stay permissive, but unknown direct fields are rejected. authentication is composable.",
+      "description": "Ingress allow rules. Set at most one peer selector per rule, such as fromEndpoints or fromEntities. A key with an empty value still counts as set. You can combine a peer selector with toPorts. You cannot combine icmps with toPorts. fromControllers is a shorthand that selects controller pods. It counts as a peer selector. You can combine authentication with other fields.",
       "type": "array",
       "items": {
         "type": "object",
@@ -560,7 +560,7 @@
       }
     },
     "ingressDenyRules": {
-      "description": "Ingress deny rules accept these direct Cilium 1.20.2 keys: fromEndpoints, fromRequires, fromCIDR, fromCIDRSet, fromEntities, fromGroups, fromNodes, toPorts, and icmps. Peer keys are mutually exclusive by presence, as are icmps and toPorts. Nested values stay permissive, but unknown direct fields are rejected. Deny rules do not support fromControllers or authentication.",
+      "description": "Ingress deny rules. Set at most one peer selector per rule, such as fromEndpoints or fromEntities. A key with an empty value still counts as set. You can combine a peer selector with toPorts. You cannot combine icmps with toPorts. Deny rules do not support fromControllers or authentication.",
       "type": "array",
       "items": {
         "type": "object",
@@ -587,7 +587,7 @@
       }
     },
     "egressRules": {
-      "description": "Egress allow rules accept these direct Cilium 1.20.2 keys: toEndpoints, toRequires, toCIDR, toCIDRSet, toEntities, toServices, toGroups, toNodes, toPorts, toFQDNs, icmps, and authentication. Peer selector keys are mutually exclusive by presence, and toControllers counts as toEndpoints. icmps and toPorts are mutually exclusive by presence. Nested values stay permissive, but unknown direct fields are rejected. authentication is composable.",
+      "description": "Egress allow rules. Set at most one peer selector per rule, such as toEndpoints or toEntities. A key with an empty value still counts as set. You can combine a peer selector with toPorts. You cannot combine icmps with toPorts. toControllers is a shorthand that selects controller pods. It counts as a peer selector. You can combine authentication with other fields.",
       "type": "array",
       "items": {
         "type": "object",
@@ -623,7 +623,7 @@
       }
     },
     "egressDenyRules": {
-      "description": "Egress deny rules accept these direct Cilium 1.20.2 keys: toEndpoints, toRequires, toCIDR, toCIDRSet, toEntities, toServices, toGroups, toNodes, toPorts, and icmps. Peer keys are mutually exclusive by presence, as are icmps and toPorts. Nested values stay permissive, but unknown direct fields are rejected. Deny rules do not support toControllers or authentication.",
+      "description": "Egress deny rules. Set at most one peer selector per rule, such as toEndpoints or toEntities. A key with an empty value still counts as set. You can combine a peer selector with toPorts. You cannot combine icmps with toPorts. Deny rules do not support toControllers or authentication.",
       "type": "array",
       "items": {
         "type": "object",

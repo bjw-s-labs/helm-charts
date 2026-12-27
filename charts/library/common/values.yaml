@@ -1878,11 +1878,9 @@ controllers: {}
     # -- Prefix to prepend to the resource name. Mutually exclusive with
     # forceRename.
     # prefix: ""
-    # -- Rolling update options. Only valid when strategy is `RollingUpdate`.
-    # Accepts both the shorthand keys (`surge`/`unavailable`) and the upstream
-    # Kubernetes keys (`maxSurge`/`maxUnavailable`). When both are set, the
-    # Kubernetes key takes priority. The shorthand keys are deprecated and will be
-    # removed in v6.0.
+    # -- Set these fields only when `strategy` is `RollingUpdate`. If you set a
+    # Kubernetes key and its shorthand, the Kubernetes key takes priority. The
+    # shorthand keys will be removed in v6.0.
     # rollingUpdate: {}
     # -- (int/string) Deprecated: use `maxUnavailable` instead. Will be removed in
     # v6.0. Maximum number of pods that can be unavailable during the update.
