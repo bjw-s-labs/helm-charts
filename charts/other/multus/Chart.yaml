@@ -12,9 +12,9 @@ sources:
 dependencies:
   - name: common
     repository: oci://ghcr.io/bjw-s-labs/helm
-    version: 5.5.0
+    version: 5.5.1
 annotations:
   artifacthub.io/changes: |-
     - kind: changed
       description: |-
-        Upgraded the common library to v5.5.0
+        Upgraded the common library to v5.5.1
