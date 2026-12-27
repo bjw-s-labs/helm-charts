@@ -1,5 +1,5 @@
 {{- /*
-KEP-5936 AtomicWriteVolumeUserFields (beta, enabled by default in Kubernetes 1.38).
+AtomicWriteVolumeUserFields (beta, enabled by default in Kubernetes 1.38).
 Keeps the per-item "user" UID field only on clusters >= 1.38 and strips it otherwise.
 */ -}}
 {{- define "bjw-s.common.lib.pod.field.atomicWriteUserFields.items" -}}
@@ -16,7 +16,7 @@ Keeps the per-item "user" UID field only on clusters >= 1.38 and strips it other
 {{- end -}}
 
 {{- /*
-KEP-5936 AtomicWriteVolumeUserFields (beta, enabled by default in Kubernetes 1.38).
+AtomicWriteVolumeUserFields (beta, enabled by default in Kubernetes 1.38).
 Processes projected volume sources, keeping "defaultUser" and per-item "user"
 UID fields only on clusters >= 1.38 and stripping them otherwise.
 */ -}}

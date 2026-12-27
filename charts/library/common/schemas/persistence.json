@@ -192,7 +192,7 @@
         "defaultUser": {
           "type": "integer",
           "format": "int64",
-          "description": "Owner UID for all files of this volume, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items can override with 'user'."
+          "description": "Owner UID for all files of this volume, set at creation. Requires Kubernetes 1.38 or newer. Individual items can override with 'user'."
         },
         "items": {
           "type": "array",
@@ -212,7 +212,7 @@
               "user": {
                 "type": "integer",
                 "format": "int64",
-                "description": "Owner UID for this file. Overrides 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
+                "description": "Owner UID for this file. Overrides 'defaultUser'. Requires Kubernetes 1.38 or newer."
               }
             }
           }
@@ -317,7 +317,7 @@
         "defaultUser": {
           "type": "integer",
           "format": "int64",
-          "description": "Owner UID for all files of this volume, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual items can override with 'user'."
+          "description": "Owner UID for all files of this volume, set at creation. Requires Kubernetes 1.38 or newer. Individual items can override with 'user'."
         },
         "items": {
           "type": "array",
@@ -337,7 +337,7 @@
               "user": {
                 "type": "integer",
                 "format": "int64",
-                "description": "Owner UID for this file. Overrides 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
+                "description": "Owner UID for this file. Overrides 'defaultUser'. Requires Kubernetes 1.38 or newer."
               }
             }
           }
@@ -512,7 +512,7 @@
         "defaultUser": {
           "type": "integer",
           "format": "int64",
-          "description": "Owner UID for all projected files, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936, AtomicWriteVolumeUserFields). Individual source items can override with 'user'."
+          "description": "Owner UID for all projected files, set at creation. Requires Kubernetes 1.38 or newer. Individual source items can override with 'user'."
         },
         "sources": {
           "type": "array",
@@ -585,7 +585,7 @@
             "defaultUser": {
               "type": "integer",
               "format": "int64",
-              "description": "Owner UID for all files from this source, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936). Individual items can override with 'user'."
+              "description": "Owner UID for all files from this source, set at creation. Requires Kubernetes 1.38 or newer. Individual items can override with 'user'."
             },
             "items": {
               "type": "array",
@@ -614,7 +614,7 @@
             "defaultUser": {
               "type": "integer",
               "format": "int64",
-              "description": "Owner UID for all files from this source, set at creation. Requires Kubernetes 1.38 or newer (KEP-5936). Individual items can override with 'user'."
+              "description": "Owner UID for all files from this source, set at creation. Requires Kubernetes 1.38 or newer. Individual items can override with 'user'."
             },
             "items": {
               "type": "array",
@@ -650,7 +650,7 @@
         "user": {
           "type": "integer",
           "format": "int64",
-          "description": "Owner UID for this file. Overrides the source-level 'defaultUser'. Requires Kubernetes 1.38 or newer (KEP-5936)."
+          "description": "Owner UID for this file. Overrides the source-level 'defaultUser'. Requires Kubernetes 1.38 or newer."
         }
       }
     },
