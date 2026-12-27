@@ -74,7 +74,14 @@ Returns the value for annotations
     {{- end -}}
     {{- $secretChecksumAddToController := or (empty $includeChecksumInControllers) (has $controllerObject.identifier $includeChecksumInControllers) -}}
     {{- if and $secretEnabled $secretIncludeInChecksum $secretChecksumAddToController -}}
-      {{- $_ := set $secretsFound $name (include "bjw-s.common.lib.common.renderString" (dict "value" (toYaml $secret.stringData) "rootContext" $rootContext "render" ($secret.renderFileContent | default false)) | sha256sum) -}}
+      {{- if $secret.data -}}
+        {{- $stringData := include "bjw-s.common.lib.common.renderString" (dict "value" (toYaml ($secret.stringData | default dict)) "rootContext" $rootContext "render" ($secret.renderFileContent | default false)) | fromYaml -}}
+        {{- $secretObject := include "bjw-s.common.lib.secret.getByIdentifier" (dict "rootContext" $rootContext "id" $name) | fromYaml -}}
+        {{- $dataMap := include "bjw-s.common.lib.secret.resolveData" (dict "rootContext" $rootContext "secretObject" $secretObject) | fromYaml -}}
+        {{- $_ := set $secretsFound $name (toYaml (dict "data" $dataMap "stringData" $stringData) | sha256sum) -}}
+      {{- else -}}
+        {{- $_ := set $secretsFound $name (include "bjw-s.common.lib.common.renderString" (dict "value" (toYaml $secret.stringData) "rootContext" $rootContext "render" ($secret.renderFileContent | default false)) | sha256sum) -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
   {{- if $secretsFound -}}

@@ -20,13 +20,13 @@ Return the primary service object for a controller
     {{- end -}}
 
     {{- range $identifier, $serviceObject := $enabledServicesForController -}}
-      {{- /* Determine the Service that has been marked as primary */ -}}
+      {{- /* Determine the Service marked as primary */ -}}
       {{- if $serviceObject.primary -}}
         {{- $serviceIdentifier = $identifier -}}
         {{- $result = $serviceObject -}}
       {{- end -}}
 
-      {{- /* Return the first Service (alphabetically) if none has been explicitly marked as primary */ -}}
+      {{- /* Return the first Service (alphabetically) if none is explicitly marked as primary */ -}}
       {{- if not $result -}}
         {{- $firstServiceKey := keys $enabledServicesForController | sortAlpha | first -}}
         {{- $result = get $enabledServicesForController $firstServiceKey -}}

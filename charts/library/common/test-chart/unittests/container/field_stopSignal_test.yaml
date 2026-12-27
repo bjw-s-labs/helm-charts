@@ -1,0 +1,42 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: container - fields - stopSignal
+templates:
+  - common.yaml
+values:
+  - ../_values/controllers_main_default_container.yaml
+capabilities:
+  majorVersion: 1
+  minorVersion: 38
+tests:
+  - it: should not be present by default
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - notExists:
+          path: spec.template.spec.containers[0].stopSignal
+
+  - it: stopSignal is ignored for kubernetes < 1.38
+    capabilities:
+      majorVersion: 1
+      minorVersion: 37
+    set:
+      controllers.main.containers.main.stopSignal: SIGUSR1
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - notExists:
+          path: spec.template.spec.containers[0].stopSignal
+
+  - it: stopSignal can be configured for kubernetes >= 1.38
+    set:
+      controllers.main.containers.main.stopSignal: SIGUSR1
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].stopSignal
+          value: SIGUSR1

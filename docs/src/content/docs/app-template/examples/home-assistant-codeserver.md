@@ -5,7 +5,7 @@ sidebar:
   label: "Home Assistant + code-server"
 ---
 
-How to deploy Home-Assistant with a code-server sidecar.
+How to deploy Home Assistant with a code-server sidecar.
 
 ```yaml
 ---

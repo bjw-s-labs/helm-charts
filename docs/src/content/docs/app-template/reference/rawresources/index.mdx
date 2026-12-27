@@ -1,11 +1,11 @@
 ---
 title: "rawResources"
-description: "Allows for the inclusion of raw Kubernetes resources that are not supported by the chart otherwise\u200b"
+description: "Include raw Kubernetes resources the chart does not otherwise support\u200b"
 sidebar:
   label: "rawResources"
 ---
 
-Allows for the inclusion of raw Kubernetes resources that are not supported by the chart otherwise​
+Include raw Kubernetes resources the chart does not otherwise support​
 
 ## Type
 
@@ -34,7 +34,7 @@ Available properties:
 |----------|------|----------|---------|-------------|
 | `enabled` | `boolean` | No | `true` | Set to false to disable the resource. |
 | `forceRename` | `string` | No | - | Override the default resource name. Mutually exclusive wi... |
-| [`manifest`](./manifest/) | `object` | **Yes** | - | The raw K8s resource manifest to be rendered. apiVersion ... |
+| [`manifest`](./manifest/) | `object` | **Yes** | - | Raw K8s resource manifest to render. apiVersion and kind ... |
 | `prefix` | `string` | No | `` | Prefix to prepend to the resource name. Mutually exclusiv... |
 | `suffix` | `string` | No | - | Suffix to append to the resource name. Defaults to the re... |
 
@@ -50,7 +50,7 @@ Prefix to prepend to the resource name. Mutually exclusive with forceRename.
 
 #### suffix
 
-Suffix to append to the resource name. Defaults to the resource identifier if there are multiple items, otherwise empty. Mutually exclusive with forceRename.
+Suffix to append to the resource name. Defaults to the resource identifier if multiple items exist, otherwise empty. Mutually exclusive with forceRename.
 
 ## Related Pages
 

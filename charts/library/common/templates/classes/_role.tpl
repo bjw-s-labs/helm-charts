@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for generating Role objects in Kubernetes.
+Blueprint for generating Role objects in Kubernetes.
 */}}
 {{- define "bjw-s.common.class.rbac.Role" -}}
   {{- $rootContext := .rootContext -}}

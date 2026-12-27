@@ -44,7 +44,7 @@ helm install my-app bjw-s/app-template -f values.yaml
 
 ## Enable IDE autocompletion
 
-Add a `$schema` reference at the top of your values file for full autocompletion and validation:
+Add a `$schema` reference at the top of your values file to get autocompletion and validation:
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/library/common/values.schema.json

@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for generating RoleBinding objects in Kubernetes.
+Blueprint for generating RoleBinding objects in Kubernetes.
 */}}
 {{- define "bjw-s.common.class.rbac.roleBinding" -}}
   {{- $rootContext := .rootContext -}}

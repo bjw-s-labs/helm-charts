@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for Cronjob objects that are created
+Blueprint for Cronjob objects created
 using the common library.
 */}}
 {{- define "bjw-s.common.class.cronjob" -}}

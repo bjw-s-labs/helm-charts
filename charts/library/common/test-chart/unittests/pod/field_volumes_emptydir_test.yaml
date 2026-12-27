@@ -54,3 +54,42 @@ tests:
             emptyDir:
               medium: memory
               sizeLimit: 1Gi
+
+  - it: emptyDir mode is ignored for kubernetes < 1.38
+    capabilities:
+      majorVersion: 1
+      minorVersion: 37
+    set:
+      persistence:
+        config:
+          type: emptyDir
+          mode: "0775"
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.volumes[0]
+          value:
+            name: config
+            emptyDir: {}
+
+  - it: emptyDir mode can be configured for kubernetes >= 1.38
+    capabilities:
+      majorVersion: 1
+      minorVersion: 38
+    set:
+      persistence:
+        config:
+          type: emptyDir
+          mode: "0775"
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - equal:
+          path: spec.template.spec.volumes[0]
+          value:
+            name: config
+            emptyDir:
+              mode: "0775"

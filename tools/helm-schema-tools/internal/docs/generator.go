@@ -194,6 +194,18 @@ func (g *Generator) generatePropertyPageRecursive(name string, prop *jsonschema.
 	return nil
 }
 
+func hasDirectExamples(schema *jsonschema.Schema) bool {
+	if schema == nil {
+		return false
+	}
+	for _, example := range schema.Examples {
+		if _, ok := example.(string); ok {
+			return true
+		}
+	}
+	return false
+}
+
 // collectVariants extracts oneOf branches that use a const type field.
 func (g *Generator) collectVariants(schema *jsonschema.Schema) []*TypeVariant {
 	if schema == nil || len(schema.OneOf) == 0 {
@@ -286,6 +298,7 @@ func (g *Generator) buildPageContext(name string, prop *jsonschema.Schema, child
 	if prop.AdditionalProperties != nil && len(allProps) == 0 {
 		ctx.IsMap = true
 		ctx.ParentName = name
+		ctx.HasDirectExamples = hasDirectExamples(prop.AdditionalProperties)
 		ctx.Variants = g.collectVariants(prop.AdditionalProperties)
 
 		allProps := schemautil.CollectAllProperties(prop.AdditionalProperties)

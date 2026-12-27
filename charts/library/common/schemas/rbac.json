@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.4.0/charts/library/common/schemas/rbac.json",
+  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.0/charts/library/common/schemas/rbac.json",
   "$defs": {
     "role": {
       "type": "object",
@@ -76,7 +76,7 @@
           "properties": {
             "identifier": {
               "type": "string",
-              "description": "Reference an Role or ClusterRole configured in this chart by its key."
+              "description": "Reference a Role or ClusterRole configured in this chart by its key."
             },
             "name": {
               "type": "string",
@@ -117,7 +117,7 @@
               },
               "name": {
                 "type": "string",
-                "description": "Reference an subject by its name."
+                "description": "Reference a subject by its name."
               },
               "kind": {
                 "type": "string",

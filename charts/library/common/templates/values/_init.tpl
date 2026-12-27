@@ -3,7 +3,7 @@ Merge the local chart values and the common chart defaults
 */}}
 {{/*
 Strings are evaluated against the post-merge root context.
-Annotation, label and extra selector label keys are evaluated because they are user-defined labels and metadata.
+Annotation, label and extra selector label keys are user-defined, so they are evaluated.
 ExternalSecret target template data is intentionally deferred for downstream evaluation.
 */}}
 {{- define "bjw-s.common.values.evaluateTemplate" -}}
@@ -24,6 +24,10 @@ ExternalSecret target template data is intentionally deferred for downstream eva
     {{- range $key, $item := $value -}}
       {{- $itemPath := append $path (toString $key) -}}
       {{- $itemDeferTpl := $deferTpl -}}
+      {{- /* Secret data object values render once, after checking for an existing value. */ -}}
+      {{- if and (eq (len $itemPath) 5) (eq (index $itemPath 0) "secrets") (eq (index $itemPath 2) "data") (eq (index $itemPath 4) "value") -}}
+        {{- $itemDeferTpl = true -}}
+      {{- end -}}
       {{- /* ExternalSecret target.template.data is evaluated later by ESO with fetched keys such as .username and .password, so preserve its expressions. */ -}}
       {{- if and (eq (len $itemPath) 5) (eq (index $itemPath 0) "externalSecrets") (eq (index $itemPath 2) "target") (eq (index $itemPath 3) "template") (eq (index $itemPath 4) "data") -}}
         {{- $itemDeferTpl = true -}}

@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for all networkPolicy objects that are created
+Blueprint for all networkPolicy objects created
 within the common library.
 */}}
 {{- define "bjw-s.common.class.networkpolicy" -}}

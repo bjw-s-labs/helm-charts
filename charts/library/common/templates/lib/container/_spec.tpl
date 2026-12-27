@@ -59,6 +59,11 @@ restartPolicy: {{ . | trim }}
   {{- with $containerObject.stdin }}
 stdin: {{ . }}
   {{- end -}}
+  {{- if ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38 }}
+    {{- with $containerObject.stopSignal }}
+stopSignal: {{ . | trim }}
+    {{- end -}}
+  {{- end -}}
   {{- with $containerObject.tty }}
 tty: {{ . }}
   {{- end -}}

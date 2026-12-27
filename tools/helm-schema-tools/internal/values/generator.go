@@ -199,7 +199,7 @@ func (g *Generator) fillObject(e *Entry, prop *jsonschema.Schema, fc fieldCtx) (
 		} else {
 			return false, fmt.Errorf("cannot generate a valid placeholder for required object at %s", fc.path)
 		}
-		if schemautil.HasAnyProperties(prop.AdditionalProperties) {
+		if schemautil.HasAnyProperties(prop.AdditionalProperties) && len(prop.AdditionalProperties.Examples) == 0 {
 			example, err := g.buildMapExample(prop.AdditionalProperties, fc.path+"/additionalProperties", fc.depth)
 			if err != nil {
 				return false, err

@@ -1,5 +1,5 @@
 {{/*
-This template serves as a blueprint for the Namespace object that is created
+Blueprint for the Namespace object created
 using the common library.
 */}}
 {{- define "bjw-s.common.class.namespace" -}}

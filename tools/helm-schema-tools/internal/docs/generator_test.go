@@ -218,6 +218,38 @@ func TestGenerator_Generate_AdditionalPropertiesDocumentation(t *testing.T) {
 	}
 }
 
+func TestGenerator_Generate_MapWithDirectExampleOmitsGenericUsage(t *testing.T) {
+	schema := []byte(`{
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"items": {
+				"type": "object",
+				"additionalProperties": {
+					"type": "object",
+					"properties": {"value": {"type": "string"}},
+					"examples": ["items:\n  main:\n    value: example"]
+				}
+			}
+		}
+	}`)
+
+	tmpDir := t.TempDir()
+	if err := NewGenerator(tmpDir).Generate(schema); err != nil {
+		t.Fatalf("Generate failed: %v", err)
+	}
+	content, err := os.ReadFile(filepath.Join(tmpDir, "items", "index.mdx"))
+	if err != nil {
+		t.Fatalf("Failed to read items/index.mdx: %v", err)
+	}
+	if strings.Contains(string(content), "## Usage") {
+		t.Errorf("Expected generated page not to contain an invalid generic usage example:\n%s", content)
+	}
+	if !strings.Contains(string(content), "## Examples") || !strings.Contains(string(content), "items:\n  main:\n    value: example") {
+		t.Errorf("Expected generated page to contain its direct example:\n%s", content)
+	}
+}
+
 func TestGenerator_Generate_PropertyPageWithDetails(t *testing.T) {
 	schema := []byte(`{
 		"$schema": "https://json-schema.org/draft/2020-12/schema",
