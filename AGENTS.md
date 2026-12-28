@@ -57,6 +57,9 @@ The `common` library chart follows a modular architecture:
 
 ### Resource and Schema Workflow
 
+- For changes to Kubernetes fields or enums, read [the Kubernetes feature workflow](.agents/skills/helm-chart-k8s-release-features/SKILL.md).
+- Before editing, verify the upstream API for the target Kubernetes version.
+- Test through the chart's normal entry point with values-schema validation. Validate the rendered manifest against the target Kubernetes API. Report which checks ran.
 - New schema files must use the current chart version in their `$id`, and all referenced files must be available at the versioned URL.
 - Resource renderers should avoid mutating user values or injecting provider-specific defaults unless the behavior is explicitly documented and tested.
 - When changing `charts/library/common/values.schema.json` or any file under `charts/library/common/schemas/**`, you MUST run exactly:
@@ -67,6 +70,13 @@ The `common` library chart follows a modular architecture:
   ```
 - Review the generated `charts/library/common/values.yaml` and generated documentation, and do not commit stale generated artifacts.
 - Ensure the `helm-unittest` plugin is installed and run `helm dep update` in the test chart after template changes before running focused unit tests.
+
+### Plain English
+
+- Use plain English in docs, schema descriptions, template comments, and error messages. These rules apply even if the `simple-english` skill is unavailable.
+- Use short sentences and active voice. Put the condition before the instruction. Give one action per instruction.
+- Explain what a field does and state restrictions that affect the reader. Do not repeat lists of keys that the schema already shows.
+- Define unfamiliar terms at first use. Preserve exact identifiers, commands, and code examples.
 
 ## Defaulting and User Values
 
@@ -181,7 +191,7 @@ Field builder functions:
 - Are defined in `fields/` subdirectories
 - Return YAML fragments that are merged into the final resource
 - Handle conditional logic and defaults
-- Use `tpl` for template string evaluation in user values
+- Use the path-aware evaluator for values covered by `global.templateEvaluation`. Preserve path exclusions and the configured pass limit. Do not bypass these settings with a direct `tpl` call.
 
 ### Enable/Disable Pattern
 
