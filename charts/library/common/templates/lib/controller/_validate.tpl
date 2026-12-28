@@ -10,6 +10,10 @@ Validate controller values
     {{- fail (printf "Not a valid controller.type (%s)" $controllerValues.type) -}}
   {{- end -}}
 
+  {{- if and (eq $controllerValues.type "statefulset") (eq $controllerValues.strategy "Recreate") (lt ($rootContext.Capabilities.KubeVersion.Minor | int) 37) -}}
+    {{- fail (printf "Controller '%s': StatefulSet Recreate requires Kubernetes 1.37 with StatefulSetRecreateStrategy enabled or Kubernetes 1.38 or newer. Set 'controllers.%s.strategy' to RollingUpdate or OnDelete on older clusters." $controllerValues.identifier $controllerValues.identifier) -}}
+  {{- end -}}
+
   {{- $enabledContainers := include "bjw-s.common.lib.controller.enabledContainers" (dict "rootContext" $rootContext "controllerObject" $controllerValues) | fromYaml }}
   {{- /* Validate at least one container is enabled */ -}}
   {{- if not $enabledContainers -}}

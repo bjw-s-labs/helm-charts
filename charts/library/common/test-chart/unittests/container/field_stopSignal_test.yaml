@@ -15,7 +15,7 @@ tests:
       value: release-name
     asserts:
       - notExists:
-          path: spec.template.spec.containers[0].stopSignal
+          path: spec.template.spec.containers[0].lifecycle.stopSignal
 
   - it: stopSignal is ignored for kubernetes < 1.38
     capabilities:
@@ -28,15 +28,41 @@ tests:
       value: release-name
     asserts:
       - notExists:
-          path: spec.template.spec.containers[0].stopSignal
+          path: spec.template.spec.containers[0].lifecycle.stopSignal
 
-  - it: stopSignal can be configured for kubernetes >= 1.38
+  - it: stopSignal renders under lifecycle alongside existing hooks
     set:
+      defaultPodOptions.os.name: linux
       controllers.main.containers.main.stopSignal: SIGUSR1
+      controllers.main.containers.main.lifecycle.preStop.exec.command: ["echo", "stopping"]
     documentSelector:
       path: $[?(@.kind == "Deployment")].metadata.name
       value: release-name
     asserts:
       - equal:
-          path: spec.template.spec.containers[0].stopSignal
+          path: spec.template.spec.containers[0].lifecycle.stopSignal
           value: SIGUSR1
+      - equal:
+          path: spec.template.spec.containers[0].lifecycle.preStop.exec.command
+          value: ["echo", "stopping"]
+      - equal:
+          path: spec.template.spec.os.name
+          value: linux
+      - notExists:
+          path: spec.template.spec.containers[0].stopSignal
+
+  - it: requires a Pod OS for stopSignal
+    set:
+      controllers.main.containers.main.stopSignal: SIGUSR1
+    asserts:
+      - failedTemplate:
+          errorMessage: "Container 'main': A stop signal requires a Pod OS. Set 'controllers.main.pod.os.name' to linux or windows."
+
+  - it: rejects unsupported stop signals on Windows
+    set:
+      defaultPodOptions.os.name: linux
+      controllers.main.pod.os.name: windows
+      controllers.main.containers.main.stopSignal: SIGUSR1
+    asserts:
+      - failedTemplate:
+          errorMessage: "Container 'main': Windows only supports SIGTERM and SIGKILL as stop signals. Set stopSignal to one of these values."

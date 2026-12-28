@@ -69,8 +69,8 @@ Returns the value for volumes
         {{- $_ := set $volume.configMap "defaultMode" . -}}
       {{- end -}}
       {{- if ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38 -}}
-        {{- with $persistenceValues.defaultUser -}}
-          {{- $_ := set $volume.configMap "defaultUser" . -}}
+        {{- if hasKey $persistenceValues "defaultUser" -}}
+          {{- $_ := set $volume.configMap "defaultUser" $persistenceValues.defaultUser -}}
         {{- end -}}
       {{- end -}}
       {{- with $persistenceValues.items -}}
@@ -101,8 +101,8 @@ Returns the value for volumes
         {{- $_ := set $volume.secret "defaultMode" . -}}
       {{- end -}}
       {{- if ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38 -}}
-        {{- with $persistenceValues.defaultUser -}}
-          {{- $_ := set $volume.secret "defaultUser" . -}}
+        {{- if hasKey $persistenceValues "defaultUser" -}}
+          {{- $_ := set $volume.secret "defaultUser" $persistenceValues.defaultUser -}}
         {{- end -}}
       {{- end -}}
       {{- with $persistenceValues.items -}}
@@ -118,10 +118,11 @@ Returns the value for volumes
       {{- with $persistenceValues.sizeLimit -}}
         {{- $_ := set $volume.emptyDir "sizeLimit" . -}}
       {{- end -}}
-      {{- if ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38 -}}
-        {{- with $persistenceValues.mode -}}
-          {{- $_ := set $volume.emptyDir "mode" . -}}
+      {{- if and (ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38) (hasKey $persistenceValues "mode") -}}
+        {{- if not (regexMatch "^0?[0-1]?[0-7]{1,3}$" $persistenceValues.mode) -}}
+          {{- fail (printf "Persistence '%s': EmptyDir mode must be an octal string between 0000 and 01777. Set 'persistence.%s.mode' to a quoted octal value such as 0775." $identifier $identifier) -}}
         {{- end -}}
+        {{- $_ := set $volume.emptyDir "mode" (printf "0%s" $persistenceValues.mode | toDecimal) -}}
       {{- end -}}
 
     {{- /* ephemeral persistence type */ -}}
@@ -178,13 +179,11 @@ Returns the value for volumes
         {{- $_ := set $volume.projected "defaultMode" . -}}
       {{- end -}}
       {{- if ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38 -}}
-        {{- with $persistenceValues.defaultUser -}}
-          {{- $_ := set $volume.projected "defaultUser" . -}}
+        {{- if hasKey $persistenceValues "defaultUser" -}}
+          {{- $_ := set $volume.projected "defaultUser" $persistenceValues.defaultUser -}}
         {{- end -}}
-        {{- $_ := set $volume.projected "sources" (include "bjw-s.common.lib.pod.field.atomicWriteUserFields.sources" (dict "rootContext" $rootContext "sources" (get $volume.projected "sources")) | fromYamlArray) -}}
-      {{- else -}}
-        {{- $_ := set $volume.projected "sources" (include "bjw-s.common.lib.pod.field.atomicWriteUserFields.sources" (dict "rootContext" $rootContext "sources" (get $volume.projected "sources")) | fromYamlArray) -}}
       {{- end -}}
+      {{- $_ := set $volume.projected "sources" (include "bjw-s.common.lib.pod.field.atomicWriteUserFields.sources" (dict "rootContext" $rootContext "sources" $volume.projected.sources "identifier" $identifier) | fromYamlArray) -}}
 
     {{- /* custom persistence type */ -}}
     {{- else if eq $persistenceValues.type "custom" -}}

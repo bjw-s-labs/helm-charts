@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.1/charts/library/common/schemas/containers.json",
+  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.2/charts/library/common/schemas/containers.json",
   "$defs": {
     "container": {
       "type": "object",
@@ -104,7 +104,7 @@
           "default": false
         },
         "stopSignal": {
-          "description": "Signal to send to the container process when it stops, overriding the image's STOPSIGNAL. Example: 'SIGTERM' or 'SIGUSR1'. (Requires Kubernetes 1.38 or newer)",
+          "description": "Signal sent when the container stops, overriding the image's STOPSIGNAL. Renders as lifecycle.stopSignal on Kubernetes 1.38 or newer. Set pod.os.name or defaultPodOptions.os.name. Windows supports SIGTERM and SIGKILL.",
           "type": "string"
         },
         "terminationMessagePath": {
@@ -335,23 +335,25 @@
           "type": "string"
         },
         "protocol": {
-          "description": "Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires Kubernetes 1.38 or newer)",
+          "description": "Wire protocol for HTTP probes on Kubernetes 1.38 or newer. HTTP1 is the default. HTTP2 uses cleartext HTTP/2 (h2c) and requires an HTTP probe with an empty httpGet.host. The legacy HTTP spelling is accepted as HTTP1.",
           "type": "string",
           "enum": [
-            "HTTP",
-            "HTTP2"
+            "HTTP1",
+            "HTTP2",
+            "HTTP"
           ]
         },
         "mode": {
-          "description": "Connection mode for GRPC probes. Set to 'TLS' to use TLS without certificate verification. (Requires Kubernetes 1.38 or newer)",
+          "description": "Connection mode for gRPC probes on Kubernetes 1.38 or newer. Plaintext is the default. TLS skips certificate verification. The legacy PLAINTEXT spelling is accepted as Plaintext.",
           "type": "string",
           "enum": [
-            "PLAINTEXT",
-            "TLS"
+            "Plaintext",
+            "TLS",
+            "PLAINTEXT"
           ]
         },
         "spec": {
-          "description": "Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged with values derived from `type`/`command`/`path`/`port`. Typical fields include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`.",
+          "description": "Raw probe spec. When `custom: true`, this supplies the rendered probe. An httpGet probe using HTTP2 requires the HTTP scheme and an empty host. Otherwise merged with values derived from `type`/`command`/`path`/`port`. Typical fields include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`.",
           "$ref": "k8s-api.json#/$defs/core.v1.Probe"
         },
         "type": {

@@ -6,6 +6,16 @@ Validate container values
   {{- $controllerObject := .controllerObject -}}
   {{- $containerObject := .containerObject -}}
 
+  {{- if and (ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38) $containerObject.stopSignal -}}
+    {{- $os := include "bjw-s.common.lib.pod.getOption" (dict "ctx" . "option" "os") | fromYaml -}}
+    {{- if not (has $os.name (list "linux" "windows")) -}}
+      {{- fail (printf "Container '%s': A stop signal requires a Pod OS. Set 'controllers.%s.pod.os.name' to linux or windows." $containerObject.identifier $controllerObject.identifier) -}}
+    {{- end -}}
+    {{- if and (eq $os.name "windows") (not (has ($containerObject.stopSignal | trim) (list "SIGTERM" "SIGKILL"))) -}}
+      {{- fail (printf "Container '%s': Windows only supports SIGTERM and SIGKILL as stop signals. Set stopSignal to one of these values." $containerObject.identifier) -}}
+    {{- end -}}
+  {{- end -}}
+
   {{- if or (empty $containerObject.image) (not (kindIs "map" $containerObject.image)) -}}
     {{- fail (printf "Container '%s': Image must be a dictionary with repository and tag fields. Define the image properly under 'controllers.%s.containers.%s.image'." $containerObject.identifier $controllerObject.identifier $containerObject.identifier) }}
   {{- end -}}
