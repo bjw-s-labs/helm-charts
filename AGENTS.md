@@ -75,7 +75,10 @@ The `common` library chart follows a modular architecture:
 
 - Use plain English in docs, schema descriptions, template comments, and error messages. These rules apply even if the `simple-english` skill is unavailable.
 - Use short sentences and active voice. Put the condition before the instruction. Give one action per instruction.
-- Explain what a field does and state restrictions that affect the reader. Do not repeat lists of keys that the schema already shows.
+- In schema descriptions and values comments, start with what the field does. Omit lead-ins such as “This field sets.”
+- Keep defaults, version requirements, and restrictions that affect what users choose. State each restriction under the field that controls it. Repeat it elsewhere only if the reader needs it there. Do not repeat lists of keys that the schema already shows.
+- In template comments, explain why the code behaves that way or what would break if it changed. Do not restate the code. Describe what the code does instead of giving the reader a command.
+- Use the shortest complete wording that preserves the facts. Keep a familiar technical term if a longer substitute is less clear.
 - Define unfamiliar terms at first use. Preserve exact identifiers, commands, and code examples.
 
 ## Defaulting and User Values
