@@ -73,7 +73,7 @@ The `common` library chart follows a modular architecture:
 
 ### Plain English
 
-- Use plain English in docs, schema descriptions, template comments, and error messages. These rules apply even if the `simple-english` skill is unavailable.
+- Use plain English in docs, schema descriptions, template comments, and error messages. If the `simple-english` skill is available, use it. Follow the rules below even if the skill is unavailable.
 - Use short sentences and active voice. Put the condition before the instruction. Give one action per instruction.
 - In schema descriptions and values comments, start with what the field does. Omit lead-ins such as “This field sets.”
 - Keep defaults, version requirements, and restrictions that affect what users choose. State each restriction under the field that controls it. Repeat it elsewhere only if the reader needs it there. Do not repeat lists of keys that the schema already shows.
