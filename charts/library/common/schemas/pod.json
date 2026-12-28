@@ -89,7 +89,7 @@
           "additionalProperties": false,
           "properties": {
             "name": {
-              "description": "Operating system of the Pod.",
+              "description": "This field gives the name of the operating system for the Pod.",
               "type": "string",
               "enum": ["linux", "windows"]
             }

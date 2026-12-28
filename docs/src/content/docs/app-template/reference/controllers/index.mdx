@@ -7,7 +7,7 @@ sidebar:
 
 Define the Pod controllers to generate.
 Each key is a controller identifier. Supported types: deployment (default), statefulset, daemonset, cronjob, job.
-For StatefulSets, Recreate deletes all Pods before creating replacements. It requires Kubernetes 1.38 or newer, or Kubernetes 1.37 with the StatefulSetRecreateStrategy feature gate enabled.
+With Recreate, Kubernetes deletes all Pods in the StatefulSet before it creates replacements. To use Recreate, use Kubernetes 1.38 or newer. If you use Kubernetes 1.37, enable the StatefulSetRecreateStrategy feature gate.
 
 ## Type
 

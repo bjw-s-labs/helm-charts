@@ -471,7 +471,7 @@ persistence:
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `medium` | `string` | No | - | Storage medium. Set to &#39;Memory&#39; for tmpfs (RAM-ba... |
-| `mode` | `string` | No | - | This field sets the permissions for the emptyDir director... |
+| `mode` | `string` | No | - | For Kubernetes 1.38 or newer, this field sets the permiss... |
 | `sizeLimit` | `string` | No | - | Maximum volume size (e.g. &#39;1Gi&#39;). Enforced only f... |
 
 <details>
@@ -481,7 +481,7 @@ persistence:
 Storage medium. Set to &#39;Memory&#39; for tmpfs (RAM-backed). Leave empty for node disk.
 #### `mode`
 
-This field sets the permissions for the emptyDir directory on Kubernetes 1.38 or newer. Enter a quoted octal value from 0000 to 01777, such as &#34;0775&#34;. The chart writes the value as an integer. The default is 0777.
+For Kubernetes 1.38 or newer, this field sets the permissions for the emptyDir directory. Put an octal value from 0000 to 01777 in quotation marks, for example &#34;0775&#34;. The chart puts an integer in the manifest. The default is 0777.
 #### `sizeLimit`
 
 Maximum volume size (e.g. &#39;1Gi&#39;). Enforced only for tmpfs.
@@ -576,7 +576,7 @@ persistence:
   </TabItem>
   <TabItem label="projected">
 
-Project one or more sources into a single volume. Sources can be ServiceAccount tokens, ConfigMaps, or Secrets, all mounted in the same directory. Set defaultUser on the projected volume, or use user on individual source items.
+A projected volume puts one or more sources in the same directory. A source can be a ServiceAccount token, a ConfigMap, or a Secret. Set defaultUser on the projected volume. To set the owner for one item, use user on that item.
 
 
 ```yaml

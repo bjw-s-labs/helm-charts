@@ -19,10 +19,10 @@ Readiness probe configuration.
 | `command` | `array` | No | - | Command to execute for `COMMAND` probes. |
 | `custom` | `boolean` | No | `false` | Set to `true` to use the raw `spec` object as-is instead ... |
 | `enabled` | `boolean` | No | `false` | Enable/disable this probe. |
-| `mode` | `string` | No | - | This field sets the connection mode for gRPC probes on Ku... |
+| `mode` | `string` | No | - | For Kubernetes 1.38 or newer, this field sets the connect... |
 | `path` | `string` | No | - | HTTP path for HTTP/HTTPS probes. |
 | `port` | `number / string` | No | - | Port for the probe. Can be a port number or a named port. |
-| `protocol` | `string` | No | - | This field sets the protocol for HTTP probes on Kubernete... |
+| `protocol` | `string` | No | - | For Kubernetes 1.38 or newer, this field sets the protoco... |
 | `service` | `string` | No | - | Identifier of a container port or service to probe. When ... |
 | [`spec`](./spec/) | `object` | No | - | If you set `custom: true`, the chart uses this field as t... |
 | `type` | `string` | No | - | Probe type. Defaults to `COMMAND` when command is set, ot... |
@@ -35,13 +35,13 @@ Set to `true` to use the raw `spec` object as-is instead of deriving probe detai
 
 #### mode
 
-This field sets the connection mode for gRPC probes on Kubernetes 1.38 or newer. The default is Plaintext. In TLS mode, the probe skips certificate verification. The chart treats PLAINTEXT as Plaintext.
+For Kubernetes 1.38 or newer, this field sets the connection mode for gRPC probes. The default is Plaintext. In TLS mode, the probe does not make sure that the certificate is valid. If you select PLAINTEXT, the chart uses Plaintext.
 
 **Allowed values:** `Plaintext`, `TLS`, `PLAINTEXT`
 
 #### protocol
 
-This field sets the protocol for HTTP probes on Kubernetes 1.38 or newer. The default is HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). If you select HTTP2, use the HTTP scheme and leave httpGet.host empty. The chart treats HTTP as HTTP1.
+For Kubernetes 1.38 or newer, this field sets the protocol for HTTP probes. The default is HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). If you select HTTP2, set the scheme to HTTP. Leave httpGet.host empty. If you select HTTP, the chart uses HTTP1.
 
 **Allowed values:** `HTTP1`, `HTTP2`, `HTTP`
 

@@ -1,11 +1,11 @@
 ---
 title: "spec"
-description: "If you set `custom: true`, the chart uses this field as the probe specification. If you set `http..."
+description: "If you set `custom: true`, the chart uses this field as the probe specification. For HTTP2, set t..."
 sidebar:
   label: "spec"
 ---
 
-If you set `custom: true`, the chart uses this field as the probe specification. If you set `httpGet.protocol` to HTTP2, use the HTTP scheme and leave `httpGet.host` empty. For a built-in probe, use this field to set timing and failure limits.
+If you set `custom: true`, the chart uses this field as the probe specification. For HTTP2, set the scheme to HTTP. Leave `httpGet.host` empty. For a built-in probe, use this field to set time limits and the number of failed attempts.
 
 ## Type
 
