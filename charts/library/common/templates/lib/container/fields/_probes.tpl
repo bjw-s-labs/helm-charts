@@ -68,7 +68,8 @@ Probes used by the container.
             )
           -}}
           {{- if and (ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38) $probeValues.protocol -}}
-            {{- $_ := set (index $probeDefinition $probeHeader) "protocol" $probeValues.protocol -}}
+            {{- $protocol := ternary "HTTP1" $probeValues.protocol (eq $probeValues.protocol "HTTP") -}}
+            {{- $_ := set (index $probeDefinition $probeHeader) "protocol" $protocol -}}
           {{- end -}}
 
         {{- /* GRPC probe configuration */ -}}
@@ -79,7 +80,8 @@ Probes used by the container.
               {{- $_ := set (index $probeDefinition $probeHeader) "service" $probeValues.service -}}
             {{- end -}}
             {{- if and (ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38) $probeValues.mode -}}
-              {{- $_ := set (index $probeDefinition $probeHeader) "mode" $probeValues.mode -}}
+              {{- $mode := ternary "Plaintext" $probeValues.mode (eq $probeValues.mode "PLAINTEXT") -}}
+              {{- $_ := set (index $probeDefinition $probeHeader) "mode" $mode -}}
             {{- end -}}
 
         {{- /* Default to tcpSocket probe */ -}}
@@ -100,6 +102,16 @@ Probes used by the container.
           {{- else if $primaryServiceDefaultPort.port -}}
             {{- $_ := set (index $probeDefinition $probeHeader) "port" ($primaryServiceDefaultPort.port | toString | atoi ) -}}
           {{- end -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $httpGet := $probeDefinition.httpGet -}}
+      {{- if and (kindIs "map" $httpGet) (eq $httpGet.protocol "HTTP2") -}}
+        {{- if eq $httpGet.scheme "HTTPS" -}}
+          {{- fail (printf "Container '%s': The %s probe cannot use HTTP2 with HTTPS. Use the HTTP scheme or switch the protocol to HTTP1." $containerObject.identifier $probeName) -}}
+        {{- end -}}
+        {{- if $httpGet.host -}}
+          {{- fail (printf "Container '%s': The %s probe cannot set a host with HTTP2. Remove 'spec.httpGet.host' from the probe or switch 'spec.httpGet.protocol' to HTTP1." $containerObject.identifier $probeName) -}}
         {{- end -}}
       {{- end -}}
 

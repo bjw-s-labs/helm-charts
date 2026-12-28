@@ -15,7 +15,7 @@ tests:
         configmap:
           type: configMap
           name: my-config
-          defaultUser: 1000
+          defaultUser: 0
           items:
             - key: foo
               path: foo
@@ -32,7 +32,7 @@ tests:
             name: configmap
             configMap:
               name: my-config
-              defaultUser: 1000
+              defaultUser: 0
               items:
                 - key: foo
                   path: foo
@@ -78,7 +78,7 @@ tests:
         creds:
           type: secret
           name: my-secret
-          defaultUser: 1000
+          defaultUser: 0
           items:
             - key: password
               path: password
@@ -93,7 +93,7 @@ tests:
             name: creds
             secret:
               secretName: my-secret
-              defaultUser: 1000
+              defaultUser: 0
               items:
                 - key: password
                   path: password
@@ -127,12 +127,12 @@ tests:
                 - key: password
                   path: password
 
-  - it: projected defaultUser and per-source user fields are rendered on kubernetes >= 1.38
+  - it: projected defaultUser and per-item user fields are rendered on kubernetes >= 1.38
     set:
       persistence:
         bundle:
           type: projected
-          defaultUser: 1000
+          defaultUser: 0
           sources:
             - secret:
                 name: secret2
@@ -144,7 +144,6 @@ tests:
                     user: 1001
             - configMap:
                 name: cm1
-                defaultUser: 1002
                 items:
                   - key: foo
                     path: foo
@@ -157,7 +156,7 @@ tests:
           value:
             name: bundle
             projected:
-              defaultUser: 1000
+              defaultUser: 0
               sources:
                 - secret:
                     name: secret2
@@ -169,12 +168,11 @@ tests:
                         user: 1001
                 - configMap:
                     name: cm1
-                    defaultUser: 1002
                     items:
                       - key: foo
                         path: foo
 
-  - it: projected defaultUser and per-source user fields are omitted on kubernetes < 1.38
+  - it: projected defaultUser and per-item user fields are omitted on kubernetes < 1.38
     capabilities:
       majorVersion: 1
       minorVersion: 37
@@ -186,7 +184,6 @@ tests:
           sources:
             - secret:
                 name: secret2
-                defaultUser: 1003
                 items:
                   - key: moo
                     path: moo
@@ -221,3 +218,16 @@ tests:
                     items:
                       - key: foo
                         path: foo
+
+  - it: rejects defaultUser inside a projected source with migration guidance
+    set:
+      persistence:
+        bundle:
+          type: projected
+          sources:
+            - configMap:
+                name: example
+                defaultUser: 0
+    asserts:
+      - failedTemplate:
+          errorMessage: "Persistence 'bundle': A projected configMap source does not support defaultUser. Set 'persistence.bundle.defaultUser' or set user on individual source items."

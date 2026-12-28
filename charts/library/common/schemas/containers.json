@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.1/charts/library/common/schemas/containers.json",
+  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.2/charts/library/common/schemas/containers.json",
   "$defs": {
     "container": {
       "type": "object",
@@ -104,7 +104,7 @@
           "default": false
         },
         "stopSignal": {
-          "description": "Signal to send to the container process when it stops, overriding the image's STOPSIGNAL. Example: 'SIGTERM' or 'SIGUSR1'. (Requires Kubernetes 1.38 or newer)",
+          "description": "The stop signal replaces the image's STOPSIGNAL. The chart puts it in lifecycle.stopSignal on Kubernetes 1.38 or newer. If you set stopSignal, set pod.os.name or defaultPodOptions.os.name. On Windows, use SIGTERM or SIGKILL.",
           "type": "string"
         },
         "terminationMessagePath": {
@@ -335,23 +335,25 @@
           "type": "string"
         },
         "protocol": {
-          "description": "Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires Kubernetes 1.38 or newer)",
+          "description": "HTTP probes use HTTP1 by default. The chart writes protocol on Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty httpGet.host.",
           "type": "string",
           "enum": [
-            "HTTP",
-            "HTTP2"
+            "HTTP1",
+            "HTTP2",
+            "HTTP"
           ]
         },
         "mode": {
-          "description": "Connection mode for GRPC probes. Set to 'TLS' to use TLS without certificate verification. (Requires Kubernetes 1.38 or newer)",
+          "description": "gRPC probes use Plaintext by default. The chart writes mode on Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS mode does not include certificate verification.",
           "type": "string",
           "enum": [
-            "PLAINTEXT",
-            "TLS"
+            "Plaintext",
+            "TLS",
+            "PLAINTEXT"
           ]
         },
         "spec": {
-          "description": "Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged with values derived from `type`/`command`/`path`/`port`. Typical fields include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`.",
+          "description": "For built-in probes, the specification sets timing and failure limits. If you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme and an empty `httpGet.host`.",
           "$ref": "k8s-api.json#/$defs/core.v1.Probe"
         },
         "type": {

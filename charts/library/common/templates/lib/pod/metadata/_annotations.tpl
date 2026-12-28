@@ -76,12 +76,18 @@ Returns the value for annotations
     {{- if and $secretEnabled $secretIncludeInChecksum $secretChecksumAddToController -}}
       {{- $secretObject := include "bjw-s.common.lib.secret.getByIdentifier" (dict "rootContext" $rootContext "id" $name) | fromYaml -}}
       {{- $stringData := include "bjw-s.common.lib.secret.renderStringData" (dict "rootContext" $rootContext "secretObject" $secretObject) -}}
+      {{- $checksumInput := $stringData -}}
       {{- if $secret.data -}}
         {{- $dataMap := include "bjw-s.common.lib.secret.resolveData" (dict "rootContext" $rootContext "secretObject" $secretObject) | fromYaml -}}
-        {{- $_ := set $secretsFound $name (toYaml (dict "data" $dataMap "stringData" ($stringData | fromYaml)) | sha256sum) -}}
-      {{- else -}}
-        {{- $_ := set $secretsFound $name ($stringData | sha256sum) -}}
+        {{- $stringDataMap := $stringData | fromYaml -}}
+        {{- range $key := keys $stringDataMap -}}
+          {{- $_ := unset $dataMap $key -}}
+        {{- end -}}
+        {{- if $dataMap -}}
+          {{- $checksumInput = toYaml (dict "data" $dataMap "stringData" $stringDataMap) -}}
+        {{- end -}}
       {{- end -}}
+      {{- $_ := set $secretsFound $name ($checksumInput | sha256sum) -}}
     {{- end -}}
   {{- end -}}
   {{- if $secretsFound -}}

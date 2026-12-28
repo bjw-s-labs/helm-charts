@@ -670,3 +670,101 @@ tests:
           value:
             port: 8081
             mode: TLS
+
+  - it: normalizes legacy probe values to Kubernetes enums
+    capabilities:
+      majorVersion: 1
+      minorVersion: 38
+    set:
+      controllers.main.containers.main.probes:
+        liveness:
+          enabled: true
+          type: HTTP
+          path: /healthz
+          protocol: HTTP
+        readiness:
+          enabled: true
+          type: GRPC
+          mode: PLAINTEXT
+    documentSelector:
+      path: kind
+      value: Deployment
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.protocol
+          value: HTTP1
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.grpc.mode
+          value: Plaintext
+
+  - it: rejects HTTP2 with an HTTPS probe
+    capabilities:
+      majorVersion: 1
+      minorVersion: 38
+    set:
+      controllers.main.containers.main.probes:
+        liveness:
+          enabled: true
+          type: HTTPS
+          path: /healthz
+          protocol: HTTP2
+    asserts:
+      - failedTemplate:
+          errorMessage: "Container 'main': The liveness probe cannot use HTTP2 with HTTPS. Use the HTTP scheme or switch the protocol to HTTP1."
+
+  - it: rejects a nonempty host in a custom HTTP2 probe
+    capabilities:
+      majorVersion: 1
+      minorVersion: 38
+    set:
+      controllers.main.containers.main.probes.liveness:
+        enabled: true
+        custom: true
+        spec:
+          httpGet:
+            path: /healthz
+            port: 8081
+            scheme: HTTP
+            protocol: HTTP2
+            host: example.test
+    asserts:
+      - failedTemplate:
+          errorMessage: "Container 'main': The liveness probe cannot set a host with HTTP2. Remove 'spec.httpGet.host' from the probe or switch 'spec.httpGet.protocol' to HTTP1."
+
+  - it: allows an empty HTTP2 host and a nonempty HTTP1 host in custom probes
+    capabilities:
+      majorVersion: 1
+      minorVersion: 38
+    set:
+      controllers.main.containers.main.probes:
+        liveness:
+          enabled: true
+          custom: true
+          spec:
+            httpGet:
+              path: /healthz
+              port: 8081
+              protocol: HTTP2
+              host: ""
+        readiness:
+          enabled: true
+          custom: true
+          spec:
+            httpGet:
+              path: /healthz
+              port: 8081
+              protocol: HTTP1
+              host: example.test
+    documentSelector:
+      path: kind
+      value: Deployment
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.protocol
+          value: HTTP2
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet.host
+          value: ""
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet.host
+          value: example.test

@@ -12,7 +12,7 @@ Secondary entrypoint and primary loader for the common chart
   {{- $evaluatedValues := include "bjw-s.common.values.evaluateTemplate" (dict "rootContext" $rootContext "value" (deepCopy $rootContext.Values) "passes" $passes "excludePaths" $excludePaths) | fromJson -}}
   {{- $renderContext := merge (dict) $rootContext -}}
   {{- $_ := set $renderContext "Values" (index $evaluatedValues "value") -}}
-  {{- $_ := set $renderContext "TemplateRendering" (dict "valuesRendered" true) -}}
+  {{- $_ := set $renderContext "TemplateRendering" (dict "valuesRendered" true "passes" $passes "excludePaths" $excludePaths) -}}
 
   {{- /* Run global chart validations */ -}}
   {{- include "bjw-s.common.lib.chart.validate" $renderContext -}}

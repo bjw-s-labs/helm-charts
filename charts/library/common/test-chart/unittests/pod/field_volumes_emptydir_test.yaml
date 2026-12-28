@@ -92,4 +92,28 @@ tests:
           value:
             name: config
             emptyDir:
-              mode: "0775"
+              mode: 509
+
+  - it: preserves explicit mode zero
+    capabilities:
+      majorVersion: 1
+      minorVersion: 38
+    set:
+      persistence.config.mode: "0000"
+    documentSelector:
+      path: kind
+      value: Deployment
+    asserts:
+      - equal:
+          path: spec.template.spec.volumes[0].emptyDir.mode
+          value: 0
+
+  - it: rejects modes outside the supported octal range
+    capabilities:
+      majorVersion: 1
+      minorVersion: 38
+    set:
+      persistence.config.mode: "02000"
+    asserts:
+      - failedTemplate:
+          errorMessage: "Persistence 'config': EmptyDir mode must be an octal string between 0000 and 01777. Set 'persistence.config.mode' to a quoted octal value such as 0775."

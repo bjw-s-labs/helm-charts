@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.1/charts/library/common/schemas/persistence.json",
+  "$id": "https://raw.githubusercontent.com/bjw-s-labs/helm-charts/common-5.5.2/charts/library/common/schemas/persistence.json",
   "$defs": {
     "item": {
       "properties": {
@@ -394,7 +394,7 @@
         },
         "mode": {
           "type": "string",
-          "description": "Unix permission bits (octal, 0000 to 01777) for the emptyDir directory. If unset, the directory is created with 0777. (Requires Kubernetes 1.38 or newer)"
+          "description": "The mode controls permissions for the emptyDir directory on Kubernetes 1.38 or newer. The default is 0777. Use a quoted octal value from 0000 to 01777, for example \"0775\". The chart puts an integer in the manifest."
         }
       }
     },
@@ -492,7 +492,7 @@
     },
     "item.type.projected": {
       "type": "object",
-      "description": "Project one or more sources into a single volume. Sources can be ServiceAccount tokens, ConfigMaps, or Secrets, all mounted in the same directory.",
+      "description": "A projected volume mounts ServiceAccount tokens, ConfigMaps, or Secrets in one directory. Set defaultUser on the volume. To set the owner for one item, use user on that item.",
       "examples": [
         "persistence:\n  api-token:\n    type: projected\n    sources:\n      - serviceAccountToken:\n          audience: https://api.example.com\n          expirationSeconds: 3600\n          path: token",
         "persistence:\n  bundle:\n    type: projected\n    defaultMode: 0400\n    sources:\n      - serviceAccountToken:\n          audience: vault\n          path: vault-token\n      - configMap:\n          name: ca-bundle\n          items:\n            - key: ca.crt\n              path: ca.crt"
@@ -585,7 +585,8 @@
             "defaultUser": {
               "type": "integer",
               "format": "int64",
-              "description": "Owner UID for all files from this source, set at creation. Requires Kubernetes 1.38 or newer. Individual items can override with 'user'."
+              "description": "Kubernetes does not permit defaultUser on this source. Set defaultUser on the projected volume. To set the owner for one item, use user on that item.",
+              "deprecated": true
             },
             "items": {
               "type": "array",
@@ -614,7 +615,8 @@
             "defaultUser": {
               "type": "integer",
               "format": "int64",
-              "description": "Owner UID for all files from this source, set at creation. Requires Kubernetes 1.38 or newer. Individual items can override with 'user'."
+              "description": "Kubernetes does not permit defaultUser on this source. Set defaultUser on the projected volume. To set the owner for one item, use user on that item.",
+              "deprecated": true
             },
             "items": {
               "type": "array",
@@ -650,7 +652,7 @@
         "user": {
           "type": "integer",
           "format": "int64",
-          "description": "Owner UID for this file. Overrides the source-level 'defaultUser'. Requires Kubernetes 1.38 or newer."
+          "description": "The file owner UID takes precedence over defaultUser on the projected volume. It requires Kubernetes 1.38 or newer."
         }
       }
     },

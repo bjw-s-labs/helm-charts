@@ -31,7 +31,13 @@ Resolve Secret data once so the manifest and pod checksum use the same values.
           {{- end -}}
           {{- $_ := set $data $key $value -}}
         {{- else -}}
-          {{- $_ := set $data $key (tpl $entry.value $rootContext) -}}
+          {{- $settings := $rootContext.TemplateRendering | default dict -}}
+          {{- $fallback := include "bjw-s.common.values.evaluateTemplate" (dict
+            "rootContext" $rootContext "value" $entry.value
+            "path" (list "secrets" $secretObject.identifier $field $key "value")
+            "passes" (dig "passes" 1 $settings) "excludePaths" (dig "excludePaths" list $settings)
+          ) | fromJson -}}
+          {{- $_ := set $data $key $fallback.value -}}
         {{- end -}}
       {{- else -}}
         {{- $_ := set $data $key $entry -}}

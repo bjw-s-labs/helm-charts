@@ -133,3 +133,13 @@ tests:
       - equal:
           path: spec.updateStrategy.rollingUpdate.maxUnavailable
           value: 25%
+
+  - it: rejects Recreate on Kubernetes 1.36
+    capabilities:
+      majorVersion: 1
+      minorVersion: 36
+    set:
+      controllers.main.strategy: Recreate
+    asserts:
+      - failedTemplate:
+          errorMessage: "Controller 'main': StatefulSet Recreate requires Kubernetes 1.37 with StatefulSetRecreateStrategy enabled or Kubernetes 1.38 or newer. Set 'controllers.main.strategy' to RollingUpdate or OnDelete on older clusters."

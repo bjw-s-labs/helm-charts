@@ -48,7 +48,7 @@ Available properties:
 | `restartPolicy` | `string` | No | - | Restart policy for the container. |
 | [`securityContext`](./securitycontext/) | `object` | No | - | Security context for the container. |
 | `stdin` | `boolean` | No | `false` | Keep the standard input open on the container. |
-| `stopSignal` | `string` | No | - | Signal to send to the container process when it stops, ov... |
+| `stopSignal` | `string` | No | - | The stop signal replaces the image&#39;s STOPSIGNAL. The ... |
 | `terminationMessagePath` | `string` | No | - | Path inside the container&#39;s filesystem where the file... |
 | `terminationMessagePolicy` | `string` | No | - | How the container&#39;s termination message is populated.... |
 | `tty` | `boolean` | No | `false` | Allocate a TTY for the container. |
@@ -70,7 +70,7 @@ Configure whether the container is restarted when a resource is resized, per res
 
 #### stopSignal
 
-Signal to send to the container process when it stops, overriding the image&#39;s STOPSIGNAL. Example: &#39;SIGTERM&#39; or &#39;SIGUSR1&#39;. (Requires Kubernetes 1.38 or newer)
+The stop signal replaces the image&#39;s STOPSIGNAL. The chart puts it in lifecycle.stopSignal on Kubernetes 1.38 or newer. If you set stopSignal, set pod.os.name or defaultPodOptions.os.name. On Windows, use SIGTERM or SIGKILL.
 
 #### terminationMessagePath
 

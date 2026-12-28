@@ -164,6 +164,10 @@ defaultPodOptions:
   # -- Node selection constraint. See
   # https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector
   nodeSelector: {}
+  # -- The Pod uses this operating system.
+  os: {}
+    # -- (string) The name identifies the operating system.
+    # name:
   # -- (string) Custom priority class for different treatment by the scheduler.
   # priorityClassName:
   # -- Set the resource requests / limits for the Pod. (Requires Kubernetes 1.32
@@ -308,7 +312,9 @@ defaultPodOptions:
 
 # -- Define the Pod controllers to generate. Each key is a controller
 # identifier. Supported types: deployment (default), statefulset, daemonset,
-# cronjob, job.
+# cronjob, job. For StatefulSets, Recreate deletes all Pods before it creates
+# replacements. It requires Kubernetes 1.38 or newer, or Kubernetes 1.37 with
+# the StatefulSetRecreateStrategy feature gate enabled.
 # @default -- See below
 
 #   controllers:
@@ -455,6 +461,10 @@ controllers: {}
     # -- Node selection constraint. See
     # https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector
     # nodeSelector: {}
+    # -- The Pod uses this operating system.
+    # os: {}
+      # -- (string) The name identifies the operating system.
+      # name:
     # -- (string) Custom priority class for different treatment by the scheduler.
     # priorityClassName:
     # -- Set the resource requests / limits for the Pod. (Requires Kubernetes 1.32
@@ -874,17 +884,18 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
-        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
-        # Kubernetes 1.38 or newer)
+        # -- (string) HTTP probes use HTTP1 by default. The chart writes protocol on
+        # Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses
+        # HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty
+        # httpGet.host.
         # protocol:
-        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
-        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # -- (string) gRPC probes use Plaintext by default. The chart writes mode on
+        # Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS
+        # mode does not include certificate verification.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
-        # with values derived from `type`/`command`/`path`/`port`. Typical fields
-        # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
-        # `failureThreshold`.
+        # -- For built-in probes, the specification sets timing and failure limits. If
+        # you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme
+        # and an empty `httpGet.host`.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -975,17 +986,18 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
-        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
-        # Kubernetes 1.38 or newer)
+        # -- (string) HTTP probes use HTTP1 by default. The chart writes protocol on
+        # Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses
+        # HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty
+        # httpGet.host.
         # protocol:
-        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
-        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # -- (string) gRPC probes use Plaintext by default. The chart writes mode on
+        # Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS
+        # mode does not include certificate verification.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
-        # with values derived from `type`/`command`/`path`/`port`. Typical fields
-        # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
-        # `failureThreshold`.
+        # -- For built-in probes, the specification sets timing and failure limits. If
+        # you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme
+        # and an empty `httpGet.host`.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -1076,17 +1088,18 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
-        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
-        # Kubernetes 1.38 or newer)
+        # -- (string) HTTP probes use HTTP1 by default. The chart writes protocol on
+        # Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses
+        # HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty
+        # httpGet.host.
         # protocol:
-        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
-        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # -- (string) gRPC probes use Plaintext by default. The chart writes mode on
+        # Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS
+        # mode does not include certificate verification.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
-        # with values derived from `type`/`command`/`path`/`port`. Typical fields
-        # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
-        # `failureThreshold`.
+        # -- For built-in probes, the specification sets timing and failure limits. If
+        # you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme
+        # and an empty `httpGet.host`.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -1263,9 +1276,10 @@ controllers: {}
         # type: ""
       # -- Keep the standard input open on the container.
       # stdin: false
-      # -- (string) Signal to send to the container process when it stops, overriding
-      # the image's STOPSIGNAL. Example: 'SIGTERM' or 'SIGUSR1'. (Requires Kubernetes
-      # 1.38 or newer)
+      # -- (string) The stop signal replaces the image's STOPSIGNAL. The chart puts it
+      # in lifecycle.stopSignal on Kubernetes 1.38 or newer. If you set stopSignal,
+      # set pod.os.name or defaultPodOptions.os.name. On Windows, use SIGTERM or
+      # SIGKILL.
       # stopSignal:
       # -- (string) Path inside the container's filesystem where the file for the
       # container's termination message is mounted. See
@@ -1434,17 +1448,18 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
-        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
-        # Kubernetes 1.38 or newer)
+        # -- (string) HTTP probes use HTTP1 by default. The chart writes protocol on
+        # Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses
+        # HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty
+        # httpGet.host.
         # protocol:
-        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
-        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # -- (string) gRPC probes use Plaintext by default. The chart writes mode on
+        # Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS
+        # mode does not include certificate verification.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
-        # with values derived from `type`/`command`/`path`/`port`. Typical fields
-        # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
-        # `failureThreshold`.
+        # -- For built-in probes, the specification sets timing and failure limits. If
+        # you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme
+        # and an empty `httpGet.host`.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -1535,17 +1550,18 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
-        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
-        # Kubernetes 1.38 or newer)
+        # -- (string) HTTP probes use HTTP1 by default. The chart writes protocol on
+        # Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses
+        # HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty
+        # httpGet.host.
         # protocol:
-        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
-        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # -- (string) gRPC probes use Plaintext by default. The chart writes mode on
+        # Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS
+        # mode does not include certificate verification.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
-        # with values derived from `type`/`command`/`path`/`port`. Typical fields
-        # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
-        # `failureThreshold`.
+        # -- For built-in probes, the specification sets timing and failure limits. If
+        # you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme
+        # and an empty `httpGet.host`.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -1636,17 +1652,18 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Protocol for HTTP/HTTPS probes. Set to 'HTTP2' to probe over
-        # HTTP/2 cleartext (h2c), for example gRPC services without TLS. (Requires
-        # Kubernetes 1.38 or newer)
+        # -- (string) HTTP probes use HTTP1 by default. The chart writes protocol on
+        # Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses
+        # HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty
+        # httpGet.host.
         # protocol:
-        # -- (string) Connection mode for GRPC probes. Set to 'TLS' to use TLS without
-        # certificate verification. (Requires Kubernetes 1.38 or newer)
+        # -- (string) gRPC probes use Plaintext by default. The chart writes mode on
+        # Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS
+        # mode does not include certificate verification.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this is used as-is. Otherwise merged
-        # with values derived from `type`/`command`/`path`/`port`. Typical fields
-        # include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
-        # `failureThreshold`.
+        # -- For built-in probes, the specification sets timing and failure limits. If
+        # you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme
+        # and an empty `httpGet.host`.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -1823,9 +1840,10 @@ controllers: {}
         # type: ""
       # -- Keep the standard input open on the container.
       # stdin: false
-      # -- (string) Signal to send to the container process when it stops, overriding
-      # the image's STOPSIGNAL. Example: 'SIGTERM' or 'SIGUSR1'. (Requires Kubernetes
-      # 1.38 or newer)
+      # -- (string) The stop signal replaces the image's STOPSIGNAL. The chart puts it
+      # in lifecycle.stopSignal on Kubernetes 1.38 or newer. If you set stopSignal,
+      # set pod.os.name or defaultPodOptions.os.name. On Windows, use SIGTERM or
+      # SIGKILL.
       # stopSignal:
       # -- (string) Path inside the container's filesystem where the file for the
       # container's termination message is mounted. See
@@ -1995,13 +2013,13 @@ secrets: {}
   # main:
     # -- Set to false to disable the Secret.
     # enabled: true
-    # -- Include this Secret in the `checksum/secrets` pod template annotation so
-    # changes can trigger a rolling update. The checksum is a fingerprint of the
-    # Secret contents, not the values. A reader who knows the other checksum inputs
-    # can use the annotation to test guesses for weak or predictable values. If this
-    # Secret contains such values, set `includeInChecksum` to `false`. To restart
-    # pods when the Secret changes, use a separate rollout trigger that does not
-    # depend on Secret contents.
+    # -- Include this Secret in the Pod template annotation `checksum/secrets` so
+    # changes can trigger a rolling update. If a key is in both data and stringData,
+    # the checksum uses stringData. The annotation contains a fingerprint of the
+    # Secret contents. A reader who knows the other checksum inputs can use it to
+    # test guesses for weak or predictable values. If the Secret contains such
+    # values, set `includeInChecksum` to `false`. To restart Pods when the Secret
+    # changes, use a separate rollout trigger that does not depend on its contents.
     # includeInChecksum: true
     # -- Controller identifiers to include this Secret in the checksum for rolling
     # updates.

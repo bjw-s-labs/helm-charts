@@ -24,7 +24,11 @@ workingDir: {{ . | trim }}
   {{- with $containerObject.securityContext }}
 securityContext: {{ toYaml . | trim | nindent 2 }}
   {{- end -}}
-  {{- with $containerObject.lifecycle }}
+  {{- $lifecycle := deepCopy ($containerObject.lifecycle | default dict) -}}
+  {{- if and (ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38) $containerObject.stopSignal -}}
+    {{- $_ := set $lifecycle "stopSignal" ($containerObject.stopSignal | trim) -}}
+  {{- end -}}
+  {{- with $lifecycle }}
 lifecycle: {{ toYaml . | trim | nindent 2 }}
   {{- end -}}
   {{- with $containerObject.terminationMessagePath }}
@@ -58,11 +62,6 @@ restartPolicy: {{ . | trim }}
   {{- end -}}
   {{- with $containerObject.stdin }}
 stdin: {{ . }}
-  {{- end -}}
-  {{- if ge ($rootContext.Capabilities.KubeVersion.Minor | int) 38 }}
-    {{- with $containerObject.stopSignal }}
-stopSignal: {{ . | trim }}
-    {{- end -}}
   {{- end -}}
   {{- with $containerObject.tty }}
 tty: {{ . }}

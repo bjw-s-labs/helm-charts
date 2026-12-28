@@ -32,6 +32,7 @@ Useful for node selectors, tolerations, security contexts, or service accounts t
 | `imagePullSecrets` | `array` | No | - | Set image pull secrets. |
 | `labels` | `object / null` | No | - | Labels to set on the item. Keys and values support Helm t... |
 | `nodeSelector` | `object` | No | - | Node selection constraint. See https://kubernetes.io/docs... |
+| [`os`](./os/) | `object` | No | - | The Pod uses this operating system. |
 | `priorityClassName` | `string` | No | - | Custom priority class for different treatment by the sche... |
 | `resizePolicy` | `array` | No | - | Pod-level resize policy for container restart on resource... |
 | `resourceClaims` | `array` | No | - | ResourceClaims that must be allocated and reserved before... |
@@ -137,5 +138,6 @@ See https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-const
 
 - [`affinity`](./affinity/)
 - [`dnsConfig`](./dnsconfig/)
+- [`os`](./os/)
 - [`resources`](./resources/)
 - [`securityContext`](./securitycontext/)

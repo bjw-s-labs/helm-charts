@@ -471,7 +471,7 @@ persistence:
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
 | `medium` | `string` | No | - | Storage medium. Set to &#39;Memory&#39; for tmpfs (RAM-ba... |
-| `mode` | `string` | No | - | Unix permission bits (octal, 0000 to 01777) for the empty... |
+| `mode` | `string` | No | - | The mode controls permissions for the emptyDir directory ... |
 | `sizeLimit` | `string` | No | - | Maximum volume size (e.g. &#39;1Gi&#39;). Enforced only f... |
 
 <details>
@@ -481,7 +481,7 @@ persistence:
 Storage medium. Set to &#39;Memory&#39; for tmpfs (RAM-backed). Leave empty for node disk.
 #### `mode`
 
-Unix permission bits (octal, 0000 to 01777) for the emptyDir directory. If unset, the directory is created with 0777. (Requires Kubernetes 1.38 or newer)
+The mode controls permissions for the emptyDir directory on Kubernetes 1.38 or newer. The default is 0777. Use a quoted octal value from 0000 to 01777, for example &#34;0775&#34;. The chart puts an integer in the manifest.
 #### `sizeLimit`
 
 Maximum volume size (e.g. &#39;1Gi&#39;). Enforced only for tmpfs.
@@ -576,7 +576,7 @@ persistence:
   </TabItem>
   <TabItem label="projected">
 
-Project one or more sources into a single volume. Sources can be ServiceAccount tokens, ConfigMaps, or Secrets, all mounted in the same directory.
+A projected volume mounts ServiceAccount tokens, ConfigMaps, or Secrets in one directory. Set defaultUser on the volume. To set the owner for one item, use user on that item.
 
 
 ```yaml
