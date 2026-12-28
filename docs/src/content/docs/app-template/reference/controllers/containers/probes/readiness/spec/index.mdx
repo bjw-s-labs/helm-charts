@@ -1,11 +1,11 @@
 ---
 title: "spec"
-description: "Raw probe spec. When `custom: true`, this supplies the rendered probe. An httpGet probe using HTT..."
+description: "If you set `custom: true`, the chart uses this field as the probe specification. If you set `http..."
 sidebar:
   label: "spec"
 ---
 
-Raw probe spec. When `custom: true`, this supplies the rendered probe. An httpGet probe using HTTP2 requires the HTTP scheme and an empty host. Otherwise merged with values derived from `type`/`command`/`path`/`port`. Typical fields include `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`, `failureThreshold`.
+If you set `custom: true`, the chart uses this field as the probe specification. If you set `httpGet.protocol` to HTTP2, use the HTTP scheme and leave `httpGet.host` empty. For a built-in probe, use this field to set timing and failure limits.
 
 ## Type
 

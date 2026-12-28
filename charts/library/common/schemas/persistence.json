@@ -394,7 +394,7 @@
         },
         "mode": {
           "type": "string",
-          "description": "Quoted octal permission bits from 0000 to 01777, for example \"0775\". The chart renders an integer for Kubernetes. Defaults to 0777. Requires Kubernetes 1.38 or newer."
+          "description": "This field sets the permissions for the emptyDir directory on Kubernetes 1.38 or newer. Enter a quoted octal value from 0000 to 01777, such as \"0775\". The chart writes the value as an integer. The default is 0777."
         }
       }
     },
@@ -585,7 +585,7 @@
             "defaultUser": {
               "type": "integer",
               "format": "int64",
-              "description": "Unsupported by Kubernetes at this location. Use the projected volume's defaultUser or set user on individual source items.",
+              "description": "Kubernetes rejects defaultUser on this source. Set defaultUser on the projected volume or set user on individual items.",
               "deprecated": true
             },
             "items": {
@@ -615,7 +615,7 @@
             "defaultUser": {
               "type": "integer",
               "format": "int64",
-              "description": "Unsupported by Kubernetes at this location. Use the projected volume's defaultUser or set user on individual source items.",
+              "description": "Kubernetes rejects defaultUser on this source. Set defaultUser on the projected volume or set user on individual items.",
               "deprecated": true
             },
             "items": {
@@ -652,7 +652,7 @@
         "user": {
           "type": "integer",
           "format": "int64",
-          "description": "Owner UID for this file. Overrides the projected volume's 'defaultUser'. Requires Kubernetes 1.38 or newer."
+          "description": "This field sets the owner UID for the file and overrides the projected volume's defaultUser. It requires Kubernetes 1.38 or newer."
         }
       }
     },

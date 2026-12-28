@@ -164,7 +164,8 @@ defaultPodOptions:
   # -- Node selection constraint. See
   # https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector
   nodeSelector: {}
-  # -- Pod operating system. Set name when configuring a container stop signal.
+  # -- This field sets the operating system for the Pod. If you set a container
+  # stop signal, set os.name.
   os: {}
     # -- (string) Operating system of the Pod.
     # name:
@@ -461,7 +462,8 @@ controllers: {}
     # -- Node selection constraint. See
     # https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector
     # nodeSelector: {}
-    # -- Pod operating system. Set name when configuring a container stop signal.
+    # -- This field sets the operating system for the Pod. If you set a container
+    # stop signal, set os.name.
     # os: {}
       # -- (string) Operating system of the Pod.
       # name:
@@ -884,19 +886,19 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Wire protocol for HTTP probes on Kubernetes 1.38 or newer. HTTP1
-        # is the default. HTTP2 uses cleartext HTTP/2 (h2c) and requires an HTTP probe
-        # with an empty httpGet.host. The legacy HTTP spelling is accepted as HTTP1.
+        # -- (string) This field sets the protocol for HTTP probes on Kubernetes 1.38 or
+        # newer. The default is HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). If you
+        # select HTTP2, use the HTTP scheme and leave httpGet.host empty. The chart
+        # treats HTTP as HTTP1.
         # protocol:
-        # -- (string) Connection mode for gRPC probes on Kubernetes 1.38 or newer.
-        # Plaintext is the default. TLS skips certificate verification. The legacy
-        # PLAINTEXT spelling is accepted as Plaintext.
+        # -- (string) This field sets the connection mode for gRPC probes on Kubernetes
+        # 1.38 or newer. The default is Plaintext. In TLS mode, the probe skips
+        # certificate verification. The chart treats PLAINTEXT as Plaintext.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this supplies the rendered probe. An
-        # httpGet probe using HTTP2 requires the HTTP scheme and an empty host.
-        # Otherwise merged with values derived from `type`/`command`/`path`/`port`.
-        # Typical fields include `initialDelaySeconds`, `periodSeconds`,
-        # `timeoutSeconds`, `failureThreshold`.
+        # -- If you set `custom: true`, the chart uses this field as the probe
+        # specification. If you set `httpGet.protocol` to HTTP2, use the HTTP scheme and
+        # leave `httpGet.host` empty. For a built-in probe, use this field to set timing
+        # and failure limits.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -987,19 +989,19 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Wire protocol for HTTP probes on Kubernetes 1.38 or newer. HTTP1
-        # is the default. HTTP2 uses cleartext HTTP/2 (h2c) and requires an HTTP probe
-        # with an empty httpGet.host. The legacy HTTP spelling is accepted as HTTP1.
+        # -- (string) This field sets the protocol for HTTP probes on Kubernetes 1.38 or
+        # newer. The default is HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). If you
+        # select HTTP2, use the HTTP scheme and leave httpGet.host empty. The chart
+        # treats HTTP as HTTP1.
         # protocol:
-        # -- (string) Connection mode for gRPC probes on Kubernetes 1.38 or newer.
-        # Plaintext is the default. TLS skips certificate verification. The legacy
-        # PLAINTEXT spelling is accepted as Plaintext.
+        # -- (string) This field sets the connection mode for gRPC probes on Kubernetes
+        # 1.38 or newer. The default is Plaintext. In TLS mode, the probe skips
+        # certificate verification. The chart treats PLAINTEXT as Plaintext.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this supplies the rendered probe. An
-        # httpGet probe using HTTP2 requires the HTTP scheme and an empty host.
-        # Otherwise merged with values derived from `type`/`command`/`path`/`port`.
-        # Typical fields include `initialDelaySeconds`, `periodSeconds`,
-        # `timeoutSeconds`, `failureThreshold`.
+        # -- If you set `custom: true`, the chart uses this field as the probe
+        # specification. If you set `httpGet.protocol` to HTTP2, use the HTTP scheme and
+        # leave `httpGet.host` empty. For a built-in probe, use this field to set timing
+        # and failure limits.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -1090,19 +1092,19 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Wire protocol for HTTP probes on Kubernetes 1.38 or newer. HTTP1
-        # is the default. HTTP2 uses cleartext HTTP/2 (h2c) and requires an HTTP probe
-        # with an empty httpGet.host. The legacy HTTP spelling is accepted as HTTP1.
+        # -- (string) This field sets the protocol for HTTP probes on Kubernetes 1.38 or
+        # newer. The default is HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). If you
+        # select HTTP2, use the HTTP scheme and leave httpGet.host empty. The chart
+        # treats HTTP as HTTP1.
         # protocol:
-        # -- (string) Connection mode for gRPC probes on Kubernetes 1.38 or newer.
-        # Plaintext is the default. TLS skips certificate verification. The legacy
-        # PLAINTEXT spelling is accepted as Plaintext.
+        # -- (string) This field sets the connection mode for gRPC probes on Kubernetes
+        # 1.38 or newer. The default is Plaintext. In TLS mode, the probe skips
+        # certificate verification. The chart treats PLAINTEXT as Plaintext.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this supplies the rendered probe. An
-        # httpGet probe using HTTP2 requires the HTTP scheme and an empty host.
-        # Otherwise merged with values derived from `type`/`command`/`path`/`port`.
-        # Typical fields include `initialDelaySeconds`, `periodSeconds`,
-        # `timeoutSeconds`, `failureThreshold`.
+        # -- If you set `custom: true`, the chart uses this field as the probe
+        # specification. If you set `httpGet.protocol` to HTTP2, use the HTTP scheme and
+        # leave `httpGet.host` empty. For a built-in probe, use this field to set timing
+        # and failure limits.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -1279,10 +1281,10 @@ controllers: {}
         # type: ""
       # -- Keep the standard input open on the container.
       # stdin: false
-      # -- (string) Signal sent when the container stops, overriding the image's
-      # STOPSIGNAL. Renders as lifecycle.stopSignal on Kubernetes 1.38 or newer. Set
-      # pod.os.name or defaultPodOptions.os.name. Windows supports SIGTERM and
-      # SIGKILL.
+      # -- (string) This signal replaces the image's STOPSIGNAL when the container
+      # stops. If you set stopSignal, set pod.os.name or defaultPodOptions.os.name.
+      # The chart writes the signal to lifecycle.stopSignal on Kubernetes 1.38 or
+      # newer. On Windows, use SIGTERM or SIGKILL.
       # stopSignal:
       # -- (string) Path inside the container's filesystem where the file for the
       # container's termination message is mounted. See
@@ -1451,19 +1453,19 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Wire protocol for HTTP probes on Kubernetes 1.38 or newer. HTTP1
-        # is the default. HTTP2 uses cleartext HTTP/2 (h2c) and requires an HTTP probe
-        # with an empty httpGet.host. The legacy HTTP spelling is accepted as HTTP1.
+        # -- (string) This field sets the protocol for HTTP probes on Kubernetes 1.38 or
+        # newer. The default is HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). If you
+        # select HTTP2, use the HTTP scheme and leave httpGet.host empty. The chart
+        # treats HTTP as HTTP1.
         # protocol:
-        # -- (string) Connection mode for gRPC probes on Kubernetes 1.38 or newer.
-        # Plaintext is the default. TLS skips certificate verification. The legacy
-        # PLAINTEXT spelling is accepted as Plaintext.
+        # -- (string) This field sets the connection mode for gRPC probes on Kubernetes
+        # 1.38 or newer. The default is Plaintext. In TLS mode, the probe skips
+        # certificate verification. The chart treats PLAINTEXT as Plaintext.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this supplies the rendered probe. An
-        # httpGet probe using HTTP2 requires the HTTP scheme and an empty host.
-        # Otherwise merged with values derived from `type`/`command`/`path`/`port`.
-        # Typical fields include `initialDelaySeconds`, `periodSeconds`,
-        # `timeoutSeconds`, `failureThreshold`.
+        # -- If you set `custom: true`, the chart uses this field as the probe
+        # specification. If you set `httpGet.protocol` to HTTP2, use the HTTP scheme and
+        # leave `httpGet.host` empty. For a built-in probe, use this field to set timing
+        # and failure limits.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -1554,19 +1556,19 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Wire protocol for HTTP probes on Kubernetes 1.38 or newer. HTTP1
-        # is the default. HTTP2 uses cleartext HTTP/2 (h2c) and requires an HTTP probe
-        # with an empty httpGet.host. The legacy HTTP spelling is accepted as HTTP1.
+        # -- (string) This field sets the protocol for HTTP probes on Kubernetes 1.38 or
+        # newer. The default is HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). If you
+        # select HTTP2, use the HTTP scheme and leave httpGet.host empty. The chart
+        # treats HTTP as HTTP1.
         # protocol:
-        # -- (string) Connection mode for gRPC probes on Kubernetes 1.38 or newer.
-        # Plaintext is the default. TLS skips certificate verification. The legacy
-        # PLAINTEXT spelling is accepted as Plaintext.
+        # -- (string) This field sets the connection mode for gRPC probes on Kubernetes
+        # 1.38 or newer. The default is Plaintext. In TLS mode, the probe skips
+        # certificate verification. The chart treats PLAINTEXT as Plaintext.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this supplies the rendered probe. An
-        # httpGet probe using HTTP2 requires the HTTP scheme and an empty host.
-        # Otherwise merged with values derived from `type`/`command`/`path`/`port`.
-        # Typical fields include `initialDelaySeconds`, `periodSeconds`,
-        # `timeoutSeconds`, `failureThreshold`.
+        # -- If you set `custom: true`, the chart uses this field as the probe
+        # specification. If you set `httpGet.protocol` to HTTP2, use the HTTP scheme and
+        # leave `httpGet.host` empty. For a built-in probe, use this field to set timing
+        # and failure limits.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -1657,19 +1659,19 @@ controllers: {}
         # -- (string) Identifier of a container port or service to probe. When unset,
         # the probe uses the container's primary port.
         # service:
-        # -- (string) Wire protocol for HTTP probes on Kubernetes 1.38 or newer. HTTP1
-        # is the default. HTTP2 uses cleartext HTTP/2 (h2c) and requires an HTTP probe
-        # with an empty httpGet.host. The legacy HTTP spelling is accepted as HTTP1.
+        # -- (string) This field sets the protocol for HTTP probes on Kubernetes 1.38 or
+        # newer. The default is HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). If you
+        # select HTTP2, use the HTTP scheme and leave httpGet.host empty. The chart
+        # treats HTTP as HTTP1.
         # protocol:
-        # -- (string) Connection mode for gRPC probes on Kubernetes 1.38 or newer.
-        # Plaintext is the default. TLS skips certificate verification. The legacy
-        # PLAINTEXT spelling is accepted as Plaintext.
+        # -- (string) This field sets the connection mode for gRPC probes on Kubernetes
+        # 1.38 or newer. The default is Plaintext. In TLS mode, the probe skips
+        # certificate verification. The chart treats PLAINTEXT as Plaintext.
         # mode:
-        # -- Raw probe spec. When `custom: true`, this supplies the rendered probe. An
-        # httpGet probe using HTTP2 requires the HTTP scheme and an empty host.
-        # Otherwise merged with values derived from `type`/`command`/`path`/`port`.
-        # Typical fields include `initialDelaySeconds`, `periodSeconds`,
-        # `timeoutSeconds`, `failureThreshold`.
+        # -- If you set `custom: true`, the chart uses this field as the probe
+        # specification. If you set `httpGet.protocol` to HTTP2, use the HTTP scheme and
+        # leave `httpGet.host` empty. For a built-in probe, use this field to set timing
+        # and failure limits.
         # spec: {}
           # -- Exec specifies the action to take.
           # exec: {}
@@ -1846,10 +1848,10 @@ controllers: {}
         # type: ""
       # -- Keep the standard input open on the container.
       # stdin: false
-      # -- (string) Signal sent when the container stops, overriding the image's
-      # STOPSIGNAL. Renders as lifecycle.stopSignal on Kubernetes 1.38 or newer. Set
-      # pod.os.name or defaultPodOptions.os.name. Windows supports SIGTERM and
-      # SIGKILL.
+      # -- (string) This signal replaces the image's STOPSIGNAL when the container
+      # stops. If you set stopSignal, set pod.os.name or defaultPodOptions.os.name.
+      # The chart writes the signal to lifecycle.stopSignal on Kubernetes 1.38 or
+      # newer. On Windows, use SIGTERM or SIGKILL.
       # stopSignal:
       # -- (string) Path inside the container's filesystem where the file for the
       # container's termination message is mounted. See

@@ -84,7 +84,7 @@
           "description": "Node selection constraint.\nSee https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector"
         },
         "os": {
-          "description": "Pod operating system. Set name when configuring a container stop signal.",
+          "description": "This field sets the operating system for the Pod. If you set a container stop signal, set os.name.",
           "type": "object",
           "additionalProperties": false,
           "properties": {
