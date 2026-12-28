@@ -12,7 +12,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-5.5.2
     apiVersion: v2
-    created: "2026-12-28T09:42:32.728107576Z"
+    created: "2026-12-28T09:46:53.449810761Z"
     dependencies:
     - name: common
       repository: oci://ghcr.io/bjw-s-labs/helm
@@ -41,7 +41,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-5.5.1
     apiVersion: v2
-    created: "2026-12-28T09:42:32.723692857Z"
+    created: "2026-12-28T09:46:53.441758234Z"
     dependencies:
     - name: common
       repository: oci://ghcr.io/bjw-s-labs/helm
@@ -70,7 +70,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-5.4.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.71905608Z"
+    created: "2026-12-28T09:46:53.433033333Z"
     dependencies:
     - name: common
       repository: oci://ghcr.io/bjw-s-labs/helm
@@ -99,7 +99,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-5.3.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.714924167Z"
+    created: "2026-12-28T09:46:53.425729444Z"
     dependencies:
     - name: common
       repository: oci://ghcr.io/bjw-s-labs/helm
@@ -128,7 +128,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-5.2.1
     apiVersion: v2
-    created: "2026-12-28T09:42:32.71030924Z"
+    created: "2026-12-28T09:46:53.41941805Z"
     dependencies:
     - name: common
       repository: oci://ghcr.io/bjw-s-labs/helm
@@ -157,7 +157,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-5.2.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.705106248Z"
+    created: "2026-12-28T09:46:53.409271706Z"
     dependencies:
     - name: common
       repository: oci://ghcr.io/bjw-s-labs/helm
@@ -186,7 +186,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-5.1.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.700190492Z"
+    created: "2026-12-28T09:46:53.401441409Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -215,7 +215,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-5.0.1
     apiVersion: v2
-    created: "2026-12-28T09:42:32.696011624Z"
+    created: "2026-12-28T09:46:53.393310745Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -244,7 +244,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-5.0.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.690837934Z"
+    created: "2026-12-28T09:46:53.383135383Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -273,7 +273,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.6.2
     apiVersion: v2
-    created: "2026-12-28T09:42:32.686417726Z"
+    created: "2026-12-28T09:46:53.372033444Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -302,7 +302,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.6.1
     apiVersion: v2
-    created: "2026-12-28T09:42:32.682938579Z"
+    created: "2026-12-28T09:46:53.365429195Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -331,7 +331,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.6.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.679123171Z"
+    created: "2026-12-28T09:46:53.356150612Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -360,7 +360,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.5.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.675495863Z"
+    created: "2026-12-28T09:46:53.34469825Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -389,7 +389,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.4.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.672418833Z"
+    created: "2026-12-28T09:46:53.338168125Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -418,7 +418,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.3.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.669030115Z"
+    created: "2026-12-28T09:46:53.331411381Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -447,7 +447,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.2.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.665713229Z"
+    created: "2026-12-28T09:46:53.324920964Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -476,7 +476,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.1.2
     apiVersion: v2
-    created: "2026-12-28T09:42:32.66263249Z"
+    created: "2026-12-28T09:46:53.31901365Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -505,7 +505,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.1.1
     apiVersion: v2
-    created: "2026-12-28T09:42:32.659266792Z"
+    created: "2026-12-28T09:46:53.313687943Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -534,7 +534,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.1.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.656056038Z"
+    created: "2026-12-28T09:46:53.308634546Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -563,7 +563,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.0.1
     apiVersion: v2
-    created: "2026-12-28T09:42:32.652112729Z"
+    created: "2026-12-28T09:46:53.303565772Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -592,7 +592,7 @@ entries:
             - name: Detailed release notes
               url: https://github.com/bjw-s-labs/helm-charts/releases/tag/common-4.0.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.648868668Z"
+    created: "2026-12-28T09:46:53.297482707Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -619,7 +619,7 @@ entries:
           description: |-
             Fixed incorrect default backendRefs values in HTTPRoute
     apiVersion: v2
-    created: "2026-12-28T09:42:32.641288397Z"
+    created: "2026-12-28T09:46:53.291959745Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -646,7 +646,7 @@ entries:
           description: |-
             Fixed non-deterministic selection of primary service and port.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.638447233Z"
+    created: "2026-12-28T09:46:53.288212361Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -680,7 +680,7 @@ entries:
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
       org.opencontainers.image.source: https://github.com/bjw-s/helm-charts
     apiVersion: v2
-    created: "2026-12-28T09:42:32.635674753Z"
+    created: "2026-12-28T09:46:53.28275512Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -707,7 +707,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.632901686Z"
+    created: "2026-12-28T09:46:53.277173721Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -734,7 +734,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.630665119Z"
+    created: "2026-12-28T09:46:53.273885761Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -761,7 +761,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.629059579Z"
+    created: "2026-12-28T09:46:53.270184755Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -788,7 +788,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.627428171Z"
+    created: "2026-12-28T09:46:53.267588475Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -815,7 +815,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.62541849Z"
+    created: "2026-12-28T09:46:53.264923596Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -842,7 +842,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.62386611Z"
+    created: "2026-12-28T09:46:53.261350713Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -869,7 +869,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.621984264Z"
+    created: "2026-12-28T09:46:53.258859199Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -896,7 +896,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.620503841Z"
+    created: "2026-12-28T09:46:53.255565099Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -923,7 +923,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.619035346Z"
+    created: "2026-12-28T09:46:53.252938292Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -950,7 +950,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.617146511Z"
+    created: "2026-12-28T09:46:53.250513013Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -977,7 +977,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.615684916Z"
+    created: "2026-12-28T09:46:53.24757784Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1004,7 +1004,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.614164503Z"
+    created: "2026-12-28T09:46:53.244970257Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1031,7 +1031,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.612138358Z"
+    created: "2026-12-28T09:46:53.2425723Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1058,7 +1058,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.610851323Z"
+    created: "2026-12-28T09:46:53.239395753Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1085,7 +1085,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.609536767Z"
+    created: "2026-12-28T09:46:53.23725522Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1112,7 +1112,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.607957476Z"
+    created: "2026-12-28T09:46:53.234949435Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1139,7 +1139,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.606526286Z"
+    created: "2026-12-28T09:46:53.231699041Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1166,7 +1166,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.6051983Z"
+    created: "2026-12-28T09:46:53.229557866Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1193,7 +1193,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.603936282Z"
+    created: "2026-12-28T09:46:53.227585759Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1220,7 +1220,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.602286307Z"
+    created: "2026-12-28T09:46:53.225585579Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1247,7 +1247,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.601126602Z"
+    created: "2026-12-28T09:46:53.222611655Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1274,7 +1274,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.599961508Z"
+    created: "2026-12-28T09:46:53.220622647Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1301,7 +1301,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.598329683Z"
+    created: "2026-12-28T09:46:53.218612959Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1328,7 +1328,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.597206641Z"
+    created: "2026-12-28T09:46:53.216034215Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1355,7 +1355,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.596076199Z"
+    created: "2026-12-28T09:46:53.213746617Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1382,7 +1382,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.594963383Z"
+    created: "2026-12-28T09:46:53.211821047Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1409,7 +1409,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.5933757Z"
+    created: "2026-12-28T09:46:53.209885689Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1436,7 +1436,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.592282654Z"
+    created: "2026-12-28T09:46:53.207094076Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1463,7 +1463,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.591199479Z"
+    created: "2026-12-28T09:46:53.205259818Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1490,7 +1490,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.590083698Z"
+    created: "2026-12-28T09:46:53.203416273Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1517,7 +1517,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.588185673Z"
+    created: "2026-12-28T09:46:53.20119101Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1542,7 +1542,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.586880361Z"
+    created: "2026-12-28T09:46:53.197809873Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1567,7 +1567,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.585762487Z"
+    created: "2026-12-28T09:46:53.195985633Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1592,7 +1592,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.584366339Z"
+    created: "2026-12-28T09:46:53.194086674Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1617,7 +1617,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.583340412Z"
+    created: "2026-12-28T09:46:53.192008444Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1642,7 +1642,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.582265132Z"
+    created: "2026-12-28T09:46:53.189294161Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1667,7 +1667,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.581159817Z"
+    created: "2026-12-28T09:46:53.187420028Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1692,7 +1692,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.579539136Z"
+    created: "2026-12-28T09:46:53.185552207Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1717,7 +1717,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.578491547Z"
+    created: "2026-12-28T09:46:53.18361774Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1742,7 +1742,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.577416588Z"
+    created: "2026-12-28T09:46:53.180709284Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1767,7 +1767,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.576328158Z"
+    created: "2026-12-28T09:46:53.17881914Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1792,7 +1792,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.574709623Z"
+    created: "2026-12-28T09:46:53.176952552Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1817,7 +1817,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.573622185Z"
+    created: "2026-12-28T09:46:53.175076636Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1842,7 +1842,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.572567986Z"
+    created: "2026-12-28T09:46:53.172153972Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1867,7 +1867,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.571471394Z"
+    created: "2026-12-28T09:46:53.170352476Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1892,7 +1892,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.569914062Z"
+    created: "2026-12-28T09:46:53.168571397Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1917,7 +1917,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.568885772Z"
+    created: "2026-12-28T09:46:53.166697014Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1942,7 +1942,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.567861878Z"
+    created: "2026-12-28T09:46:53.163594659Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1967,7 +1967,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.566784295Z"
+    created: "2026-12-28T09:46:53.161820073Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -1991,7 +1991,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.56534241Z"
+    created: "2026-12-28T09:46:53.160113385Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -2015,7 +2015,7 @@ entries:
             - name: Common library chart definition
               url: https://github.com/bjw-s/helm-charts/blob/main/charts/library/common/Chart.yaml
     apiVersion: v2
-    created: "2026-12-28T09:42:32.564350263Z"
+    created: "2026-12-28T09:46:53.158342376Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -2035,7 +2035,7 @@ entries:
         - kind: added
           description: Automatically set `global.nameOverride` to release name
     apiVersion: v2
-    created: "2026-12-28T09:42:32.56327988Z"
+    created: "2026-12-28T09:46:53.155737187Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -2055,7 +2055,7 @@ entries:
         - kind: changed
           description: Set `common` chart dependency to version 0.1.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.562240293Z"
+    created: "2026-12-28T09:46:53.153901016Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -2084,7 +2084,7 @@ entries:
         - kind: fixed
           description: Honor template evaluation settings for Secret fallbacks and ignore shadowed data keys in rollout checksums.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.559499454Z"
+    created: "2026-12-28T09:46:53.150166656Z"
     description: Function library for Helm charts
     digest: 037b4bc6ca3d7e0291a286ea5866858c3d10161dc81902f0cf7cfae6aa9d18c8
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2138,7 +2138,7 @@ entries:
           description: |-
             Fixed the documentation link in the README. The previous URL returned 404.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.556171792Z"
+    created: "2026-12-28T09:46:53.144297759Z"
     description: Function library for Helm charts
     digest: d451fb21eec7fac0660877d09d2ee562baa2128ae9fab448a4258d55faa77616
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2189,7 +2189,7 @@ entries:
           description: |-
             Fixed the documentation link in the README. The previous URL returned 404.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.553093652Z"
+    created: "2026-12-28T09:46:53.13851317Z"
     description: Function library for Helm charts
     digest: f997b3af4b25bf3139f4c62f1ff26fe6577e6bf9517091a44d0e321934248b9a
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2222,7 +2222,7 @@ entries:
           description: |-
             Fixed slow rendering of many Routes, Ingresses, Services, ServiceAccounts and ListenerSets. Each object is now built once instead of once for each object of the same kind.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.548963866Z"
+    created: "2026-12-28T09:46:53.133353817Z"
     description: Function library for Helm charts
     digest: cba3f02b3b689cd94b9b0ac8859eb9d9ef60d2a7c037c78328e7ba86a8d3c638
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2285,7 +2285,7 @@ entries:
           description: |-
             Fixed resource annotation merge order
     apiVersion: v2
-    created: "2026-12-28T09:42:32.546032634Z"
+    created: "2026-12-28T09:46:53.127400191Z"
     description: Function library for Helm charts
     digest: d373034b8f8d2d7c25d4028f8280a2112486a8b1a3deb1f4e690cd132ac20f80
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2309,7 +2309,7 @@ entries:
           description: |-
             Fixed template rendering issues
     apiVersion: v2
-    created: "2026-12-28T09:42:32.542583761Z"
+    created: "2026-12-28T09:46:53.122765799Z"
     description: Function library for Helm charts
     digest: 5301b7fcf0bc890428e9ef8862416df49496eece091f4632e78cd99d11ef3271
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2354,7 +2354,7 @@ entries:
           description: |-
             Added global support for templating string fields
     apiVersion: v2
-    created: "2026-12-28T09:42:32.537954392Z"
+    created: "2026-12-28T09:46:53.117031016Z"
     description: Function library for Helm charts
     digest: 7c7699d3a37b5958d3733564c2bc478bba67d8ec1bba983394f62ad0a5d7bb9f
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2387,7 +2387,7 @@ entries:
           description: |-
             Moved controller strategy validation to values schema
     apiVersion: v2
-    created: "2026-12-28T09:42:32.533001275Z"
+    created: "2026-12-28T09:46:53.109772105Z"
     description: Function library for Helm charts
     digest: c72c9a4a6293365829db5b2ca2b52a82dd62dea46b835c89eeb08b1d8abaa916
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2417,7 +2417,7 @@ entries:
           description: |-
             Allow setting namespace field on rawResources.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.53036386Z"
+    created: "2026-12-28T09:46:53.104009179Z"
     description: Function library for Helm charts
     digest: 4ceb15726ca8578d34888ddc5ef906c3f6b7a37e68f5235067a8f8e2cae9072e
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2483,7 +2483,7 @@ entries:
           description: |-
             Fix whitespace handling in Route backendRefs
     apiVersion: v2
-    created: "2026-12-28T09:42:32.526360198Z"
+    created: "2026-12-28T09:46:53.098936839Z"
     description: Function library for Helm charts
     digest: 8968c5564a70846a585a5335d6c446ac55cf29cf0742fa2ca9d7cb84bc8ff88f
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2510,7 +2510,7 @@ entries:
           description: |-
             Route port was no longer optional while it should be.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.521500136Z"
+    created: "2026-12-28T09:46:53.094406102Z"
     description: Function library for Helm charts
     digest: d9bed1479e3bb53bccb2d8d0a4bacea4667bd11455facc4600ccec6bdfa35fb3
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2534,7 +2534,7 @@ entries:
           description: |-
             Make port selection by identifier in backendRefs of HTTPRoute actually do something.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.517734292Z"
+    created: "2026-12-28T09:46:53.090111889Z"
     description: Function library for Helm charts
     digest: fa67f1440a2aca3a0f13aa7575d3a34e4d927a03b55368e5e622d6331f3e1fa2
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2564,7 +2564,7 @@ entries:
           description: |-
             Fixed checksum annotation when templates are used in ConfigMaps and Secrets.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.513999123Z"
+    created: "2026-12-28T09:46:53.086499688Z"
     description: Function library for Helm charts
     digest: ffd5e54b32d392d33141cac269ab130327e37985b30b5a034db5cd6b5189fcba
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2594,7 +2594,7 @@ entries:
           description: |-
             Allow defining experimental CORS and externalAuth filters in HTTPRoutes.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.511336084Z"
+    created: "2026-12-28T09:46:53.082545085Z"
     description: Function library for Helm charts
     digest: 52929d41070b04017c0eae4c1e1ce605fdc105379b8cfc1a09797a37cc7a6dd4
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2645,7 +2645,7 @@ entries:
           description: |-
             Fixed merge strategy for defaultPodOptions and defaultContainerOptions.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.509191112Z"
+    created: "2026-12-28T09:46:53.0793079Z"
     description: Function library for Helm charts
     digest: 693db2dec6c2df82b84ec9ef81e3075a13943fe0e1696d2d3b868473dc7f9048
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2687,7 +2687,7 @@ entries:
           description: |-
             Add support for configuring StatefulSet start ordinal in Kubernetes >=v1.31.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.506514936Z"
+    created: "2026-12-28T09:46:53.075128734Z"
     description: Function library for Helm charts
     digest: f76e610628d775602718d0ef0036f08cdebe7fa96635aa391443618105fac274
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2729,7 +2729,7 @@ entries:
           description: |-
             Allow probes to be configured when no services are enabled.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.504246544Z"
+    created: "2026-12-28T09:46:53.071102396Z"
     description: Function library for Helm charts
     digest: 6693cb95b7db23e131ee2ab70fcb41d8ffe3eae302fb7af2bb231d7a35a325cd
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2759,7 +2759,7 @@ entries:
           description: |-
             Fixed namespace validation when setting non-ServiceAccount subject in RoleBinding.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.502440196Z"
+    created: "2026-12-28T09:46:53.065063095Z"
     description: Function library for Helm charts
     digest: 8a47c11268c68d24a36edf5330031b705ab11bbf3593b695a8331a0e4d2a007a
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2786,7 +2786,7 @@ entries:
           description: |-
             Fixed Route automatic service detection if there are no rules defined.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.500005299Z"
+    created: "2026-12-28T09:46:53.06200175Z"
     description: Function library for Helm charts
     digest: 185e49933c6360fde2fe3db645939cb87a8dfb1db57dc8c51cbb9ef93a48c65f
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2831,7 +2831,7 @@ entries:
             - name: Updated documentation
               url: https://bjw-s-labs.github.io/helm-charts/docs/common-library/resources/names/
     apiVersion: v2
-    created: "2026-12-28T09:42:32.498282105Z"
+    created: "2026-12-28T09:46:53.057184754Z"
     description: Function library for Helm charts
     digest: 591b34118c413aa818fe591f1a8402648058c23d25a272808dead0db635ed1c3
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2900,7 +2900,7 @@ entries:
           description: |-
             **Breaking**: Renamed the hardcoded app.kubernetes.io/component label to app.kubernetes.io/controller
     apiVersion: v2
-    created: "2026-12-28T09:42:32.495762906Z"
+    created: "2026-12-28T09:46:53.052052076Z"
     description: Function library for Helm charts
     digest: 2a456dfa13280f934ff9215c21470d82d30e62f6cdc09946107ccfa2e77a049e
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2966,7 +2966,7 @@ entries:
           description: |-
             **Breaking**: Renamed the hardcoded app.kubernetes.io/component label to app.kubernetes.io/controller
     apiVersion: v2
-    created: "2026-12-28T09:42:32.494024779Z"
+    created: "2026-12-28T09:46:53.045194231Z"
     description: Function library for Helm charts
     digest: 894bcf84b72be07fef8b33deeb91da6eeda8963ee795d0e8ef8f9a112bb8a490
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -2993,7 +2993,7 @@ entries:
           description: |-
             Fixed incorrect default backendRefs values in HTTPRoute
     apiVersion: v2
-    created: "2026-12-28T09:42:32.49155663Z"
+    created: "2026-12-28T09:46:53.040469033Z"
     description: Function library for Helm charts
     digest: d5019c40d49e118e466b122a1f030117056cc2d0b8e44bdb7f6a97e8cc8c604d
     home: https://github.com/bjw-s-labs/helm-charts/tree/main/charts/library/common
@@ -3021,7 +3021,7 @@ entries:
             Fixed non-deterministic selection of primary service and port.
       org.opencontainers.image.source: https://github.com/bjw-s/helm-charts
     apiVersion: v2
-    created: "2026-12-28T09:42:32.489357313Z"
+    created: "2026-12-28T09:46:53.035612324Z"
     description: Function library for Helm charts
     digest: bb20d4e992daf895bac1c9510976aeec2639b5313e154dd3fad70440a87c1073
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3048,7 +3048,7 @@ entries:
             Add explicit namespace declaration to templates using Release.Namespace
       org.opencontainers.image.source: https://github.com/bjw-s/helm-charts
     apiVersion: v2
-    created: "2026-12-28T09:42:32.487760657Z"
+    created: "2026-12-28T09:46:53.030361405Z"
     description: Function library for Helm charts
     digest: 78fd166c07f0741f38b78894fee7acd912b0544bbd2dadef7dd97bca7bbd70ce
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3088,7 +3088,7 @@ entries:
           description: |-
             Add support for configuring gRPC probes
     apiVersion: v2
-    created: "2026-12-28T09:42:32.48543805Z"
+    created: "2026-12-28T09:46:53.025911033Z"
     description: Function library for Helm charts
     digest: 077f6fc273163c499a43ce9b0c02f433062e09aca4bc200bbe7c4948faad776c
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3116,7 +3116,7 @@ entries:
           description: |-
             `defaultBackend` should be an object for Ingress resources
     apiVersion: v2
-    created: "2026-12-28T09:42:32.483515049Z"
+    created: "2026-12-28T09:46:53.022559914Z"
     description: Function library for Helm charts
     digest: a90086ba61bd214bfe6fb0122497382c04548eb60b76524c9ed2766720e16ef1
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3141,7 +3141,7 @@ entries:
           description: |-
             Allow propagating global labels and annotations to Pod metadata
     apiVersion: v2
-    created: "2026-12-28T09:42:32.481819229Z"
+    created: "2026-12-28T09:46:53.019547772Z"
     description: Function library for Helm charts
     digest: 8ac569bacb1acfe03458b6ea2945fd3af9d4d325c2d8e928c9a5f609a5e1ac5c
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3163,7 +3163,7 @@ entries:
           description: |-
             Add feature flag to override enforcing the creation of a default ServiceAccount
     apiVersion: v2
-    created: "2026-12-28T09:42:32.480596249Z"
+    created: "2026-12-28T09:46:53.01743495Z"
     description: Function library for Helm charts
     digest: e292e80b07621547f114a5a578c19ecdbf0836fb29842117c0227b1310c54e60
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3194,7 +3194,7 @@ entries:
           description: |-
             Add support for multiple RBAC resources
     apiVersion: v2
-    created: "2026-12-28T09:42:32.479328072Z"
+    created: "2026-12-28T09:46:53.015329302Z"
     description: Function library for Helm charts
     digest: 7f963f841a90928596c46a9c14a22d25eceeae730c0e521805714919242e6b7f
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3228,7 +3228,7 @@ entries:
           description: |-
             Fixed volume name reference when persistence key matches release name.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.477708748Z"
+    created: "2026-12-28T09:46:53.013053184Z"
     description: Function library for Helm charts
     digest: 7477f2480150f259b1d74eeacc37a1439974e2247edcc9bf11f21b1a511a6a0d
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3262,7 +3262,7 @@ entries:
           description: |-
             Always allow specifying `nodePort` field on service ports.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.476586147Z"
+    created: "2026-12-28T09:46:53.008906704Z"
     description: Function library for Helm charts
     digest: 9fc101074bc3e7ad94d6b8a45d89f35711592bd377f3ba8ecc55ad350022d18d
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3296,7 +3296,7 @@ entries:
           description: |-
             Always allow specifying `nodePort` field on service ports.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.475448885Z"
+    created: "2026-12-28T09:46:53.0053617Z"
     description: Function library for Helm charts
     digest: 506a6b2a54ceeb7292caceb5b8de793eb3286041b048d9aed6d84460e17b202b
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3330,7 +3330,7 @@ entries:
           description: |-
             Always allow specifying `nodePort` field on service ports.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.474297061Z"
+    created: "2026-12-28T09:46:53.001959124Z"
     description: Function library for Helm charts
     digest: 6a11b4fd2eed711e541f394e9c832898fd103b7e73009fc806a2ac9028d054b3
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3364,7 +3364,7 @@ entries:
           description: |-
             Fixed networkPolicies not rendering correctly
     apiVersion: v2
-    created: "2026-12-28T09:42:32.472659043Z"
+    created: "2026-12-28T09:46:52.998345061Z"
     description: Function library for Helm charts
     digest: 025aa297da3805f9b63840b74157b8427251e17ee5baf4e92084b9946e27b2b9
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3398,7 +3398,7 @@ entries:
           description: |-
             Fixed networkPolicies not rendering correctly
     apiVersion: v2
-    created: "2026-12-28T09:42:32.471572336Z"
+    created: "2026-12-28T09:46:52.995145097Z"
     description: Function library for Helm charts
     digest: fa3b8de9802fbcbde849261ad3f3aac7e1e56d55ba8a333d7e31d12489673e5d
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3426,7 +3426,7 @@ entries:
           description: |-
             Add jobLabel and namespaceSelector to serviceMonitor
     apiVersion: v2
-    created: "2026-12-28T09:42:32.470477006Z"
+    created: "2026-12-28T09:46:52.993317282Z"
     description: Function library for Helm charts
     digest: 5425004cbad7b612463aac125c2aec004ffcc840796f1a15da5a1d3c370c6049
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3448,7 +3448,7 @@ entries:
           description: |-
             Improved fix for preventing potential incorrect controller references
     apiVersion: v2
-    created: "2026-12-28T09:42:32.469329799Z"
+    created: "2026-12-28T09:46:52.991476011Z"
     description: Function library for Helm charts
     digest: 66189cdf5623717de5094504c7caa17eb172dc9d6234d37ba38cf62cf0b47cf6
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3473,7 +3473,7 @@ entries:
           description: |-
             Prevent potential incorrect controller references
     apiVersion: v2
-    created: "2026-12-28T09:42:32.467829968Z"
+    created: "2026-12-28T09:46:52.989600565Z"
     description: Function library for Helm charts
     digest: 66007da3e986d134acab1e6539571dc42f97767ee3c3e11cb2255cfa2b98d242
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3516,7 +3516,7 @@ entries:
           description: |-
             Allow referencing secrets and configMaps by identifier in persistence section
     apiVersion: v2
-    created: "2026-12-28T09:42:32.466747567Z"
+    created: "2026-12-28T09:46:52.986264194Z"
     description: Function library for Helm charts
     digest: 3ed140f855e5099982ad0bd0bf14cc258d350f62390c5c6191b0b3c761eae833
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3556,7 +3556,7 @@ entries:
           description: |-
             Allow referencing secrets and configMaps by identifier in persistence section
     apiVersion: v2
-    created: "2026-12-28T09:42:32.46562084Z"
+    created: "2026-12-28T09:46:52.98443218Z"
     description: Function library for Helm charts
     digest: 1bf93fc4197463112a0fc9e7fb6259828f894029d8b8bc90a73ac2771ea44e6b
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3596,7 +3596,7 @@ entries:
           description: |-
             Allow referencing secrets and configMaps by identifier in persistence section
     apiVersion: v2
-    created: "2026-12-28T09:42:32.464337931Z"
+    created: "2026-12-28T09:46:52.98264978Z"
     description: Function library for Helm charts
     digest: 5adf100c668c485db4db165f8c91211a2ef4a4bf64193c140d2d7a35fcc12816
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3630,7 +3630,7 @@ entries:
           description: |-
             Allow referencing secrets and configMaps by identifier in persistence section
     apiVersion: v2
-    created: "2026-12-28T09:42:32.462646668Z"
+    created: "2026-12-28T09:46:52.98080404Z"
     description: Function library for Helm charts
     digest: 54c0e16f35299f82207292d153cdccefc36b4d8cb0c3a57ee599027f013b1f3a
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3661,7 +3661,7 @@ entries:
           description: |-
             Added json-schema to the chart
     apiVersion: v2
-    created: "2026-12-28T09:42:32.461554222Z"
+    created: "2026-12-28T09:46:52.978081376Z"
     description: Function library for Helm charts
     digest: 210e95df40649686f1be491dba43c42121ab47550f0e030755ee1d6496a99e68
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3692,7 +3692,7 @@ entries:
           description: |-
             Added json-schema to the chart
     apiVersion: v2
-    created: "2026-12-28T09:42:32.460476889Z"
+    created: "2026-12-28T09:46:52.976283015Z"
     description: Function library for Helm charts
     digest: 678c1455041a2be72fb5710e79a5de92289ed5103821e9e87aeb758b6bf087e0
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3723,7 +3723,7 @@ entries:
           description: |-
             Added json-schema to the chart
     apiVersion: v2
-    created: "2026-12-28T09:42:32.459356351Z"
+    created: "2026-12-28T09:46:52.974501226Z"
     description: Function library for Helm charts
     digest: a209a152b7d6a948d709dcfd0e035c5c446caa46013a8fb05f41061475aa5afd
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3748,7 +3748,7 @@ entries:
           description: |-
             Add support for specifying parallelism in CronJobs and Jobs
     apiVersion: v2
-    created: "2026-12-28T09:42:32.45774565Z"
+    created: "2026-12-28T09:46:52.972683128Z"
     description: Function library for Helm charts
     digest: ea8284169d9c7d9ae88330845efd536b06b4b1087784225e65c0a0cf1f4a2cdd
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3785,7 +3785,7 @@ entries:
           description: |-
             Support the `job` controller type to generate one-off jobs.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.456672143Z"
+    created: "2026-12-28T09:46:52.970035057Z"
     description: Function library for Helm charts
     digest: 6581b7c2fc9569ec0f3aa6c76936e93047abb0d11f8e9f007d652e92f9338585
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3833,7 +3833,7 @@ entries:
                   weight: 1
             ```
     apiVersion: v2
-    created: "2026-12-28T09:42:32.455572967Z"
+    created: "2026-12-28T09:46:52.968058492Z"
     description: Function library for Helm charts
     digest: e4eaebe5699d17854a07441baff4ebd57d79b896f99d25d97f8e515b2a875e75
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3870,7 +3870,7 @@ entries:
           description: |-
             `valuefrom`-style environment variables can now use Helm templating again.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.454515653Z"
+    created: "2026-12-28T09:46:52.966257075Z"
     description: Function library for Helm charts
     digest: 3b9b5b2eb2c9256b0fedab4ba901cf85a8ecc72ef213a0fe1cf4216026b0eaa5
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3894,7 +3894,7 @@ entries:
             Note that using dependsOn completely disables the "order" field within the controller.
             The "order" field will be removed in v3.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.453031706Z"
+    created: "2026-12-28T09:46:52.964507337Z"
     description: Function library for Helm charts
     digest: f4f19831ed441ba2b2c5074ffc2c55ca77ea54134dd7b369dfa0def24403aeab
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3939,7 +3939,7 @@ entries:
           description: |-
             No longer quote numeric ports in probes
     apiVersion: v2
-    created: "2026-12-28T09:42:32.452011187Z"
+    created: "2026-12-28T09:46:52.961840539Z"
     description: Function library for Helm charts
     digest: 4c2eae2586ae45c6e2583ba975abdcd10df9a923ffdc9b2827ee21619b2e4042
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -3984,7 +3984,7 @@ entries:
           description: |-
             No longer quote numeric ports in probes
     apiVersion: v2
-    created: "2026-12-28T09:42:32.45101169Z"
+    created: "2026-12-28T09:46:52.960086571Z"
     description: Function library for Helm charts
     digest: 4e20bfdc3d3dbc6ea06dc2a3c570f3fedf95040b822bc26b6d2c60e58e09a697
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4006,7 +4006,7 @@ entries:
           description: |-
             Volumes did not render correctly across multiple controllers
     apiVersion: v2
-    created: "2026-12-28T09:42:32.45000365Z"
+    created: "2026-12-28T09:46:52.958347493Z"
     description: Function library for Helm charts
     digest: 966853f521197dd7caf4fafda49c565a4823a1edfdfff506b17c84ba5783526b
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4031,7 +4031,7 @@ entries:
           description: |-
             Controllers without a type did not default to Deployment
     apiVersion: v2
-    created: "2026-12-28T09:42:32.448639359Z"
+    created: "2026-12-28T09:46:52.956693924Z"
     description: Function library for Helm charts
     digest: 1b0937669e4524f949169021b29a269a031b43d2ad37042b8d15102a989e4126
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4059,7 +4059,7 @@ entries:
           description: |-
             Validations for container images have been improved.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.447656016Z"
+    created: "2026-12-28T09:46:52.954813184Z"
     description: Function library for Helm charts
     digest: e8b5e76ecfca335f65584a14adbca69bfc0095fb244fc0190ecb30f55728e32f
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4090,7 +4090,7 @@ entries:
         - kind: changed
           description: Automatically detect `gateway.networking.k8s.io` API version
     apiVersion: v2
-    created: "2026-12-28T09:42:32.446661486Z"
+    created: "2026-12-28T09:46:52.952383397Z"
     description: Function library for Helm charts
     digest: 8a5743539fcd978d59a2768dc48e022257d1c2e35121b6cf61d9fb32df8f5235
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4119,7 +4119,7 @@ entries:
         - kind: added
           description: Added support for creating Network Policies.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.44550143Z"
+    created: "2026-12-28T09:46:52.950400579Z"
     description: Function library for Helm charts
     digest: 2d55548040a0389a06a7c226d0d714ab97d5b7bbec263ea17bf9586620e3fcc8
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4147,7 +4147,7 @@ entries:
         - kind: added
           description: Added support for creating Network Policies.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.444057391Z"
+    created: "2026-12-28T09:46:52.948687689Z"
     description: Function library for Helm charts
     digest: 1b300c8e57d286a9d7f81cfe735deda137f5add540f1d4cc868df240de5078d5
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4168,7 +4168,7 @@ entries:
         - kind: changed
           description: Many things :P
     apiVersion: v2
-    created: "2026-12-28T09:42:32.44306882Z"
+    created: "2026-12-28T09:46:52.945943797Z"
     description: Function library for Helm charts
     digest: 4f30e41c98a11b9488275e41cf4cb202d5711ce3b98503bfafd99a5a78a0ad8c
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4195,7 +4195,7 @@ entries:
         - kind: changed
           description: Updated gluetun image tag to v3.34.3
     apiVersion: v2
-    created: "2026-12-28T09:42:32.442059768Z"
+    created: "2026-12-28T09:46:52.944205509Z"
     description: Function library for Helm charts
     digest: f645172664e13ef2628d5e988612508b6b38dbcaa425de9669672cb73d6e3426
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4226,7 +4226,7 @@ entries:
         - kind: changed
           description: Updated netshoot image tag to v0.10
     apiVersion: v2
-    created: "2026-12-28T09:42:32.440998789Z"
+    created: "2026-12-28T09:46:52.942506376Z"
     description: Function library for Helm charts
     digest: ef4e87b057ec4e6553755d08dec4b5328af2a69648d4cfdbfdbd0751a69e251e
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4258,7 +4258,7 @@ entries:
             - name: GitHub Issue
               url: https://github.com/bjw-s/helm-charts/issues/128
     apiVersion: v2
-    created: "2026-12-28T09:42:32.439401792Z"
+    created: "2026-12-28T09:46:52.940675684Z"
     description: Function library for Helm charts
     digest: 81371987d296c9ea9eecb3118eeee884da2e41599224fe131a10b70b96192e02
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4283,7 +4283,7 @@ entries:
         - kind: fixed
           description: Pod annotations were not indented enough when controller type was cronjob
     apiVersion: v2
-    created: "2026-12-28T09:42:32.438432269Z"
+    created: "2026-12-28T09:46:52.938200692Z"
     description: Function library for Helm charts
     digest: 1f9771fc84783a0289390c6b1794106c25c4e39895c184f3626e5a1eeca086eb
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4304,7 +4304,7 @@ entries:
         - kind: fixed
           description: Probes were rendered incorrectly when primary service port was a string.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.437447824Z"
+    created: "2026-12-28T09:46:52.936411313Z"
     description: Function library for Helm charts
     digest: 0ab3bfd3e309e930adbcc19ee7b79bed269ae8ad161cc35887b99f8528288d45
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4330,7 +4330,7 @@ entries:
         - kind: changed
           description: Renamed `additionalContainers` to `sidecars`. The former will however still continue to work for the time being.
     apiVersion: v2
-    created: "2026-12-28T09:42:32.436412594Z"
+    created: "2026-12-28T09:46:52.934745762Z"
     description: Function library for Helm charts
     digest: 67b289b525002c10c4e9b20e85914ed7a36ceb361f27cd15321ceacbc391aced
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4360,7 +4360,7 @@ entries:
         - kind: added
           description: Allow setting `ttlSecondsAfterFinished` for CronJobs
     apiVersion: v2
-    created: "2026-12-28T09:42:32.434946171Z"
+    created: "2026-12-28T09:46:52.933035467Z"
     description: Function library for Helm charts
     digest: 946bdf9a5e9968eeb715752e8aaddbd4d04e85bd8e480cfba202c72ca8eebe0c
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4389,7 +4389,7 @@ entries:
         - kind: added
           description: Allow setting container restartPolicy
     apiVersion: v2
-    created: "2026-12-28T09:42:32.433980154Z"
+    created: "2026-12-28T09:46:52.931227659Z"
     description: Function library for Helm charts
     digest: 2b5a51644fde9ad03a55a7ecbf7273c456f065d09eb17c93afaa6f0b94298f82
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4430,7 +4430,7 @@ entries:
         - kind: removed
           description: Removed promtail add-on
     apiVersion: v2
-    created: "2026-12-28T09:42:32.433009619Z"
+    created: "2026-12-28T09:46:52.928520701Z"
     description: Function library for Helm charts
     digest: 7af7789a17b26412ee5bdb18a320bf89c945cc1cb75b8ad2f74d9b05b4ffe916
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4471,7 +4471,7 @@ entries:
         - kind: removed
           description: Removed promtail add-on
     apiVersion: v2
-    created: "2026-12-28T09:42:32.431973898Z"
+    created: "2026-12-28T09:46:52.926888793Z"
     description: Function library for Helm charts
     digest: 7b21185e975f9933d777fd39cfb4faea0112742e602efc2b6bd732d324b4e780
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4512,7 +4512,7 @@ entries:
         - kind: removed
           description: Removed promtail add-on
     apiVersion: v2
-    created: "2026-12-28T09:42:32.43044059Z"
+    created: "2026-12-28T09:46:52.925223964Z"
     description: Function library for Helm charts
     digest: 60528b8fb074c3dcbe1c37663992fc1032caf085200bfca487658c7d91fcb23b
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4553,7 +4553,7 @@ entries:
         - kind: removed
           description: Removed promtail add-on
     apiVersion: v2
-    created: "2026-12-28T09:42:32.429491989Z"
+    created: "2026-12-28T09:46:52.923549256Z"
     description: Function library for Helm charts
     digest: a06e247bcfd797b78a71bd474b1eadd9d22a86bdfe20099c049668af5b69b131
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4596,7 +4596,7 @@ entries:
         - kind: fixed
           description: Fix NOTES always showing ingress protocol as http
     apiVersion: v2
-    created: "2026-12-28T09:42:32.428525531Z"
+    created: "2026-12-28T09:46:52.920853929Z"
     description: Function library for Helm charts
     digest: 50dd7dd027ee390285c9593fa9f059525310bbff364aa029bbc9f4607cbe4e23
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4639,7 +4639,7 @@ entries:
         - kind: fixed
           description: Fix NOTES always showing ingress protocol as http
     apiVersion: v2
-    created: "2026-12-28T09:42:32.427575246Z"
+    created: "2026-12-28T09:46:52.919271665Z"
     description: Function library for Helm charts
     digest: 49207b5b10db6b0fafeb2e926160c666d719c6335a2f4b2aa0305a5ebe90affb
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4662,7 +4662,7 @@ entries:
         - kind: changed
           description: Updated code-server image to v4.7.1
     apiVersion: v2
-    created: "2026-12-28T09:42:32.426188489Z"
+    created: "2026-12-28T09:46:52.917682147Z"
     description: Function library for Helm charts
     digest: f6291e195750b25c0d49ca611c9b61835bf683d61d3419e3a3cbc149dd5f11c0
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4695,7 +4695,7 @@ entries:
         - kind: changed
           description: Updated code-server image to v4.7.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.425334658Z"
+    created: "2026-12-28T09:46:52.91611934Z"
     description: Function library for Helm charts
     digest: 12c4fc1776a5b296b09bfc55aad12e34212be4e72e85c92f3f4bf17395e41277
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4726,7 +4726,7 @@ entries:
         - kind: changed
           description: Updated code-server image to v4.7.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.424448689Z"
+    created: "2026-12-28T09:46:52.914576529Z"
     description: Function library for Helm charts
     digest: 0c20278db20419482fa1e07d5e81a7c1043f6e5d0166668f4ad797e40fb77fbb
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4747,7 +4747,7 @@ entries:
         - kind: changed
           description: Initial version
     apiVersion: v2
-    created: "2026-12-28T09:42:32.423561249Z"
+    created: "2026-12-28T09:46:52.912109407Z"
     description: Function library for Helm charts
     digest: f5a30aa881582b34727862cb71b3afe7cfd6ce4ee1bb4c750355cbb569b5e06f
     home: https://github.com/bjw-s/helm-charts/tree/main/charts/library/common
@@ -4769,7 +4769,7 @@ entries:
         - kind: changed
           description: Set `common` chart dependency to version 0.1.0
     apiVersion: v2
-    created: "2026-12-28T09:42:32.729132451Z"
+    created: "2026-12-28T09:46:53.451639107Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -4786,7 +4786,7 @@ entries:
     version: 0.1.0
   common-test:
   - apiVersion: v2
-    created: "2026-12-28T09:42:32.560661604Z"
+    created: "2026-12-28T09:46:53.152122803Z"
     dependencies:
     - name: common
       repository: file://../common
@@ -4812,7 +4812,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.422606728Z"
+    created: "2026-12-28T09:46:52.910577587Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -4845,7 +4845,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.420665129Z"
+    created: "2026-12-28T09:46:52.908128294Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -4878,7 +4878,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.419336822Z"
+    created: "2026-12-28T09:46:52.905744022Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -4911,7 +4911,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.417487805Z"
+    created: "2026-12-28T09:46:52.902348572Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -4944,7 +4944,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.416160029Z"
+    created: "2026-12-28T09:46:52.900174917Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -4977,7 +4977,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.414851742Z"
+    created: "2026-12-28T09:46:52.897918224Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5010,7 +5010,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.413121304Z"
+    created: "2026-12-28T09:46:52.894743123Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5043,7 +5043,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.411672768Z"
+    created: "2026-12-28T09:46:52.892510987Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5076,7 +5076,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.410341486Z"
+    created: "2026-12-28T09:46:52.890267229Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5109,7 +5109,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.408534301Z"
+    created: "2026-12-28T09:46:52.886894202Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5142,7 +5142,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.407302528Z"
+    created: "2026-12-28T09:46:52.884556367Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5178,7 +5178,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.2.0
-    created: "2026-12-28T09:42:32.406040219Z"
+    created: "2026-12-28T09:46:52.882334241Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5211,7 +5211,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.1.0
-    created: "2026-12-28T09:42:32.404626552Z"
+    created: "2026-12-28T09:46:52.879205159Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5244,7 +5244,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.1.0
-    created: "2026-12-28T09:42:32.403047095Z"
+    created: "2026-12-28T09:46:52.87718448Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5277,7 +5277,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.1.0
-    created: "2026-12-28T09:42:32.401833028Z"
+    created: "2026-12-28T09:46:52.875198908Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5310,7 +5310,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.1.0
-    created: "2026-12-28T09:42:32.400633283Z"
+    created: "2026-12-28T09:46:52.872373292Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5343,7 +5343,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.1.0
-    created: "2026-12-28T09:42:32.398992969Z"
+    created: "2026-12-28T09:46:52.870316836Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5379,7 +5379,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.1.0
-    created: "2026-12-28T09:42:32.397632915Z"
+    created: "2026-12-28T09:46:52.868266232Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5412,7 +5412,7 @@ entries:
           url: "https://github.com/bjw-s/k8s-ycl"
     apiVersion: v2
     appVersion: v0.1.0
-    created: "2026-12-28T09:42:32.396444045Z"
+    created: "2026-12-28T09:46:52.865984312Z"
     dependencies:
     - name: common
       repository: https://bjw-s.github.io/helm-charts
@@ -5440,10 +5440,33 @@ entries:
       artifacthub.io/changes: |-
         - kind: changed
           description: |-
+            Upgraded the common library to v5.5.2
+    apiVersion: v2
+    appVersion: 4.2.4
+    created: "2026-12-28T09:46:53.549212395Z"
+    dependencies:
+    - name: common
+      repository: oci://ghcr.io/bjw-s-labs/helm
+      version: 5.5.2
+    description: A Helm chart for the Multus CNI CustomResourceDefinition
+    digest: 604b070ac8fb647d1ace413ab40e166ea2261be61beaed04e439c2207bd9077f
+    maintainers:
+    - email: me@bjw-s.dev
+      name: bjw-s
+    name: multus
+    sources:
+    - https://github.com/k8snetworkplumbingwg/multus-cni
+    urls:
+    - https://bjw-s-labs.github.io/helm-charts/other/multus-1.3.9.tgz
+    version: 1.3.9
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: changed
+          description: |-
             Upgraded the common library to v5.5.1
     apiVersion: v2
     appVersion: 4.2.4
-    created: "2026-12-28T09:42:32.784035425Z"
+    created: "2026-12-28T09:46:53.544198831Z"
     dependencies:
     - name: common
       repository: oci://ghcr.io/bjw-s-labs/helm
@@ -5466,7 +5489,7 @@ entries:
             Upgraded the common library to v5.4.0
     apiVersion: v2
     appVersion: 4.2.4
-    created: "2026-12-28T09:42:32.780768634Z"
+    created: "2026-12-28T09:46:53.538018017Z"
     dependencies:
     - name: common
       repository: oci://ghcr.io/bjw-s-labs/helm
@@ -5489,7 +5512,7 @@ entries:
             Upgraded the common library to v5.3.0
     apiVersion: v2
     appVersion: 4.2.4
-    created: "2026-12-28T09:42:32.776090742Z"
+    created: "2026-12-28T09:46:53.532372204Z"
     dependencies:
     - name: common
       repository: oci://ghcr.io/bjw-s-labs/helm
@@ -5512,7 +5535,7 @@ entries:
             Upgraded the common library to v5.2.1
     apiVersion: v2
     appVersion: 4.2.4
-    created: "2026-12-28T09:42:32.772908496Z"
+    created: "2026-12-28T09:46:53.527466022Z"
     dependencies:
     - name: common
       repository: oci://ghcr.io/bjw-s-labs/helm
@@ -5535,7 +5558,7 @@ entries:
             Upgraded the common library to v5.2.0
     apiVersion: v2
     appVersion: 4.2.4
-    created: "2026-12-28T09:42:32.769362429Z"
+    created: "2026-12-28T09:46:53.520578766Z"
     dependencies:
     - name: common
       repository: oci://ghcr.io/bjw-s-labs/helm
@@ -5558,7 +5581,7 @@ entries:
             Upgraded the common library to v5.1.0
     apiVersion: v2
     appVersion: 4.2.4
-    created: "2026-12-28T09:42:32.765246003Z"
+    created: "2026-12-28T09:46:53.514344791Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5581,7 +5604,7 @@ entries:
             Upgraded the common library to v5.0.1
     apiVersion: v2
     appVersion: 4.2.4
-    created: "2026-12-28T09:42:32.761999462Z"
+    created: "2026-12-28T09:46:53.508854721Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5604,7 +5627,7 @@ entries:
             Adjust values to common v5
     apiVersion: v2
     appVersion: 4.2.4
-    created: "2026-12-28T09:42:32.759205784Z"
+    created: "2026-12-28T09:46:53.503729828Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5627,7 +5650,7 @@ entries:
             Update common library to v5.0.0
     apiVersion: v2
     appVersion: 4.2.4
-    created: "2026-12-28T09:42:32.755373722Z"
+    created: "2026-12-28T09:46:53.497567434Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5650,7 +5673,7 @@ entries:
             Update cni-plugins to 1.9.1
     apiVersion: v2
     appVersion: 4.2.4
-    created: "2026-12-28T09:42:32.752241555Z"
+    created: "2026-12-28T09:46:53.492022848Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5673,7 +5696,7 @@ entries:
             Update multus-cni to v4.2.4
     apiVersion: v2
     appVersion: 4.2.4
-    created: "2026-12-28T09:42:32.749908083Z"
+    created: "2026-12-28T09:46:53.488132666Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5696,7 +5719,7 @@ entries:
             Update common library to v4.6.2
     apiVersion: v2
     appVersion: 4.2.2
-    created: "2026-12-28T09:42:32.747351614Z"
+    created: "2026-12-28T09:46:53.482832378Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5719,7 +5742,7 @@ entries:
             Update common library to v4.6.1
     apiVersion: v2
     appVersion: 4.2.2
-    created: "2026-12-28T09:42:32.744670168Z"
+    created: "2026-12-28T09:46:53.478178815Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5742,7 +5765,7 @@ entries:
             Update common library to v4.6.0
     apiVersion: v2
     appVersion: 4.2.2
-    created: "2026-12-28T09:42:32.74247448Z"
+    created: "2026-12-28T09:46:53.474535226Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5765,7 +5788,7 @@ entries:
             Update cni-plugins to v1.9.0
     apiVersion: v2
     appVersion: 4.2.2
-    created: "2026-12-28T09:42:32.739988617Z"
+    created: "2026-12-28T09:46:53.470053091Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5788,7 +5811,7 @@ entries:
             Upgraded the common library to v4.5.0
     apiVersion: v2
     appVersion: 4.2.2
-    created: "2026-12-28T09:42:32.737489928Z"
+    created: "2026-12-28T09:46:53.465485934Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5811,7 +5834,7 @@ entries:
             Update ghcr.io/k8snetworkplumbingwg/multus-cni ( v4.2.2 ➔ v4.2.3 )
     apiVersion: v2
     appVersion: 4.2.2
-    created: "2026-12-28T09:42:32.735037218Z"
+    created: "2026-12-28T09:46:53.461970766Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5834,7 +5857,7 @@ entries:
             Initial version
     apiVersion: v2
     appVersion: 4.2.2
-    created: "2026-12-28T09:42:32.731881146Z"
+    created: "2026-12-28T09:46:53.456642983Z"
     dependencies:
     - name: common
       repository: https://bjw-s-labs.github.io/helm-charts
@@ -5861,7 +5884,7 @@ entries:
               url: https://github.com/k8snetworkplumbingwg/multus-cni/blob/v4.2.2/deployments/multus-daemonset.yml#L10-L53
     apiVersion: v2
     appVersion: 4.2.2
-    created: "2026-12-28T09:42:32.784128824Z"
+    created: "2026-12-28T09:46:53.549361605Z"
     description: A Helm chart for the Multus CNI CustomResourceDefinition
     digest: 9fdf70a8a9e5acaa3789a42bc2648f7ff495c1f78d7a3faf565a8b787ac2f157
     maintainers:
@@ -5873,4 +5896,4 @@ entries:
     urls:
     - https://bjw-s-labs.github.io/helm-charts/other/multus-crd-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-28T09:42:32.395024924Z"
+generated: "2026-12-28T09:46:52.862517758Z"
