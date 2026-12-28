@@ -84,12 +84,12 @@
           "description": "Node selection constraint.\nSee https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector"
         },
         "os": {
-          "description": "This field sets the operating system for the Pod. If you set a container stop signal, set os.name.",
+          "description": "The Pod uses this operating system.",
           "type": "object",
           "additionalProperties": false,
           "properties": {
             "name": {
-              "description": "This field gives the name of the operating system for the Pod.",
+              "description": "The name identifies the operating system.",
               "type": "string",
               "enum": ["linux", "windows"]
             }

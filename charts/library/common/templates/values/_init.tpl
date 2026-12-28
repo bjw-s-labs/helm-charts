@@ -24,7 +24,7 @@ ExternalSecret target template data is intentionally deferred for downstream eva
     {{- range $key, $item := $value -}}
       {{- $itemPath := append $path (toString $key) -}}
       {{- $itemDeferTpl := $deferTpl -}}
-      {{- /* Secret data and stringData object values render once, after checking for an existing value. */ -}}
+      {{- /* The Secret resolver evaluates object values only when it uses them as fallbacks. */ -}}
       {{- if and (eq (len $itemPath) 5) (eq (index $itemPath 0) "secrets") (has (index $itemPath 2) (list "data" "stringData")) (eq (index $itemPath 4) "value") -}}
         {{- $itemDeferTpl = true -}}
       {{- end -}}

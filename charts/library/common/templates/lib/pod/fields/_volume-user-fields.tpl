@@ -17,7 +17,7 @@ Keeps the per-item "user" UID field only on clusters >= 1.38 and strips it other
 
 {{- /*
 AtomicWriteVolumeUserFields (beta, enabled by default in Kubernetes 1.38).
-Stop if a source sets defaultUser. If the Kubernetes version is less than 1.38, remove user from the items.
+Kubernetes permits defaultUser on the volume, so the chart rejects it on individual sources. The chart omits item UIDs on Kubernetes versions older than 1.38.
 */ -}}
 {{- define "bjw-s.common.lib.pod.field.atomicWriteUserFields.sources" -}}
   {{- $rootContext := .rootContext -}}

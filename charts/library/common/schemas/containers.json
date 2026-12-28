@@ -104,7 +104,7 @@
           "default": false
         },
         "stopSignal": {
-          "description": "When the container stops, this signal replaces STOPSIGNAL from the image. If you set stopSignal, set pod.os.name or defaultPodOptions.os.name. For Kubernetes 1.38 or newer, the chart puts the signal in lifecycle.stopSignal. For Windows, set the signal to SIGTERM or SIGKILL.",
+          "description": "The stop signal replaces the image's STOPSIGNAL. The chart puts it in lifecycle.stopSignal on Kubernetes 1.38 or newer. If you set stopSignal, set pod.os.name or defaultPodOptions.os.name. On Windows, use SIGTERM or SIGKILL.",
           "type": "string"
         },
         "terminationMessagePath": {
@@ -335,7 +335,7 @@
           "type": "string"
         },
         "protocol": {
-          "description": "For Kubernetes 1.38 or newer, this field sets the protocol for HTTP probes. The default is HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). If you select HTTP2, set the scheme to HTTP. Leave httpGet.host empty. If you select HTTP, the chart uses HTTP1.",
+          "description": "HTTP probes use HTTP1 by default. The chart writes protocol on Kubernetes 1.38 or newer and accepts HTTP as an alias for HTTP1. HTTP2 uses HTTP/2 without TLS (h2c). It requires the HTTP scheme and an empty httpGet.host.",
           "type": "string",
           "enum": [
             "HTTP1",
@@ -344,7 +344,7 @@
           ]
         },
         "mode": {
-          "description": "For Kubernetes 1.38 or newer, this field sets the connection mode for gRPC probes. The default is Plaintext. In TLS mode, the probe does not make sure that the certificate is valid. If you select PLAINTEXT, the chart uses Plaintext.",
+          "description": "gRPC probes use Plaintext by default. The chart writes mode on Kubernetes 1.38 or newer and accepts PLAINTEXT as an alias for Plaintext. TLS mode does not include certificate verification.",
           "type": "string",
           "enum": [
             "Plaintext",
@@ -353,7 +353,7 @@
           ]
         },
         "spec": {
-          "description": "If you set `custom: true`, the chart uses this field as the probe specification. For HTTP2, set the scheme to HTTP. Leave `httpGet.host` empty. For a built-in probe, use this field to set time limits and the number of failed attempts.",
+          "description": "For built-in probes, the specification sets timing and failure limits. If you set `custom: true`, it defines the probe. HTTP2 requires the HTTP scheme and an empty `httpGet.host`.",
           "$ref": "k8s-api.json#/$defs/core.v1.Probe"
         },
         "type": {

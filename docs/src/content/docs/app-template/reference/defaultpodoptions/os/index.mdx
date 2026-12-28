@@ -1,11 +1,11 @@
 ---
 title: "os"
-description: "This field sets the operating system for the Pod. If you set a container stop signal, set os.name."
+description: "The Pod uses this operating system."
 sidebar:
   label: "os"
 ---
 
-This field sets the operating system for the Pod. If you set a container stop signal, set os.name.
+The Pod uses this operating system.
 
 ## Type
 
@@ -16,12 +16,4 @@ This field sets the operating system for the Pod. If you set a container stop si
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|
-| `name` | `string` | No | - | This field gives the name of the operating system for the... |
-
-### Property Details
-
-#### name
-
-This field gives the name of the operating system for the Pod.
-
-**Allowed values:** `linux`, `windows`
+| `name` | `string` | No | - | The name identifies the operating system. (linux, windows) |
