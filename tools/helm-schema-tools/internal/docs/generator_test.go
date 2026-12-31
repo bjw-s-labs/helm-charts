@@ -664,6 +664,42 @@ func TestGenerator_Generate_EnumType(t *testing.T) {
 	}
 }
 
+func TestGenerator_Generate_EnumMdxEscaping(t *testing.T) {
+	schema := []byte(`{
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"properties": {
+			"rule": {
+				"type": "object",
+				"properties": {
+					"comparator": {
+						"description": "Comparison operator",
+						"type": "string",
+						"enum": [">", ">=", "<", "<="]
+					}
+				}
+			}
+		}
+	}`)
+
+	tmpDir := t.TempDir()
+	gen := NewGenerator(tmpDir)
+
+	if err := gen.Generate(schema); err != nil {
+		t.Fatalf("Generate failed: %v", err)
+	}
+
+	pageContent, err := os.ReadFile(filepath.Join(tmpDir, "rule", "index.mdx"))
+	if err != nil {
+		t.Fatalf("Failed to read rule/index.mdx: %v", err)
+	}
+
+	content := string(pageContent)
+	if !strings.Contains(content, "(&gt;, &gt;=, &lt;, &lt;=)") {
+		t.Errorf("Expected MDX-escaped enum hint in output:\n%s", content)
+	}
+}
+
 func TestGenerator_Generate_InferredTypes(t *testing.T) {
 	schema := []byte(`{
 		"$schema": "https://json-schema.org/draft/2020-12/schema",

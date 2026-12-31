@@ -51,9 +51,15 @@ Renders the controller objects required by the chart.
     {{- end -}}
 
     {{- if $controllerObject.podDisruptionBudget -}}
-      {{- $podDisruptionBudgetObject := (include "bjw-s.common.lib.valuesToObject" (dict "rootContext" $rootContext "id" $identifier "values" (merge (dict "controller" $identifier "forceRename" $controllerObject.name) $controllerObject.podDisruptionBudget))) | fromYaml -}}
-      {{- include "bjw-s.common.lib.podDisruptionBudget.validate" (dict "rootContext" $rootContext "object" $podDisruptionBudgetObject) -}}
-      {{- include "bjw-s.common.class.podDisruptionBudget" (dict "rootContext" $rootContext "object" $podDisruptionBudgetObject) | nindent 0 -}}
+      {{- $pdbEnabled := true -}}
+      {{- if hasKey $controllerObject.podDisruptionBudget "enabled" -}}
+        {{- $pdbEnabled = $controllerObject.podDisruptionBudget.enabled -}}
+      {{- end -}}
+      {{- if $pdbEnabled -}}
+        {{- $podDisruptionBudgetObject := (include "bjw-s.common.lib.valuesToObject" (dict "rootContext" $rootContext "id" $identifier "values" (merge (dict "controller" $identifier "forceRename" $controllerObject.name) $controllerObject.podDisruptionBudget))) | fromYaml -}}
+        {{- include "bjw-s.common.lib.podDisruptionBudget.validate" (dict "rootContext" $rootContext "object" $podDisruptionBudgetObject) -}}
+        {{- include "bjw-s.common.class.podDisruptionBudget" (dict "rootContext" $rootContext "object" $podDisruptionBudgetObject) | nindent 0 -}}
+      {{- end -}}
     {{- end -}}
 
     {{- if $controllerObject.horizontalPodAutoscaler -}}

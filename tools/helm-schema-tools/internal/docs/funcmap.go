@@ -214,7 +214,7 @@ func descriptionWithExtras(schema *jsonschema.Schema, maxLen int) string {
 	if len(schema.Enum) > 0 && len(schema.Enum) <= 4 {
 		enumStrs := make([]string, 0, len(schema.Enum))
 		for _, e := range schema.Enum {
-			enumStrs = append(enumStrs, fmt.Sprintf("%v", e))
+			enumStrs = append(enumStrs, mdxSafe(fmt.Sprintf("%v", e)))
 		}
 		enumHint := fmt.Sprintf(" (%s)", strings.Join(enumStrs, ", "))
 		if utf8.RuneCountInString(desc)+utf8.RuneCountInString(enumHint) <= maxLen {

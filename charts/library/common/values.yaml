@@ -1868,6 +1868,8 @@ controllers: {}
     # identifier:
     # -- PodDisruptionBudget policy for this controller.
     # podDisruptionBudget: {}
+    # -- Enable or disable the PodDisruptionBudget.
+    # enabled: true
     # -- (int/string)
     # minAvailable:
     # -- (int/string)

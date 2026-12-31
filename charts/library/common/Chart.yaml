@@ -3,7 +3,7 @@ apiVersion: v2
 name: common
 description: Function library for Helm charts
 type: library
-version: 5.5.2
+version: 5.6.0
 kubeVersion: ">=1.31.0-0"
 keywords:
   - common
@@ -16,13 +16,7 @@ sources:
   - https://github.com/bjw-s-labs/helm-charts
 annotations:
   artifacthub.io/changes: |-
-    - kind: fixed
-      description: Render container stop signals under lifecycle and require a Pod OS.
-    - kind: fixed
-      description: Render emptyDir permissions as integers and preserve explicit file owner UID zero.
-    - kind: fixed
-      description: Validate projected volume ownership and use Kubernetes probe enum values.
-    - kind: fixed
-      description: Reject StatefulSet Recreate on Kubernetes versions older than 1.37.
-    - kind: fixed
-      description: Honor template evaluation settings for Secret fallbacks and ignore shadowed data keys in rollout checksums.
+    - kind: added
+      description: Split `bjw-s.common.render.all` helper out of `bjw-s.common.loader.generate` so that wrapper charts consuming common may re-implement generate without maintaining the supported list of resources themselves.
+    - kind: added
+      description: Added a `enabled` option on `controllers.<id>.podDisruptionBudget` so that a configured PDB can be disabled.

@@ -89,3 +89,17 @@ tests:
               app.kubernetes.io/controller: main
               app.kubernetes.io/instance: RELEASE-NAME
               app.kubernetes.io/name: RELEASE-NAME
+  - it: not created if enabled is false
+    set:
+      controllers:
+        main:
+          podDisruptionBudget:
+            enabled: false
+            maxUnavailable: 1
+    asserts:
+      - not: true
+        containsDocument:
+          apiVersion: policy/v1
+          kind: PodDisruptionBudget
+          name: release-name
+          any: true
