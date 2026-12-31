@@ -155,6 +155,11 @@
           "description": "PodDisruptionBudget policy for this controller.",
           "type": "object",
           "properties": {
+            "enabled": {
+              "description": "Enable or disable the PodDisruptionBudget.",
+              "type": "boolean",
+              "default": true
+            },
             "minAvailable": {
               "type": [
                 "integer",

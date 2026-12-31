@@ -18,3 +18,5 @@ annotations:
   artifacthub.io/changes: |-
     - kind: added
       description: Split `bjw-s.common.render.all` helper out of `bjw-s.common.loader.generate` so that wrapper charts consuming common may re-implement generate without maintaining the supported list of resources themselves.
+    - kind: added
+      description: Added a `enabled` option on `controllers.<id>.podDisruptionBudget` so that a configured PDB can be disabled.
