@@ -16,3 +16,5 @@ sources:
   - https://github.com/bjw-s-labs/helm-charts
 annotations:
   artifacthub.io/changes: |-
+    - kind: added
+      description: Split `bjw-s.common.render.all` helper out of `bjw-s.common.loader.generate` so that wrapper charts consuming common may re-implement generate without maintaining the supported list of resources themselves.
