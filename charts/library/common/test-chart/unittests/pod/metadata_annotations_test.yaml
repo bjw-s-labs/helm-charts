@@ -148,7 +148,7 @@ tests:
       - equal:
           path: spec.template.metadata.annotations
           value:
-            checksum/configMaps: 6d0f7cd171bef91ead07570fe9712f172da19e47058183b3b4d20b98792be453
+            checksum/configMaps: d1097f7eaa041d64b9e6c331b735430f83563b78308c1c0798c4c310c1201c63
 
   - it: secret checksum should be included in pod annotations by default
     set:
@@ -201,4 +201,4 @@ tests:
       - equal:
           path: spec.template.metadata.annotations
           value:
-            checksum/secrets: ac68e01ec496f83d7cd94c82ad7d58b173f9d371cae6cce5d4bf1eeaba4c284e
+            checksum/secrets: 741db22119a37848b201a2ca51d777c0c806deb3c4bf9b33ddd93952fecf93ed

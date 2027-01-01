@@ -46,5 +46,6 @@ Resolve Secret data once so the manifest and pod checksum use the same values.
     {{- $_ := set $cache $cacheKey $data -}}
     {{- $_ := set $rootContext "ResolvedSecretData" $cache -}}
   {{- end -}}
-  {{- toYaml (index $cache $cacheKey) -}}
+  {{- /* toYaml drops the final newline. Without it, a text value at the end loses its own newline when the output is parsed again. */ -}}
+  {{- index $cache $cacheKey | toYaml | printf "%s\n" -}}
 {{- end -}}
