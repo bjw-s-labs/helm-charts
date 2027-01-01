@@ -13,7 +13,8 @@
   {{- $rendered := include "bjw-s.common.lib.common.renderString" (dict "value" (toYaml $plain) "rootContext" $rootContext "render" ($secretObject.renderFileContent | default false)) -}}
   {{- if $hasObjects -}}
     {{- $resolved := include "bjw-s.common.lib.secret.resolveData" (dict "rootContext" $rootContext "secretObject" $secretObject "field" "stringData") | fromYaml -}}
-    {{- $result := $rendered | fromYaml -}}
+    {{- /* toYaml drops the final newline. Without it, a text value at the end loses its own newline when the output is parsed again. */ -}}
+    {{- $result := $rendered | printf "%s\n" | fromYaml -}}
     {{- range $key, $entry := $secretObject.stringData -}}
       {{- if kindIs "map" $entry -}}
         {{- $_ := set $result $key (index $resolved $key) -}}

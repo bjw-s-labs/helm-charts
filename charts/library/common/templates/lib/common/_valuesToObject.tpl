@@ -12,5 +12,6 @@ Convert values to an object
   {{- $_ := set $objectValues "name" $objectName -}}
   {{- $_ := set $objectValues "identifier" $identifier -}}
 
-  {{- $objectValues | toYaml -}}
+  {{- /* toYaml drops the final newline. Without it, a text value at the end loses its own newline when the output is parsed again. */ -}}
+  {{- $objectValues | toYaml | printf "%s\n" -}}
 {{- end -}}

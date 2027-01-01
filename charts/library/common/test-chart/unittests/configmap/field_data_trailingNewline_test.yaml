@@ -1,0 +1,29 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/helm-unittest/helm-unittest/main/schema/helm-testsuite.json
+suite: configmap - fields - data - trailing newline
+templates:
+  - common.yaml
+values:
+  - ../_values/controllers_main_default_container.yaml
+tests:
+  - it: keeps the final newline of the last value
+    set:
+      configMaps.config.data:
+        file.cfg: "first\nlast\n"
+    asserts:
+      - documentSelector: &selector
+          path: $[?(@.kind == "ConfigMap")].kind
+          value: ConfigMap
+        equal:
+          path: data["file.cfg"]
+          value: "first\nlast\n"
+
+  - it: does not add a newline
+    set:
+      configMaps.config.data:
+        file.cfg: "first\nlast"
+    asserts:
+      - documentSelector: *selector
+        equal:
+          path: data["file.cfg"]
+          value: "first\nlast"

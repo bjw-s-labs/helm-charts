@@ -84,5 +84,6 @@
     {{- $_ := set $result $sanitizedFolderRelativeToBasePath $folderData -}}
   {{- end -}}
 
-  {{- $result | toYaml -}}
+  {{- /* toYaml drops the final newline. Without it, a text value at the end loses its own newline when the output is parsed again. */ -}}
+  {{- $result | toYaml | printf "%s\n" -}}
 {{- end -}}

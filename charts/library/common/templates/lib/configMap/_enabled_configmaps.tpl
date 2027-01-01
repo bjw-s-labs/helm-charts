@@ -19,5 +19,6 @@ Return the enabled configMaps.
     {{- end -}}
   {{- end -}}
 
-  {{- $enabledSecrets | toYaml -}}
+  {{- /* toYaml drops the final newline. Without it, a text value at the end loses its own newline when the output is parsed again. */ -}}
+  {{- $enabledSecrets | toYaml | printf "%s\n" -}}
 {{- end -}}
